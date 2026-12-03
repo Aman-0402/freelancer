@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef } from 'react'
 import { AdditiveBlending, DoubleSide, type Group, type Mesh, ShaderMaterial, Vector3 } from 'three'
 import { garden, moonFlare, windUniforms } from './store'
 
-const RADIUS = 7
+const RADIUS = 5.25 // 25% smaller than the original 7
 const BASE = new Vector3(9, 11, -38)
 
 const NOISE_GLSL = /* glsl */ `
@@ -94,14 +94,14 @@ const surfaceMaterial = () =>
         float fres = pow(1.0 - max(dot(n, vViewDir), 0.0), 2.5);
         float band = sin(p.y * 7.0 + uTime * 0.9 + sin(p.x * 5.0 + uTime * 0.6) * 1.8 + fbm(p * 3.0 + uTime * 0.05) * 4.0);
         vec3 aur = aurora(band * 0.12 + uTime * 0.04);
-        col += aur * fres * 1.4;
-        col += aur * smoothstep(0.75, 1.0, band) * 0.18 * (0.4 + lit);
+        // Faint pale rim only, so it reads as a natural moon.
+        col += mix(vec3(0.85, 0.88, 1.0), aur, 0.3) * fres * 0.22;
 
         // Click flare.
         col += (vec3(1.0, 0.95, 0.85) * 0.8 + aur * 0.6) * uFlare;
 
-        // Kept mostly under the bloom threshold so craters stay visible; the rim and flare still glow.
-        gl_FragColor = vec4(col * 0.9, uNight);
+        // Kept under the bloom threshold so the moon doesn't glow; only a click flare does.
+        gl_FragColor = vec4(col * 0.78, uNight);
         #include <colorspace_fragment>
       }`,
   })
@@ -142,7 +142,8 @@ const haloMaterial = () =>
         float rays = pow(abs(sin(a * 9.0 + uTime * 0.15)), 14.0) + 0.7 * pow(abs(sin(a * 14.0 - uTime * 0.22 + 1.3)), 20.0);
         rays *= exp(-outside * 0.9) * smoothstep(0.9, 1.1, r);
         vec3 aur = aurora(a * 0.08 + uTime * 0.05);
-        vec3 col = mix(vec3(0.75, 0.8, 1.0), aur, 0.45) * (glow * 0.9 + rays * 0.55);
+        // No standing glow or rays: the halo only lights up briefly on a click.
+        vec3 col = mix(vec3(0.75, 0.8, 1.0), aur, 0.45) * (glow * 0.9 + rays * 0.55) * uFlare;
         if (uRing >= 0.0) {
           float rr = 1.0 + uRing * 2.0;
           col += (vec3(1.0) + aur) * exp(-pow((r - rr) * 4.0, 2.0)) * (1.0 - uRing) * 1.5;
