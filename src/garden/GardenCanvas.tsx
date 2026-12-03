@@ -4,6 +4,7 @@ import { Suspense, useEffect, useState } from 'react'
 import { Butterflies } from './Butterflies'
 import type { Theme } from './dayCycle'
 import { CAMERA_START, CameraRig } from './CameraRig'
+import { Clouds } from './Clouds'
 import { Effects } from './Effects'
 import { Moon } from './Moon'
 import { FlowerField } from './flowers/FlowerField'
@@ -45,6 +46,7 @@ export default function GardenCanvas({ eventSource, reducedMotion, theme, onRead
       <Suspense fallback={null}>
         <Moon />
       </Suspense>
+      <Clouds />
       <Ground grass={config.grass} />
       <FlowerField count={config.flowers} />
       <Butterflies count={config.butterflies} speed={reducedMotion ? 0.5 : 1} />
