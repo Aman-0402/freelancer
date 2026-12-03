@@ -31,7 +31,8 @@ export function Hero() {
   const [theme] = useTheme()
 
   return (
-    <section id="top" className="hero" ref={setEl} aria-label="Introduction">
+    // The first screen is only the garden: no text, no nav. Content appears on scroll.
+    <section id="top" className="hero" ref={setEl} aria-label="Interactive 3D garden">
       <div className="hero-fallback" aria-hidden />
       {webgl && el && (
         <div className={`hero-scene${ready ? ' is-ready' : ''}`}>
@@ -39,30 +40,6 @@ export function Hero() {
             <GardenCanvas eventSource={el} reducedMotion={reducedMotion} theme={theme} onReady={() => setReady(true)} />
           </Suspense>
         </div>
-      )}
-
-      <div className="hero-content">
-        <p className="eyebrow">Freelance · Available for new projects</p>
-        <h1>
-          Your Name
-          <span>Creative Developer</span>
-        </h1>
-        <p className="lede">I build dreamy, interactive websites with React and three.js — sites people remember.</p>
-        <div className="hero-actions">
-          <a className="btn btn-primary" href="#work">
-            See my work
-          </a>
-          <a className="btn btn-ghost" href="#contact">
-            Get in touch
-          </a>
-        </div>
-      </div>
-
-      {webgl && (
-        <p className="hero-hint">
-          <span className="hint-pointer">Move your cursor — the butterflies will follow. Click to scatter them.</span>
-          <span className="hint-touch">Tap the garden to scatter the butterflies.</span>
-        </p>
       )}
     </section>
   )

@@ -7,9 +7,10 @@ const LINKS = [
   { href: '#contact', label: 'Contact' },
 ]
 
-export function Nav() {
+export function Nav({ visible }: { visible: boolean }) {
   return (
-    <header className="nav">
+    // Hidden with visibility (see .nav in CSS) so its links can't be tabbed to over the garden.
+    <header className={`nav${visible ? ' is-visible' : ''}`}>
       <a className="nav-logo" href="#top" aria-label="Back to top">
         YN<span aria-hidden>✿</span>
       </a>

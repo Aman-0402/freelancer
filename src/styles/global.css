@@ -4,6 +4,7 @@
   color-scheme: dark;
   --ink: #efe9ff;
   --ink-soft: #b7aed0;
+  --page-top: #0d0b1e;
   --page-bg: linear-gradient(180deg, #0d0b1e 0%, #141130 35%, #1a1235 100%);
   --petal: #ff8fb0;
   --leaf: #9fd27a;
@@ -13,13 +14,9 @@
   --glass: rgba(20, 16, 44, 0.55);
   --glass-border: rgba(255, 255, 255, 0.12);
   --glass-hover: rgba(255, 255, 255, 0.1);
-  --text-glow: 0 0 28px rgba(8, 6, 26, 0.9), 0 0 8px rgba(8, 6, 26, 0.7);
-  --veil: rgba(10, 8, 30, 0.5);
-  --veil-soft: rgba(10, 8, 30, 0.2);
   --btn-bg: #f3ecff;
   --btn-ink: #1a1433;
   --btn-shadow: 0 10px 34px -10px rgba(190, 160, 255, 0.55);
-  --hint: rgba(239, 233, 255, 0.7);
   --thumb: linear-gradient(135deg, #2b2468, #6b3f8f 55%, #c2577f);
   --fallback:
     radial-gradient(circle at 70% 28%, rgba(255, 248, 225, 0.85) 0 1.6%, rgba(180, 194, 255, 0.25) 2.2%, transparent 12%),
@@ -30,6 +27,7 @@
   color-scheme: light;
   --ink: #2a1f3d;
   --ink-soft: #5b4d6e;
+  --page-top: #fbe3c4;
   --page-bg: linear-gradient(180deg, #fbe3c4 0%, #fff8ef 30%, #fdeff2 100%);
   --petal: #ff7e9d;
   --leaf: #5f8f45;
@@ -39,13 +37,9 @@
   --glass: rgba(255, 255, 255, 0.55);
   --glass-border: rgba(255, 255, 255, 0.7);
   --glass-hover: rgba(255, 255, 255, 0.85);
-  --text-glow: 0 0 28px rgba(255, 244, 228, 0.85), 0 0 6px rgba(255, 244, 228, 0.6);
-  --veil: rgba(255, 246, 232, 0.62);
-  --veil-soft: rgba(255, 246, 232, 0.28);
   --btn-bg: #2a1f3d;
   --btn-ink: #ffffff;
   --btn-shadow: 0 10px 30px -10px rgba(42, 31, 61, 0.6);
-  --hint: rgba(42, 31, 61, 0.75);
   --thumb: linear-gradient(135deg, #ffd9a0, #ff9eb0 55%, #b9a4ff);
   --fallback:
     radial-gradient(ellipse 60% 40% at 30% 35%, rgba(255, 230, 170, 0.9), transparent 70%),
@@ -118,6 +112,19 @@ a {
   justify-content: space-between;
   padding: 1.1rem clamp(1.2rem, 4vw, 3rem);
   pointer-events: none;
+  /* Hidden over the garden; slides in after the first scroll. */
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-110%);
+  transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 0.55s;
+}
+.nav.is-visible {
+  /* Soft backing so the logo stays readable over scrolling content. */
+  background: linear-gradient(180deg, var(--page-top) 0%, color-mix(in srgb, var(--page-top) 70%, transparent) 60%, transparent);
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s;
 }
 .nav > * {
   pointer-events: auto;
@@ -206,35 +213,24 @@ a {
   inset: 0;
 }
 
-.hero-content {
-  position: relative;
-  z-index: 2;
-  height: 100%;
+/* Garden melts into the page below it. */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 16vh;
+  background: linear-gradient(180deg, transparent, var(--page-top));
+  pointer-events: none;
+}
+
+/* Intro: first content below the garden */
+.intro {
+  min-height: 70vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
-  padding: 0 1.5rem 24vh;
-  pointer-events: none;
-  text-shadow: var(--text-glow);
-}
-.hero-content a {
-  pointer-events: auto;
-}
-/* Soft veil behind the text so it stays readable over the scene. */
-.hero-content::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  left: 50%;
-  top: 46%;
-  width: min(54rem, 100%);
-  height: 30rem;
-  transform: translate(-50%, -50%);
-  background: radial-gradient(closest-side, var(--veil), var(--veil-soft) 60%, transparent);
-  filter: blur(8px);
-  pointer-events: none;
 }
 .eyebrow {
   margin: 0 0 0.8rem;
@@ -244,7 +240,7 @@ a {
   text-transform: uppercase;
   color: var(--ink-soft);
 }
-.hero h1 {
+.intro h1 {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 600;
@@ -252,7 +248,7 @@ a {
   line-height: 0.95;
   letter-spacing: -0.02em;
 }
-.hero h1 span {
+.intro h1 span {
   display: block;
   margin-top: 0.4rem;
   font-weight: 400;
@@ -271,28 +267,35 @@ a {
   flex-wrap: wrap;
   justify-content: center;
 }
-.hero-hint {
-  position: absolute;
-  z-index: 2;
-  bottom: 1.4rem;
-  left: 50%;
-  transform: translateX(-50%);
-  margin: 0;
-  font-size: 0.8rem;
-  color: var(--hint);
-  pointer-events: none;
-  white-space: nowrap;
-}
 
-.hint-touch {
-  display: none;
+/* Scroll reveal: elements fade up as they enter the viewport (see useReveal). */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s ease, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-@media (pointer: coarse) {
-  .hint-pointer {
-    display: none;
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+.cards .reveal:nth-child(2),
+.intro .reveal:nth-child(2) {
+  transition-delay: 0.1s;
+}
+.cards .reveal:nth-child(3),
+.intro .reveal:nth-child(3) {
+  transition-delay: 0.2s;
+}
+.intro .reveal:nth-child(4) {
+  transition-delay: 0.3s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    transform: none;
+    transition: opacity 0.3s ease;
   }
-  .hint-touch {
-    display: inline;
+  .nav {
+    transform: none;
   }
 }
 
@@ -398,11 +401,6 @@ a {
   .theme-toggle {
     width: 2.3rem;
     height: 2.3rem;
-  }
-  .hero-hint {
-    white-space: normal;
-    width: 90%;
-    text-align: center;
   }
 }
 
