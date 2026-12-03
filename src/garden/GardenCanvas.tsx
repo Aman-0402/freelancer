@@ -5,6 +5,7 @@ import { Butterflies } from './Butterflies'
 import type { Theme } from './dayCycle'
 import { CAMERA_START, CameraRig } from './CameraRig'
 import { Effects } from './Effects'
+import { Moon } from './Moon'
 import { FlowerField } from './flowers/FlowerField'
 import { Ground } from './Ground'
 import { Pollen } from './Pollen'
@@ -40,6 +41,7 @@ export default function GardenCanvas({ eventSource, reducedMotion, theme, onRead
       <PerformanceMonitor flipflops={2} onDecline={() => setTier(stepDown)} />
       <SceneDriver reducedMotion={reducedMotion} eventSource={eventSource} theme={theme} />
       <Sky />
+      <Moon />
       <Ground grass={config.grass} />
       <FlowerField count={config.flowers} />
       <Butterflies count={config.butterflies} speed={reducedMotion ? 0.5 : 1} />

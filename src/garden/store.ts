@@ -1,4 +1,4 @@
-import { Ray, Vector3 } from 'three'
+import { Ray, Vector2, Vector3 } from 'three'
 import { sampleDayCycle, type DayState } from './dayCycle'
 
 export interface Burst {
@@ -25,12 +25,26 @@ export const garden = {
   flowerHeads: [] as Vector3[],
   /** Pollen bursts waiting to be spawned. */
   bursts: [] as Burst[],
+  /** Moon center in world space, kept current by Moon. */
+  moonPos: new Vector3(9, 11, -38),
+  /** Time the moon was last clicked. */
+  flareStart: -100,
+  /** Butterflies fly up toward the moon until this time. */
+  moonCallUntil: -1,
 }
 
-/** Uniforms shared by every wind-swayed material. Update once per frame. */
+/** Moon flare strength: 1 right after a click, fading to 0 over ~2 s. */
+export function moonFlare(): number {
+  return Math.exp(-Math.max(garden.time - garden.flareStart, 0) * 1.6)
+}
+
+/** Uniforms shared by garden materials. Update once per frame. */
 export const windUniforms = {
   uTime: { value: 0 },
   uWind: { value: 1 },
   /** 0 = day, 1 = night. Flowers glow brighter at night. */
   uNight: { value: 0 },
+  /** Moon-click shockwave: start time and ground-plane (x, z) origin. */
+  uShockStart: { value: -100 },
+  uShockCenter: { value: new Vector2(9, -38) },
 }

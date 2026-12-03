@@ -21,6 +21,12 @@ vec3 windOffset(vec3 base, float h) {
 }
 `
 
+// Ring of light expanding from the point under the moon after a click (~3 s).
+const SHOCK_GLSL = /* glsl */ `float shockAge = uTime - uShockStart;
+  float shockR = shockAge * 20.0;
+  float shockD = length(instBase.xz - uShockCenter);
+  vShock = exp(-pow((shockD - shockR) * 0.45, 2.0)) * clamp(1.0 - shockAge / 3.2, 0.0, 1.0);`
+
 /**
  * MeshStandardMaterial patched with wind sway, and for flowers a petal tint,
  * soft rim glow and hover glow so the garden reads as painterly under bloom.
@@ -38,6 +44,8 @@ export function makeGardenMaterial({ windHeight, flower = false, color }: Option
     shader.uniforms.uTime = windUniforms.uTime
     shader.uniforms.uWind = windUniforms.uWind
     shader.uniforms.uNight = windUniforms.uNight
+    shader.uniforms.uShockStart = windUniforms.uShockStart
+    shader.uniforms.uShockCenter = windUniforms.uShockCenter
 
     const flowerVertHead = flower
       ? `attribute float aPetal;
@@ -45,7 +53,10 @@ attribute float aGlow;
 attribute vec3 aTint;
 varying float vPetal;
 varying float vGlow;
-varying vec3 vTint;`
+varying vec3 vTint;
+varying float vShock;
+uniform float uShockStart;
+uniform vec2 uShockCenter;`
       : ''
 
     const flowerVertBody = flower
@@ -65,6 +76,7 @@ ${flowerVertBody}
   vec3 instBase = (instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
   float windH = clamp(position.y / ${windHeight.toFixed(3)}, 0.0, 1.5);
   transformed += inverse(mat3(instanceMatrix)) * windOffset(instBase, windH);
+  ${flower ? SHOCK_GLSL : ''}
 #endif`,
       )
 
@@ -74,6 +86,7 @@ ${flowerVertBody}
           '#include <common>',
           `#include <common>
 uniform float uNight;
+varying float vShock;
 varying float vPetal;
 varying float vGlow;
 varying vec3 vTint;`,
@@ -88,7 +101,9 @@ diffuseColor.rgb *= mix(vec3(1.0), vTint, vPetal);`,
           `#include <emissivemap_fragment>
 float rim = pow(1.0 - abs(dot(normal, normalize(vViewPosition))), 2.0);
 // At night petals keep a soft moonlit glow so the garden still reads in the dark.
-totalEmissiveRadiance += diffuseColor.rgb * vPetal * (0.16 + uNight * 0.12 + rim * (0.4 + uNight * 0.55) + vGlow * 1.7);`,
+totalEmissiveRadiance += diffuseColor.rgb * vPetal * (0.16 + uNight * 0.12 + rim * (0.4 + uNight * 0.55) + vGlow * 1.7);
+// Moon-click shockwave: a ring of light sweeping across the garden.
+totalEmissiveRadiance += diffuseColor.rgb * vShock * (0.6 + vPetal * 2.4);`,
         )
     }
   }

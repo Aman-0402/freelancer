@@ -146,7 +146,16 @@ export function Butterflies({ count, speed = 1 }: { count: number; speed?: numbe
 
     flies.forEach((f, i) => {
       let maxSpeed = 1.3 * speed
-      if (scattering && f.pos.distanceTo(garden.scatterOrigin) < 7) {
+      if (t < garden.moonCallUntil) {
+        // Called by the moon: spiral up toward it.
+        const a = f.orbit + t * 0.8
+        f.target
+          .copy(garden.moonPos)
+          .multiplyScalar(0.28)
+          .add(look.set(Math.cos(a) * 1.5, Math.sin(a * 1.3) * 0.8, Math.sin(a) * 1.5))
+        maxSpeed = 5 * speed
+        f.retargetAt = 0
+      } else if (scattering && f.pos.distanceTo(garden.scatterOrigin) < 7) {
         look.subVectors(f.pos, garden.scatterOrigin).setY(0).normalize()
         f.target.copy(f.pos).addScaledVector(look, 4).setY(f.pos.y + 1.2)
         maxSpeed = 4.5 * speed

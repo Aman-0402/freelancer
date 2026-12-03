@@ -2,13 +2,14 @@ import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
 import { Color, Fog, Plane, Vector3, type DirectionalLight, type HemisphereLight } from 'three'
 import { mixDayStates, sampleDayCycle, type Theme } from './dayCycle'
-import { garden, windUniforms } from './store'
+import { garden, moonFlare, windUniforms } from './store'
 
 const POINTER_IDLE_SECONDS = 2.5
 const HEAD_PLANE = new Plane(new Vector3(0, 1, 0), -1)
 // Key light sits at the sun by day and swings to the moon by night (matches Sky.tsx).
 const SUN_POS = new Vector3(-6, 5, -10)
-const MOON_POS = new Vector3(5, 6, -10)
+// Matches the moon's direction in Moon.tsx (9, 11, -38), scaled to the sun's distance.
+const MOON_POS = new Vector3(9, 11, -38).setLength(12.7)
 const THEME_FADE_SECONDS = 1.4
 
 /**
@@ -78,7 +79,8 @@ export function SceneDriver({ reducedMotion, eventSource, theme }: Props) {
 
     if (sun.current) {
       sun.current.color.set(day.light)
-      sun.current.intensity = day.lightIntensity
+      // A moon click floods the garden with light for a moment.
+      sun.current.intensity = day.lightIntensity * (1 + moonFlare() * 2.2 * day.night)
       sun.current.position.lerpVectors(SUN_POS, MOON_POS, day.night)
     }
     if (hemi.current) {

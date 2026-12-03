@@ -3,7 +3,7 @@ import { useMemo } from 'react'
 import { BackSide, Color, ShaderMaterial } from 'three'
 import { garden, windUniforms } from './store'
 
-/** Gradient sky dome: sun glow by day; moon and twinkling stars by night. */
+/** Gradient sky dome: sun glow by day; twinkling stars by night. */
 export function Sky() {
   const material = useMemo(
     () =>
@@ -49,12 +49,7 @@ export function Sky() {
             float sd = max(dot(vDir, sunDir), 0.0);
             col += uSun * (pow(sd, 24.0) * 1.8 + pow(sd, 4.0) * 0.12) * (1.0 - uNight);
 
-            // Moon (night): crisp disc plus a soft halo.
-            vec3 moonDir = normalize(vec3(0.42, 0.3, -1.0));
-            float md = max(dot(vDir, moonDir), 0.0);
-            float disc = smoothstep(0.9993, 0.9996, md);
-            vec3 moon = vec3(1.0, 0.97, 0.88) * disc * 2.4 + uSun * (pow(md, 60.0) * 0.6 + pow(md, 8.0) * 0.15);
-            col += moon * uNight;
+            // (The moon is a real 3D object: see Moon.tsx.)
 
             // Stars (night): hashed cells on the sphere, fading toward the horizon.
             vec3 cell = floor(vDir * 180.0);
