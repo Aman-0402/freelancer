@@ -5,6 +5,8 @@
   --ink: #efe9ff;
   --ink-soft: #b7aed0;
   --page-top: #0d0b1e;
+  --star: rgba(255, 255, 255, 0.9);
+  --header-bg: radial-gradient(ellipse 80% 70% at 70% 0%, rgba(120, 100, 220, 0.35), transparent 70%), linear-gradient(180deg, #070a24, #0d0b1e);
   --page-bg: linear-gradient(180deg, #0d0b1e 0%, #141130 35%, #1a1235 100%);
   --petal: #ff8fb0;
   --leaf: #9fd27a;
@@ -28,6 +30,8 @@
   --ink: #2a1f3d;
   --ink-soft: #5b4d6e;
   --page-top: #fbe3c4;
+  --star: rgba(255, 255, 255, 0);
+  --header-bg: radial-gradient(ellipse 80% 70% at 30% 0%, rgba(255, 210, 140, 0.6), transparent 70%), linear-gradient(180deg, #a9c8ea, #fbe3c4);
   --page-bg: linear-gradient(180deg, #fbe3c4 0%, #fff8ef 30%, #fdeff2 100%);
   --petal: #ff7e9d;
   --leaf: #5f8f45;
@@ -412,4 +416,175 @@ a {
   .nav {
     justify-content: flex-end;
   }
+}
+
+/* ---------- Multi-page additions ---------- */
+.nav a.is-active {
+  background: var(--glass-hover);
+}
+
+/* Inner page header: night-sky gradient with CSS stars (no WebGL). */
+.page-header {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(8rem, 18vw, 11rem) clamp(1.2rem, 4vw, 3rem) clamp(3rem, 7vw, 5rem);
+  text-align: center;
+  background: var(--header-bg);
+}
+.page-header-stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 22%, var(--star) 50%, transparent 51%),
+    radial-gradient(1px 1px at 28% 64%, var(--star) 50%, transparent 51%),
+    radial-gradient(2px 2px at 44% 18%, var(--star) 50%, transparent 51%),
+    radial-gradient(1px 1px at 58% 48%, var(--star) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 73% 28%, var(--star) 50%, transparent 51%),
+    radial-gradient(1px 1px at 86% 70%, var(--star) 50%, transparent 51%),
+    radial-gradient(2px 2px at 92% 14%, var(--star) 50%, transparent 51%),
+    radial-gradient(1px 1px at 6% 78%, var(--star) 50%, transparent 51%);
+  background-size: 420px 300px;
+  animation: twinkle 6s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes twinkle {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-header-stars {
+    animation: none;
+  }
+}
+.page-header-inner {
+  position: relative;
+  max-width: 48rem;
+  margin: 0 auto;
+}
+.page-header h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.6rem, 7vw, 4.8rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.page-header-lede {
+  margin-top: 1rem;
+  color: var(--ink-soft);
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+}
+.page-header-lede p {
+  margin: 0;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+.section-head h2 {
+  margin: 0;
+}
+.text-link {
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--petal);
+}
+.text-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.card-link {
+  display: block;
+  text-decoration: none;
+  transition: transform 0.25s ease, border-color 0.25s ease, opacity 0.8s ease;
+}
+.card-link:hover {
+  transform: translateY(-4px);
+  border-color: var(--petal);
+}
+.card-link.reveal:not(.is-visible) {
+  transform: translateY(28px);
+}
+
+.ticks {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-soft);
+}
+.ticks li {
+  padding-left: 1.4rem;
+  position: relative;
+  margin: 0.3rem 0;
+}
+.ticks li::before {
+  content: '✿';
+  position: absolute;
+  left: 0;
+  color: var(--petal);
+  font-size: 0.85em;
+}
+.card .ticks + p,
+.card-plain > p:last-of-type {
+  color: var(--ink-soft);
+}
+
+.prose p,
+.case p {
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+}
+.prose h2,
+.case h2 {
+  margin: 2.5rem 0 0.8rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+.steps {
+  padding-left: 1.2rem;
+  color: var(--ink-soft);
+}
+.steps li {
+  margin: 0.6rem 0;
+}
+.steps strong {
+  color: var(--ink);
+}
+
+.case-hero {
+  margin-bottom: 2rem;
+}
+.case-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1rem;
+  margin: 0 0 1rem;
+}
+.case-meta dt {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--leaf);
+}
+.case-meta dd {
+  margin: 0.2rem 0 0;
+}
+.case-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--card-border);
 }

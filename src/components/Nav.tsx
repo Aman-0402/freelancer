@@ -1,27 +1,34 @@
+import { Link, useLocation } from 'wouter'
 import { useTheme } from '../theme'
 
 const LINKS = [
-  { href: '#work', label: 'Work' },
-  { href: '#services', label: 'Services' },
-  { href: '#about', label: 'About' },
-  { href: '#contact', label: 'Contact' },
+  { href: '/work', label: 'Work' },
+  { href: '/services', label: 'Services' },
+  { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Contact' },
 ]
 
 export function Nav({ visible }: { visible: boolean }) {
+  const [location] = useLocation()
   return (
     // Hidden with visibility (see .nav in CSS) so its links can't be tabbed to over the garden.
     <header className={`nav${visible ? ' is-visible' : ''}`}>
-      <a className="nav-logo" href="#top" aria-label="Back to top">
+      <Link className="nav-logo" href="/" aria-label="Home">
         YN<span aria-hidden>✿</span>
-      </a>
+      </Link>
       <div className="nav-right">
         <nav aria-label="Main">
           <ul>
-            {LINKS.map((l) => (
-              <li key={l.href}>
-                <a href={l.href}>{l.label}</a>
-              </li>
-            ))}
+            {LINKS.map((l) => {
+              const active = location === l.href || location.startsWith(`${l.href}/`)
+              return (
+                <li key={l.href}>
+                  <Link href={l.href} className={active ? 'is-active' : undefined} aria-current={active ? 'page' : undefined}>
+                    {l.label}
+                  </Link>
+                </li>
+              )
+            })}
           </ul>
         </nav>
         <ThemeToggle />

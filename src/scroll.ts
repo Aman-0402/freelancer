@@ -26,9 +26,9 @@ export function useScrolledPast(fraction: number): boolean {
 
 /**
  * Adds `is-visible` to every `.reveal` element as it enters the viewport.
- * Each element reveals once and stays visible.
+ * Each element reveals once and stays visible. Re-scans whenever `key` changes (e.g. the route).
  */
-export function useReveal() {
+export function useReveal(key: string) {
   useEffect(() => {
     const els = document.querySelectorAll<HTMLElement>('.reveal')
     if (!('IntersectionObserver' in window)) {
@@ -47,5 +47,5 @@ export function useReveal() {
     )
     els.forEach((el) => io.observe(el))
     return () => io.disconnect()
-  }, [])
+  }, [key])
 }
