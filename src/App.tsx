@@ -7,7 +7,9 @@ import Home from './pages/Home'
 import NotFound from './pages/NotFound'
 import ProjectDetail from './pages/ProjectDetail'
 import Services from './pages/Services'
+import Training from './pages/Training'
 import Work from './pages/Work'
+import { PROFILE } from './content/profile'
 import { useReveal, useScrolledPast } from './scroll'
 
 export default function App() {
@@ -33,12 +35,15 @@ export default function App() {
           <Route path="/work" component={Work} />
           <Route path="/work/:slug">{(params) => <ProjectDetail slug={params.slug} />}</Route>
           <Route path="/services" component={Services} />
+          <Route path="/training" component={Training} />
           <Route path="/about" component={About} />
           <Route path="/contact" component={Contact} />
           <Route component={NotFound} />
         </Switch>
       </main>
-      <footer className="footer">© {new Date().getFullYear()} Your Name</footer>
+      <footer className="footer">
+        © {new Date().getFullYear()} {PROFILE.name} · {PROFILE.title} · {PROFILE.location}
+      </footer>
     </>
   )
 }

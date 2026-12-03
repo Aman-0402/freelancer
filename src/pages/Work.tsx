@@ -4,14 +4,14 @@ import { PROJECTS } from '../content/projects'
 import { usePageMeta } from '../usePageMeta'
 
 export default function Work() {
-  usePageMeta('Work', 'Selected projects: interactive 3D websites, web apps and landing pages.')
+  usePageMeta('Work', 'SaaS platforms, marketplaces and real-time systems built by Aman Raj.')
   return (
     <>
-      <PageHeader eyebrow="Portfolio" title="Selected work">
-        <p>Interactive 3D sites, web apps and landing pages I’ve designed and built.</p>
+      <PageHeader eyebrow="Work" title="Products I’ve built">
+        <p>Multi-tenant SaaS, marketplaces and real-time systems — designed, built and tested end to end.</p>
       </PageHeader>
       <section className="section">
-        <div className="cards">
+        <div className="cards cards-2">
           {PROJECTS.map((p) => (
             <ProjectCard key={p.slug} project={p} />
           ))}

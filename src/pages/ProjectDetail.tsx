@@ -1,5 +1,6 @@
 import { Link } from 'wouter'
 import { PageHeader } from '../components/PageHeader'
+import { ProjectThumb } from '../components/ProjectCard'
 import { findProject, PROJECTS } from '../content/projects'
 import { usePageMeta } from '../usePageMeta'
 import NotFound from './NotFound'
@@ -14,28 +15,36 @@ export default function ProjectDetail({ slug }: { slug: string }) {
 
   return (
     <>
-      <PageHeader eyebrow={`${project.tag} · ${project.year}`} title={project.title}>
+      <PageHeader eyebrow={project.tag} title={project.title}>
         <p>{project.blurb}</p>
+        <div className="hero-actions header-actions">
+          {project.live && (
+            <a className="btn btn-primary" href={project.live} target="_blank" rel="noopener noreferrer">
+              Visit live site ↗
+            </a>
+          )}
+          {project.github && (
+            <a className="btn btn-ghost" href={project.github} target="_blank" rel="noopener noreferrer">
+              View code ↗
+            </a>
+          )}
+        </div>
       </PageHeader>
 
       <article className="section section-narrow case">
-        <div className="card-thumb case-hero reveal" aria-hidden />
-        <dl className="case-meta reveal">
-          <div>
-            <dt>Role</dt>
-            <dd>{project.role}</dd>
-          </div>
-          <div>
-            <dt>Stack</dt>
-            <dd>{project.stack.join(' · ')}</dd>
-          </div>
-        </dl>
-        <h2 className="reveal">The problem</h2>
-        <p className="reveal">{project.problem}</p>
+        <ProjectThumb project={project} className="case-hero reveal" />
         <h2 className="reveal">What I built</h2>
-        <p className="reveal">{project.solution}</p>
-        <h2 className="reveal">The result</h2>
-        <p className="reveal">{project.result}</p>
+        <ul className="ticks ticks-lg reveal">
+          {project.highlights.map((h) => (
+            <li key={h}>{h}</li>
+          ))}
+        </ul>
+        <h2 className="reveal">Stack</h2>
+        <ul className="chips chips-lg reveal">
+          {project.stack.map((s) => (
+            <li key={s}>{s}</li>
+          ))}
+        </ul>
 
         <nav className="case-nav reveal" aria-label="More projects">
           <Link href="/work" className="text-link">

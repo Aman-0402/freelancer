@@ -1,54 +1,80 @@
-// Placeholder projects. Replace with your real work.
+// Projects from the resume. Live/GitHub links are optional.
 
 export interface Project {
   slug: string
   title: string
   tag: string
-  year: string
   blurb: string
-  role: string
+  live?: string
+  github?: string
   stack: string[]
-  problem: string
-  solution: string
-  result: string
+  highlights: string[]
+  /** Accent gradient for the card thumbnail. */
+  accent: [string, string]
 }
 
 export const PROJECTS: Project[] = [
   {
-    slug: 'project-one',
-    title: 'Project One',
-    tag: '3D · WebGL',
-    year: '2026',
-    blurb: 'A short line about the problem, what you built and the result.',
-    role: 'Design & development',
-    stack: ['React', 'three.js', 'GLSL'],
-    problem: 'What the client needed and why it mattered.',
-    solution: 'What you built, the key decisions, and the interesting technical bits.',
-    result: 'The outcome: numbers, feedback, or what changed for the client.',
+    slug: 'certibyt',
+    title: 'Certibyt',
+    tag: 'SaaS · Multi-tenant',
+    blurb: 'Enterprise multi-tenant examination and certification platform with proctored exams.',
+    live: 'https://certibyt.com',
+    github: 'https://github.com/Aman-0402/CertiVerse',
+    stack: ['Django', 'React', 'Redux Toolkit', 'MariaDB', 'ReportLab', 'JWT', 'Framer Motion'],
+    highlights: [
+      'Super Admin, Org Admin and Candidate portals with complete tenant isolation.',
+      'Proctored exam engine: tab-switch detection, webcam presence monitoring and per-attempt question shuffling.',
+      'Voucher commerce, PDF certificate generation and public certificate verification without login.',
+      '186 automated tests across 7 apps covering RBAC, tenant isolation, analytics and commerce flows.',
+    ],
+    accent: ['#5b4bff', '#c24bff'],
   },
   {
-    slug: 'project-two',
-    title: 'Project Two',
-    tag: 'Web App · React',
-    year: '2026',
-    blurb: 'A short line about the problem, what you built and the result.',
-    role: 'Full-stack development',
-    stack: ['React', 'TypeScript', 'Node.js'],
-    problem: 'What the client needed and why it mattered.',
-    solution: 'What you built, the key decisions, and the interesting technical bits.',
-    result: 'The outcome: numbers, feedback, or what changed for the client.',
+    slug: 'consultme',
+    title: 'ConsultME',
+    tag: 'Marketplace · Real-time',
+    blurb: 'Consultancy marketplace with real-time chat, session booking and escrow payments.',
+    live: 'https://consultmee.in',
+    github: 'https://github.com/Aman-0402/ConsultME',
+    stack: ['Django', 'DRF', 'React', 'Redis', 'Celery', 'Django Channels', 'MySQL', 'JWT'],
+    highlights: [
+      'Multi-role marketplace (Client, Freelancer, Consultant, Admin) with JWT auth and role-based dashboards.',
+      'Real-time WebSocket chat via Django Channels + Redis, with booking cards auto-posted on payment.',
+      'Escrow payments with platform fee, GST and convenience fee — funds locked on booking, released on completion.',
+      'Reschedule requests, a signal-driven notification engine and Celery background tasks.',
+    ],
+    accent: ['#ff6a88', '#ff9a56'],
   },
   {
-    slug: 'project-three',
-    title: 'Project Three',
-    tag: 'Landing Page',
-    year: '2025',
-    blurb: 'A short line about the problem, what you built and the result.',
-    role: 'Development',
-    stack: ['React', 'Framer Motion'],
-    problem: 'What the client needed and why it mattered.',
-    solution: 'What you built, the key decisions, and the interesting technical bits.',
-    result: 'The outcome: numbers, feedback, or what changed for the client.',
+    slug: 'classpulse',
+    title: 'ClassPulse',
+    tag: 'EdTech · Real-time',
+    blurb: 'Smart QR-based attendance where the code rotates every 15 seconds, so screenshots go stale.',
+    github: 'https://github.com/Aman-0402/ClassPulse',
+    stack: ['React', 'Bootstrap 5', 'Django', 'DRF', 'Django Channels', 'MySQL'],
+    highlights: [
+      'Auto-rotating QR codes; every scan is validated server-side (session, token, expiry, duplicates).',
+      'Live teacher dashboard pushed over WebSockets with real-time scan counts and student status.',
+      'Suspicious-activity detection: duplicate scans, expired-QR attempts and new-device logins.',
+      'Attendance history, percentages and analytics with XLSX/CSV/PDF export.',
+    ],
+    accent: ['#20c997', '#3b82f6'],
+  },
+  {
+    slug: 'urbanease',
+    title: 'UrbanEase',
+    tag: 'Marketplace · Geolocation',
+    blurb: 'Hyperlocal service marketplace matching customers with nearby service professionals.',
+    github: 'https://github.com/Aman-0402/UrbanEase',
+    stack: ['Django', 'DRF', 'React', 'MySQL', 'JWT', 'Zustand', 'Framer Motion'],
+    highlights: [
+      'Provider discovery by proximity using browser geolocation and the Haversine formula.',
+      'Full booking lifecycle (pending → confirmed → in progress → completed/cancelled) with an audit-log timeline.',
+      'Payment flow structured for Razorpay, provider earnings analytics and real-time notifications.',
+      'Role dashboards for Customer, Provider and Admin with revenue charts and session countdowns.',
+    ],
+    accent: ['#f59e0b', '#ef4444'],
   },
 ]
 

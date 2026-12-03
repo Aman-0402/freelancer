@@ -1,23 +1,40 @@
+import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'wouter'
 import { useTheme } from '../theme'
 
 const LINKS = [
   { href: '/work', label: 'Work' },
   { href: '/services', label: 'Services' },
+  { href: '/training', label: 'Training' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
 ]
 
 export function Nav({ visible }: { visible: boolean }) {
   const [location] = useLocation()
+  const [open, setOpen] = useState(false)
+
+  // Close the mobile menu after navigating.
+  useEffect(() => setOpen(false), [location])
+
   return (
     // Hidden with visibility (see .nav in CSS) so its links can't be tabbed to over the garden.
-    <header className={`nav${visible ? ' is-visible' : ''}`}>
+    <header className={`nav${visible ? ' is-visible' : ''}${open ? ' is-open' : ''}`}>
       <Link className="nav-logo" href="/" aria-label="Home">
-        YN<span aria-hidden>✿</span>
+        AR<span aria-hidden>✿</span>
       </Link>
       <div className="nav-right">
-        <nav aria-label="Main">
+        <button
+          type="button"
+          className="menu-toggle"
+          aria-expanded={open}
+          aria-controls="main-menu"
+          onClick={() => setOpen((o) => !o)}
+        >
+          <span className="sr-only">{open ? 'Close menu' : 'Open menu'}</span>
+          <span className="menu-bars" aria-hidden />
+        </button>
+        <nav aria-label="Main" id="main-menu">
           <ul>
             {LINKS.map((l) => {
               const active = location === l.href || location.startsWith(`${l.href}/`)

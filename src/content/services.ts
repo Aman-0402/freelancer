@@ -1,6 +1,5 @@
-// Placeholder services. Replace with your real offer.
-
 export interface Service {
+  icon: string
   title: string
   blurb: string
   includes: string[]
@@ -8,18 +7,27 @@ export interface Service {
 
 export const SERVICES: Service[] = [
   {
-    title: 'Interactive 3D websites',
-    blurb: 'Immersive landing pages and product showcases built with three.js.',
-    includes: ['Custom 3D scenes', 'Scroll and cursor interactions', 'Mobile-friendly performance'],
+    icon: '◆',
+    title: 'SaaS product development',
+    blurb: 'From idea to launched product: multi-tenant platforms, dashboards, payments and the tests that keep them safe.',
+    includes: ['Multi-tenant architecture & RBAC', 'Payments, invoices & subscriptions', 'Real-time features (WebSockets)', 'Automated testing & deployment'],
   },
   {
-    title: 'Web apps',
-    blurb: 'Fast, accessible React apps from idea to launch.',
-    includes: ['React + TypeScript', 'APIs and databases', 'Deployment and handover'],
+    icon: '✿',
+    title: 'Websites & web apps',
+    blurb: 'Fast, polished websites and React apps — from striking 3D landing pages to full marketplaces.',
+    includes: ['React / Next.js front ends', 'Django & Node.js back ends', 'Interactive 3D with three.js', 'SEO, performance & accessibility'],
   },
   {
-    title: 'Design to code',
-    blurb: 'Pixel-careful builds from your Figma designs, with motion that feels right.',
-    includes: ['Responsive layouts', 'Micro-interactions', 'Accessibility checks'],
+    icon: '✦',
+    title: 'AI integration',
+    blurb: 'Put LLMs to work in your product: assistants, automations and AI-powered features that actually ship.',
+    includes: ['Claude API & NVIDIA NIM integration', 'Prompt & context engineering', 'Agentic workflows', 'ML models for prediction'],
+  },
+  {
+    icon: '❖',
+    title: 'Corporate & campus training',
+    blurb: 'Hands-on programs in full stack, AI/ML and cloud — designed, delivered and assessed end to end.',
+    includes: ['Curriculum & lab design', 'Full stack, Python, AI/ML, AWS', 'Capstone mentoring', 'Assessments & progress reports'],
   },
 ]
