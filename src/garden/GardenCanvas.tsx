@@ -1,6 +1,6 @@
 import { PerformanceMonitor } from '@react-three/drei'
 import { Canvas } from '@react-three/fiber'
-import { useEffect, useState } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import { Butterflies } from './Butterflies'
 import type { Theme } from './dayCycle'
 import { CAMERA_START, CameraRig } from './CameraRig'
@@ -41,7 +41,10 @@ export default function GardenCanvas({ eventSource, reducedMotion, theme, onRead
       <PerformanceMonitor flipflops={2} onDecline={() => setTier(stepDown)} />
       <SceneDriver reducedMotion={reducedMotion} eventSource={eventSource} theme={theme} />
       <Sky />
-      <Moon />
+      {/* Moon textures load async; the rest of the garden renders meanwhile. */}
+      <Suspense fallback={null}>
+        <Moon />
+      </Suspense>
       <Ground grass={config.grass} />
       <FlowerField count={config.flowers} />
       <Butterflies count={config.butterflies} speed={reducedMotion ? 0.5 : 1} />
