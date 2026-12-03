@@ -1,6 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { useTheme } from '../theme'
-import { HeroTyping } from './HeroTyping'
 
 const GardenCanvas = lazy(() => import('../garden/GardenCanvas'))
 
@@ -32,7 +31,7 @@ export function Hero() {
   const [theme] = useTheme()
 
   return (
-    // The first screen is the garden plus one typed line in the sky; nav and content appear on scroll.
+    // The first screen is only the garden: no text, no nav. Content appears on scroll.
     <section id="top" className="hero" ref={setEl} aria-label="Interactive 3D garden">
       <div className="hero-fallback" aria-hidden />
       {webgl && el && (
@@ -42,7 +41,6 @@ export function Hero() {
           </Suspense>
         </div>
       )}
-      <HeroTyping reducedMotion={reducedMotion} />
     </section>
   )
 }
