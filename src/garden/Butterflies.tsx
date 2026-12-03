@@ -14,9 +14,14 @@ import {
   Vector3,
 } from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
+import { CAMERA_START } from './CameraRig'
 import { mulberry32 } from './placement'
 import { steer } from './steer'
 import { garden, windUniforms } from './store'
+
+const CAMERA = new Vector3(...CAMERA_START)
+/** Fraction of the camera→moon line where called butterflies gather: ~7 units out, nearer than the moon's depth. */
+const MOON_GATHER = 0.14
 
 const WING_COLORS = ['#ff9a3c', '#7ec8ff', '#ffe36e', '#ff7eb6', '#b892ff', '#ffffff', '#6fe3c1']
 
@@ -147,12 +152,12 @@ export function Butterflies({ count, speed = 1 }: { count: number; speed?: numbe
     flies.forEach((f, i) => {
       let maxSpeed = 1.3 * speed
       if (t < garden.moonCallUntil) {
-        // Called by the moon: spiral up toward it.
+        // Called by the moon: spiral up toward it, gathering in front of its disc
+        // (closer than the moon's depth, so the moon never hides them).
         const a = f.orbit + t * 0.8
         f.target
-          .copy(garden.moonPos)
-          .multiplyScalar(0.28)
-          .add(look.set(Math.cos(a) * 1.5, Math.sin(a * 1.3) * 0.8, Math.sin(a) * 1.5))
+          .lerpVectors(CAMERA, garden.moonPos, MOON_GATHER)
+          .add(look.set(Math.cos(a) * 0.9, Math.sin(a * 1.3) * 0.5, Math.sin(a) * 0.9))
         maxSpeed = 5 * speed
         f.retargetAt = 0
       } else if (scattering && f.pos.distanceTo(garden.scatterOrigin) < 7) {

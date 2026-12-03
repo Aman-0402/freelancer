@@ -17,6 +17,8 @@ import { garden, moonFlare, windUniforms } from './store'
 
 const RADIUS = 5.25
 const BASE = new Vector3(9, 11, -38)
+/** Depth the moon reports to the depth buffer; Effects' DOF focuses 8 ± 7 units. */
+export const MOON_FOCUS_DEPTH = 9
 
 // NASA SVS CGI Moon Kit (LRO data, public domain): https://svs.gsfc.nasa.gov/4720
 const COLOR_MAP = '/textures/moon-color.jpg'
@@ -48,6 +50,12 @@ const surfaceMaterial = (map: Texture, height: Texture) =>
         vec4 mv = modelViewMatrix * vec4(position, 1.0);
         vViewPos = mv.xyz;
         gl_Position = projectionMatrix * mv;
+        // Depth-of-field reads the depth buffer: write the moon's depth as if it sat
+        // at MOON_FOCUS_DEPTH (inside the focus range) so it stays sharp. Scaling the
+        // whole sphere toward the camera keeps the same screen position and face order.
+        float centerDist = length(modelViewMatrix[3].xyz);
+        vec4 fake = projectionMatrix * vec4(mv.xyz * (${MOON_FOCUS_DEPTH.toFixed(1)} / centerDist), 1.0);
+        gl_Position.z = fake.z / fake.w * gl_Position.w;
       }`,
     fragmentShader: /* glsl */ `
       uniform sampler2D uMap;
