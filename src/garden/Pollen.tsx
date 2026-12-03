@@ -1,6 +1,9 @@
 import { useFrame, useThree } from '@react-three/fiber'
 import { useMemo } from 'react'
 import { AdditiveBlending, BufferAttribute, BufferGeometry, Color, ShaderMaterial } from 'three'
+
+const POLLEN = new Color('#ffe6a3')
+const FIREFLY = new Color('#d9ff7a')
 import { mulberry32 } from './placement'
 import { garden, windUniforms } from './store'
 
@@ -18,6 +21,7 @@ const AMBIENT_VERT = /* glsl */ `
   attribute float aSeed;
   uniform float uTime;
   uniform float uSize;
+  uniform float uNight;
   varying float vAlpha;
   void main() {
     float life = mod(uTime * 0.07 + aSeed * 3.0, 3.0);
@@ -28,7 +32,10 @@ const AMBIENT_VERT = /* glsl */ `
     vec4 mv = modelViewMatrix * vec4(p, 1.0);
     gl_Position = projectionMatrix * mv;
     gl_PointSize = uSize * (0.5 + fract(aSeed * 7.0)) / -mv.z;
-    vAlpha = sin(life / 3.0 * 3.14159) * (0.55 + 0.45 * sin(uTime * 2.0 + aSeed * 40.0));
+    float blink = 0.5 + 0.5 * sin(uTime * 2.0 + aSeed * 40.0);
+    // Fireflies at night: sharper on/off blinking.
+    blink = mix(0.55 + 0.45 * blink, pow(blink, 4.0) * 1.5, uNight);
+    vAlpha = sin(life / 3.0 * 3.14159) * blink;
   }
 `
 
@@ -76,7 +83,7 @@ export function Pollen({ count }: { count: number }) {
     return g
   }, [count])
 
-  const ambientMat = useMemo(() => pointsMaterial(AMBIENT_VERT, 90, '#ffe6a3', { uTime: windUniforms.uTime }), [])
+  const ambientMat = useMemo(() => pointsMaterial(AMBIENT_VERT, 90, '#ffe6a3', { uTime: windUniforms.uTime, uNight: windUniforms.uNight }), [])
   const burstMat = useMemo(() => pointsMaterial(BURST_VERT, 70, '#fff0b8'), [])
 
   const burst = useMemo(() => {
@@ -88,7 +95,9 @@ export function Pollen({ count }: { count: number }) {
 
   useFrame((_, delta) => {
     const dt = Math.min(delta, 0.1)
-    ambientMat.uniforms.uSize.value = 90 * dpr
+    const night = garden.day.night
+    ambientMat.uniforms.uSize.value = 90 * dpr * (1 + night * 0.5)
+    ambientMat.uniforms.uColor.value.lerpColors(POLLEN, FIREFLY, night)
     burstMat.uniforms.uSize.value = 70 * dpr
 
     const pos = burst.geometry.getAttribute('position') as BufferAttribute

@@ -37,6 +37,7 @@ export function makeGardenMaterial({ windHeight, flower = false, color }: Option
   mat.onBeforeCompile = (shader) => {
     shader.uniforms.uTime = windUniforms.uTime
     shader.uniforms.uWind = windUniforms.uWind
+    shader.uniforms.uNight = windUniforms.uNight
 
     const flowerVertHead = flower
       ? `attribute float aPetal;
@@ -72,6 +73,7 @@ ${flowerVertBody}
         .replace(
           '#include <common>',
           `#include <common>
+uniform float uNight;
 varying float vPetal;
 varying float vGlow;
 varying vec3 vTint;`,
@@ -85,7 +87,8 @@ diffuseColor.rgb *= mix(vec3(1.0), vTint, vPetal);`,
           '#include <emissivemap_fragment>',
           `#include <emissivemap_fragment>
 float rim = pow(1.0 - abs(dot(normal, normalize(vViewPosition))), 2.0);
-totalEmissiveRadiance += diffuseColor.rgb * vPetal * (0.16 + rim * 0.4 + vGlow * 1.7);`,
+// At night petals keep a soft moonlit glow so the garden still reads in the dark.
+totalEmissiveRadiance += diffuseColor.rgb * vPetal * (0.16 + uNight * 0.12 + rim * (0.4 + uNight * 0.55) + vGlow * 1.7);`,
         )
     }
   }

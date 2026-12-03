@@ -31,4 +31,6 @@ export const garden = {
 export const windUniforms = {
   uTime: { value: 0 },
   uWind: { value: 1 },
+  /** 0 = day, 1 = night. Flowers glow brighter at night. */
+  uNight: { value: 0 },
 }

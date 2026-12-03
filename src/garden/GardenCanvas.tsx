@@ -2,6 +2,7 @@ import { PerformanceMonitor } from '@react-three/drei'
 import { Canvas } from '@react-three/fiber'
 import { useEffect, useState } from 'react'
 import { Butterflies } from './Butterflies'
+import type { Theme } from './dayCycle'
 import { CAMERA_START, CameraRig } from './CameraRig'
 import { Effects } from './Effects'
 import { FlowerField } from './flowers/FlowerField'
@@ -15,10 +16,11 @@ interface Props {
   /** Element that receives pointer events (the hero), so the HTML overlay doesn't block them. */
   eventSource: HTMLElement
   reducedMotion: boolean
+  theme: Theme
   onReady?: () => void
 }
 
-export default function GardenCanvas({ eventSource, reducedMotion, onReady }: Props) {
+export default function GardenCanvas({ eventSource, reducedMotion, theme, onReady }: Props) {
   const [tier, setTier] = useState<Tier>(() => tierFromUrl() ?? detectTier(readDeviceInfo()))
   const config = configFor(tier, reducedMotion)
   const running = useRunning(eventSource)
@@ -36,7 +38,7 @@ export default function GardenCanvas({ eventSource, reducedMotion, onReady }: Pr
       aria-hidden
     >
       <PerformanceMonitor flipflops={2} onDecline={() => setTier(stepDown)} />
-      <SceneDriver reducedMotion={reducedMotion} eventSource={eventSource} />
+      <SceneDriver reducedMotion={reducedMotion} eventSource={eventSource} theme={theme} />
       <Sky />
       <Ground grass={config.grass} />
       <FlowerField count={config.flowers} />

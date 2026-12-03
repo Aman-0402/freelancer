@@ -1,12 +1,58 @@
-:root {
+/* Theme tokens. Dark is the default; [data-theme='light'] overrides. */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --ink: #efe9ff;
+  --ink-soft: #b7aed0;
+  --page-bg: linear-gradient(180deg, #0d0b1e 0%, #141130 35%, #1a1235 100%);
+  --petal: #ff8fb0;
+  --leaf: #9fd27a;
+  --card: rgba(255, 255, 255, 0.05);
+  --card-border: rgba(255, 255, 255, 0.1);
+  --card-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.8);
+  --glass: rgba(20, 16, 44, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-hover: rgba(255, 255, 255, 0.1);
+  --text-glow: 0 0 28px rgba(8, 6, 26, 0.9), 0 0 8px rgba(8, 6, 26, 0.7);
+  --veil: rgba(10, 8, 30, 0.5);
+  --veil-soft: rgba(10, 8, 30, 0.2);
+  --btn-bg: #f3ecff;
+  --btn-ink: #1a1433;
+  --btn-shadow: 0 10px 34px -10px rgba(190, 160, 255, 0.55);
+  --hint: rgba(239, 233, 255, 0.7);
+  --thumb: linear-gradient(135deg, #2b2468, #6b3f8f 55%, #c2577f);
+  --fallback:
+    radial-gradient(circle at 70% 28%, rgba(255, 248, 225, 0.85) 0 1.6%, rgba(180, 194, 255, 0.25) 2.2%, transparent 12%),
+    linear-gradient(180deg, #070a24 0%, #2a1f4f 55%, #1f2e2c 56%, #121a1c 100%);
+}
+
+[data-theme='light'] {
   color-scheme: light;
   --ink: #2a1f3d;
   --ink-soft: #5b4d6e;
-  --cream: #fff8ef;
+  --page-bg: linear-gradient(180deg, #fbe3c4 0%, #fff8ef 30%, #fdeff2 100%);
   --petal: #ff7e9d;
-  --sun: #ffc23c;
   --leaf: #5f8f45;
   --card: rgba(255, 255, 255, 0.72);
+  --card-border: rgba(255, 255, 255, 0.9);
+  --card-shadow: 0 20px 40px -24px rgba(90, 60, 80, 0.35);
+  --glass: rgba(255, 255, 255, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.7);
+  --glass-hover: rgba(255, 255, 255, 0.85);
+  --text-glow: 0 0 28px rgba(255, 244, 228, 0.85), 0 0 6px rgba(255, 244, 228, 0.6);
+  --veil: rgba(255, 246, 232, 0.62);
+  --veil-soft: rgba(255, 246, 232, 0.28);
+  --btn-bg: #2a1f3d;
+  --btn-ink: #ffffff;
+  --btn-shadow: 0 10px 30px -10px rgba(42, 31, 61, 0.6);
+  --hint: rgba(42, 31, 61, 0.75);
+  --thumb: linear-gradient(135deg, #ffd9a0, #ff9eb0 55%, #b9a4ff);
+  --fallback:
+    radial-gradient(ellipse 60% 40% at 30% 35%, rgba(255, 230, 170, 0.9), transparent 70%),
+    linear-gradient(180deg, #8fb8de 0%, #fbd79c 55%, #9dbb6a 56%, #5f8f45 100%);
+}
+
+:root {
   --radius: 22px;
   --font-display: 'Fraunces', Georgia, serif;
   --font-body: 'Inter', system-ui, sans-serif;
@@ -32,9 +78,10 @@ body {
   margin: 0;
   font-family: var(--font-body);
   color: var(--ink);
-  background: linear-gradient(180deg, #fbe3c4 0%, var(--cream) 30%, #fdeff2 100%);
+  background: var(--page-bg);
   -webkit-font-smoothing: antialiased;
   line-height: 1.6;
+  transition: color 0.4s ease;
 }
 
 a {
@@ -52,8 +99,8 @@ a {
   left: 1rem;
   top: -4rem;
   z-index: 100;
-  background: var(--ink);
-  color: #fff;
+  background: var(--btn-bg);
+  color: var(--btn-ink);
   padding: 0.6rem 1rem;
   border-radius: 10px;
 }
@@ -85,17 +132,25 @@ a {
   color: var(--petal);
   margin-left: 2px;
 }
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
 .nav ul {
   display: flex;
   gap: 0.35rem;
   margin: 0;
   padding: 0.35rem;
   list-style: none;
-  background: rgba(255, 255, 255, 0.55);
+}
+.nav ul,
+.theme-toggle {
+  background: var(--glass);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.7);
+  border: 1px solid var(--glass-border);
 }
 .nav a:not(.nav-logo) {
   display: block;
@@ -107,7 +162,21 @@ a {
   transition: background 0.2s;
 }
 .nav a:not(.nav-logo):hover {
-  background: rgba(255, 255, 255, 0.85);
+  background: var(--glass-hover);
+}
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  padding: 0;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+.theme-toggle:hover {
+  background: var(--glass-hover);
+  transform: rotate(-12deg);
 }
 
 /* Hero */
@@ -121,9 +190,7 @@ a {
 .hero-fallback {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(ellipse 60% 40% at 30% 35%, rgba(255, 230, 170, 0.9), transparent 70%),
-    linear-gradient(180deg, #8fb8de 0%, #fbd79c 55%, #9dbb6a 56%, #5f8f45 100%);
+  background: var(--fallback);
 }
 .hero-scene {
   position: absolute;
@@ -150,22 +217,22 @@ a {
   text-align: center;
   padding: 0 1.5rem 24vh;
   pointer-events: none;
-  text-shadow: 0 0 28px rgba(255, 244, 228, 0.85), 0 0 6px rgba(255, 244, 228, 0.6);
+  text-shadow: var(--text-glow);
 }
 .hero-content a {
   pointer-events: auto;
 }
-/* Soft light veil behind the text so it stays readable over the flowers. */
+/* Soft veil behind the text so it stays readable over the scene. */
 .hero-content::before {
   content: '';
   position: absolute;
   z-index: -1;
   left: 50%;
   top: 46%;
-  width: min(54rem, 110vw);
+  width: min(54rem, 100%);
   height: 30rem;
   transform: translate(-50%, -50%);
-  background: radial-gradient(closest-side, rgba(255, 246, 232, 0.62), rgba(255, 246, 232, 0.28) 60%, transparent);
+  background: radial-gradient(closest-side, var(--veil), var(--veil-soft) 60%, transparent);
   filter: blur(8px);
   pointer-events: none;
 }
@@ -212,7 +279,7 @@ a {
   transform: translateX(-50%);
   margin: 0;
   font-size: 0.8rem;
-  color: rgba(42, 31, 61, 0.75);
+  color: var(--hint);
   pointer-events: none;
   white-space: nowrap;
 }
@@ -243,15 +310,15 @@ a {
   transform: translateY(-2px);
 }
 .btn-primary {
-  background: var(--ink);
-  color: #fff;
-  box-shadow: 0 10px 30px -10px rgba(42, 31, 61, 0.6);
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+  box-shadow: var(--btn-shadow);
 }
 .btn-ghost {
-  background: rgba(255, 255, 255, 0.6);
+  background: var(--glass);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--glass-border);
 }
 
 /* Sections */
@@ -277,10 +344,10 @@ a {
 }
 .card {
   background: var(--card);
-  border: 1px solid rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--card-border);
   border-radius: var(--radius);
   padding: 1rem 1rem 1.4rem;
-  box-shadow: 0 20px 40px -24px rgba(90, 60, 80, 0.35);
+  box-shadow: var(--card-shadow);
 }
 .card-plain {
   padding: 1.6rem;
@@ -288,7 +355,7 @@ a {
 .card-thumb {
   aspect-ratio: 16 / 10;
   border-radius: calc(var(--radius) - 8px);
-  background: linear-gradient(135deg, #ffd9a0, #ff9eb0 55%, #b9a4ff);
+  background: var(--thumb);
   margin-bottom: 1rem;
 }
 .card-tag {
@@ -325,12 +392,26 @@ a {
     gap: 0;
   }
   .nav a:not(.nav-logo) {
-    padding: 0.35rem 0.6rem;
-    font-size: 0.82rem;
+    padding: 0.35rem 0.55rem;
+    font-size: 0.8rem;
+  }
+  .theme-toggle {
+    width: 2.3rem;
+    height: 2.3rem;
   }
   .hero-hint {
     white-space: normal;
     width: 90%;
     text-align: center;
+  }
+}
+
+@media (max-width: 440px) {
+  /* Logo + four links + toggle don't fit; keep the toggle and the links. */
+  .nav-logo {
+    display: none;
+  }
+  .nav {
+    justify-content: flex-end;
   }
 }

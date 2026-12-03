@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
+import { useTheme } from '../theme'
 
 const GardenCanvas = lazy(() => import('../garden/GardenCanvas'))
 
@@ -27,6 +28,7 @@ export function Hero() {
   const [webgl] = useState(hasWebGL)
   const [ready, setReady] = useState(false)
   const reducedMotion = useReducedMotion()
+  const [theme] = useTheme()
 
   return (
     <section id="top" className="hero" ref={setEl} aria-label="Introduction">
@@ -34,7 +36,7 @@ export function Hero() {
       {webgl && el && (
         <div className={`hero-scene${ready ? ' is-ready' : ''}`}>
           <Suspense fallback={null}>
-            <GardenCanvas eventSource={el} reducedMotion={reducedMotion} onReady={() => setReady(true)} />
+            <GardenCanvas eventSource={el} reducedMotion={reducedMotion} theme={theme} onReady={() => setReady(true)} />
           </Suspense>
         </div>
       )}
