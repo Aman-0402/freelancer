@@ -1,0 +1,94 @@
+import { DoubleSide, MeshStandardMaterial } from 'three'
+import { windUniforms } from '../store'
+
+interface Options {
+  /** Local height at which sway reaches full strength. */
+  windHeight: number
+  /** Adds per-instance petal tint, glow and hover scale (aPetal, aTint, aGlow attributes). */
+  flower?: boolean
+  color?: string
+}
+
+const WIND_GLSL = /* glsl */ `
+uniform float uTime;
+uniform float uWind;
+vec3 windOffset(vec3 base, float h) {
+  float w = sin(uTime * 1.3 + base.x * 0.35 + base.z * 0.25) * 0.6
+          + sin(uTime * 2.7 + base.x * 0.9 - base.z * 0.6) * 0.25;
+  float gust = 0.5 + 0.5 * sin(uTime * 0.4 + base.x * 0.05);
+  float bend = h * h * uWind * (0.08 + 0.12 * gust);
+  return vec3(w * bend, -abs(w) * bend * 0.3, w * bend * 0.45);
+}
+`
+
+/**
+ * MeshStandardMaterial patched with wind sway, and for flowers a petal tint,
+ * soft rim glow and hover glow so the garden reads as painterly under bloom.
+ */
+export function makeGardenMaterial({ windHeight, flower = false, color }: Options): MeshStandardMaterial {
+  const mat = new MeshStandardMaterial({
+    vertexColors: !color,
+    color: color ?? '#ffffff',
+    roughness: 0.78,
+    metalness: 0,
+    side: DoubleSide,
+  })
+
+  mat.onBeforeCompile = (shader) => {
+    shader.uniforms.uTime = windUniforms.uTime
+    shader.uniforms.uWind = windUniforms.uWind
+
+    const flowerVertHead = flower
+      ? `attribute float aPetal;
+attribute float aGlow;
+attribute vec3 aTint;
+varying float vPetal;
+varying float vGlow;
+varying vec3 vTint;`
+      : ''
+
+    const flowerVertBody = flower
+      ? `vPetal = aPetal;
+vGlow = aGlow;
+vTint = aTint;
+transformed *= 1.0 + aGlow * 0.14;`
+      : ''
+
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', `#include <common>\n${WIND_GLSL}\n${flowerVertHead}`)
+      .replace(
+        '#include <begin_vertex>',
+        `#include <begin_vertex>
+${flowerVertBody}
+#ifdef USE_INSTANCING
+  vec3 instBase = (instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
+  float windH = clamp(position.y / ${windHeight.toFixed(3)}, 0.0, 1.5);
+  transformed += inverse(mat3(instanceMatrix)) * windOffset(instBase, windH);
+#endif`,
+      )
+
+    if (flower) {
+      shader.fragmentShader = shader.fragmentShader
+        .replace(
+          '#include <common>',
+          `#include <common>
+varying float vPetal;
+varying float vGlow;
+varying vec3 vTint;`,
+        )
+        .replace(
+          '#include <color_fragment>',
+          `#include <color_fragment>
+diffuseColor.rgb *= mix(vec3(1.0), vTint, vPetal);`,
+        )
+        .replace(
+          '#include <emissivemap_fragment>',
+          `#include <emissivemap_fragment>
+float rim = pow(1.0 - abs(dot(normal, normalize(vViewPosition))), 2.0);
+totalEmissiveRadiance += diffuseColor.rgb * vPetal * (0.16 + rim * 0.4 + vGlow * 1.7);`,
+        )
+    }
+  }
+  mat.customProgramCacheKey = () => `garden-${flower ? 'flower' : 'plain'}-${windHeight}`
+  return mat
+}
