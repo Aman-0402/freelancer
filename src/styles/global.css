@@ -926,128 +926,155 @@ a {
   }
 }
 
-/* ---------- Home slide 2: "NEED A" + slot-machine reel of words ---------- */
+/* ---------- Home slide 2: "NEED A" + one word per scroll step ---------- */
 .need {
   position: relative;
-  /* Pinned for the extra 160vh of scroll that spins the reel. */
-  height: 260vh;
-}
-.need-sticky {
-  position: sticky;
-  top: 0;
   height: 100svh;
   display: flex;
   align-items: center;
   padding: 0 var(--edge);
   overflow: hidden;
 }
-/* Palettes: c1 → c2 for each word, tint for "NEED A" while that word is landed. */
-.is-w0 {
+/* Palettes: c1 → c2 for each word; the section's class sets the tint for "NEED A" and the glow. */
+.tone-trainer {
   --c1: #d9ff5c;
   --c2: #22d3c5;
   --tint: #effff0;
 }
-.is-w1 {
+.tone-website {
   --c1: #ff7eb6;
   --c2: #9b6bff;
   --tint: #fff0f7;
 }
-.is-w2 {
+.tone-developer {
   --c1: #ffd23f;
   --c2: #ff5e3a;
   --tint: #fff6e6;
 }
-[data-theme='light'] .is-w0 {
+[data-theme='light'] .tone-trainer {
   --c1: #16a34a;
   --c2: #0e8fa0;
   --tint: #1f3b2c;
 }
-[data-theme='light'] .is-w1 {
+[data-theme='light'] .tone-website {
   --c1: #e0337a;
   --c2: #7a3cff;
   --tint: #3d2240;
 }
-[data-theme='light'] .is-w2 {
+[data-theme='light'] .tone-developer {
   --c1: #f59e0b;
   --c2: #e2560f;
   --tint: #3e2a1c;
 }
+/* Soft colored aura behind the line, following the current word. */
+.need::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 70vmax;
+  height: 40vmax;
+  translate: -30% -50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--c2) 22%, transparent), transparent);
+  filter: blur(40px);
+  transition: background 0.9s ease;
+  pointer-events: none;
+}
 .need-line {
+  position: relative;
   display: flex;
-  align-items: flex-start;
-  gap: 0.22em;
+  align-items: flex-end;
+  gap: 0.2em;
   /* Anton: condensed poster block letters. */
   font-family: 'Anton', Impact, sans-serif;
   font-weight: 400;
   text-transform: uppercase;
-  /* Longest phrase ("NEED A DEVELOPER?") spans the content width. */
-  font-size: clamp(2.4rem, calc((min(100vw, var(--content-max) + 2 * var(--gutter)) - 2 * var(--gutter)) / 7.9), 13rem);
+  /* Base size; "NEED A" is 0.72x, words 1.32x–1.44x (see .need-w). Longest phrase ("NEED A DEVELOPER?") spans the content width. */
+  font-size: clamp(2rem, calc((min(100vw, var(--content-max) + 2 * var(--gutter)) - 2 * var(--gutter)) / 8.9), 10.5rem);
   line-height: 1;
   white-space: nowrap;
   text-decoration: none;
 }
 .need-a {
+  font-size: 0.72em;
+  line-height: 1;
+  /* Sit on the same baseline as the bigger word. */
+  margin-bottom: 0.02em;
   color: var(--tint);
-  transition: color 0.5s ease;
+  transition: color 0.9s ease;
 }
-/* The reel window: exactly one word tall; the strip slides behind it. */
+/* Window exactly one line tall; all words stack in the same cell (width = widest). */
 .need-reel {
-  display: block;
-  height: 1em;
+  display: grid;
+  align-items: end;
+  /* Tall enough for the biggest word. */
+  height: 1.44em;
   overflow: hidden;
-  filter: drop-shadow(0 0 0.2em color-mix(in srgb, var(--c2) 45%, transparent));
-  transition: filter 0.5s ease;
-}
-.need-strip {
-  display: block;
-  will-change: transform;
+  /* Let the glow spill past the clip a little. */
+  padding: 0 0.15em;
+  margin: 0 -0.15em;
 }
 .need-w {
+  grid-area: 1 / 1;
   display: block;
   height: 1em;
   line-height: 1;
+  white-space: nowrap;
+}
+/* Word sizes relative to the base: Website and Trainer 1.44x, Developer 1.32x. */
+.need-w.tone-website,
+.need-w.tone-trainer {
+  font-size: 1.44em;
+}
+.need-w.tone-developer {
+  font-size: 1.32em;
+}
+.need-ch {
+  display: inline-block;
   color: transparent;
-  background-image:
-    linear-gradient(100deg, transparent 42%, rgba(255, 255, 255, 0.75) 50%, transparent 58%),
-    linear-gradient(90deg, var(--c1), var(--c2));
-  background-size:
-    300% 100%,
-    100% 100%;
-  background-repeat: no-repeat;
+  background: linear-gradient(90deg, var(--c1), var(--c2));
+  /* Each letter shows its slice of the word's gradient. */
+  background-size: calc(var(--n, 10) * 100%) 100%;
+  background-position: calc(var(--k) / (var(--n, 10) - 1) * 100%) 0;
   -webkit-background-clip: text;
   background-clip: text;
-  animation: need-sheen 4.5s ease-in-out infinite;
+  text-shadow: none;
+  transform: translateY(105%);
+  transition:
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.6s ease;
+  transition-delay: calc(var(--k) * 32ms);
 }
-@keyframes need-sheen {
-  0% {
-    background-position:
-      100% 0,
-      0 0;
-  }
-  45%,
-  100% {
-    background-position:
-      0% 0,
-      0 0;
-  }
+.need-w.is-active .need-ch {
+  transform: none;
+  transition-delay: calc(120ms + var(--k) * 32ms);
+}
+.need-w.is-above .need-ch {
+  transform: translateY(-105%);
+  opacity: 0;
+}
+.need-w.is-below .need-ch {
+  opacity: 0;
 }
 .need-line:focus-visible {
   outline: 3px solid var(--c1);
   outline-offset: 0.12em;
 }
-/* Phones: "NEED A" above the reel, so the words can be much bigger. */
+/* Phones: "NEED A" above the word, so the words can be much bigger. */
 @media (max-width: 600px) {
   .need-line {
     flex-direction: column;
     gap: 0.05em;
-    font-size: clamp(2.4rem, calc((100vw - 2 * var(--gutter)) / 4.9), 7rem);
+    align-items: flex-start;
+    font-size: clamp(1.8rem, calc((100vw - 2 * var(--gutter)) / 6.7), 5.5rem);
   }
   .need-a {
     font-size: 0.42em;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .need-w {
-    animation: none;
+  .need-ch {
+    transition-duration: 0.01ms;
+    transition-delay: 0s;
   }
 }

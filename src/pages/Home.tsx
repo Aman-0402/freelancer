@@ -1,7 +1,7 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { Link } from 'wouter'
 import { Hero } from '../components/Hero'
-import { NeedStatement } from '../components/NeedStatement'
+import { NEED_WORDS, NeedStatement } from '../components/NeedStatement'
 import { ProjectCard } from '../components/ProjectCard'
 import { Stats } from '../components/Stats'
 import { PROFILE, TRAINED_AT } from '../content/profile'
@@ -14,11 +14,12 @@ export default function Home() {
   usePageMeta()
   // Garden → block letters move like slides.
   const slide2 = useRef<HTMLElement>(null)
-  useSlideSnap(slide2)
+  const [word, setWord] = useState(0)
+  useSlideSnap(slide2, { count: NEED_WORDS.length, index: word, setIndex: setWord })
   return (
     <>
       <Hero />
-      <NeedStatement ref={slide2} />
+      <NeedStatement ref={slide2} index={word} />
 
       <section id="intro" className="section intro">
         <p className="eyebrow reveal">{PROFILE.title} · Available for projects & training</p>
