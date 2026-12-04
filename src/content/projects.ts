@@ -40,6 +40,22 @@ export const PROJECTS: Project[] = [
     preview: { desktop: '/images/work/certibyt-desktop.webp', mobile: '/images/work/certibyt-mobile.webp' },
   },
   {
+    slug: 'deepsetu',
+    title: 'DeepSetu AI',
+    tag: 'EdTech · Training platform',
+    blurb: 'Platform for a training company: programs for students and colleges, and expert trainers matched to institutes.',
+    live: 'https://deepsetuai.in',
+    stack: ['React', 'TypeScript', 'Django', 'DRF', 'MySQL', 'Tailwind CSS', 'three.js', 'i18next'],
+    highlights: [
+      'Public site in English and Hindi, with SEO metadata and a generated sitemap.',
+      'Staff and trainer dashboard: trainer onboarding pipeline, blog editor and an MoU tracker for college collaborations.',
+      'Courses with enrolment and progress tracking, plus an exam host: question bank, timed exams, automatic grading and CSV export.',
+      'React 19 + TypeScript front end on a Django REST API and admin with MySQL, served behind a strict Content Security Policy.',
+    ],
+    accent: ['#2b5cff', '#7c3aed'],
+    // deepsetuai.in blocks framing (frame-ancestors 'none'), so show captures instead.
+    preview: { desktop: '/images/work/deepsetu-desktop.webp', mobile: '/images/work/deepsetu-mobile.webp' },
+  },  {
     slug: 'consultme',
     title: 'ConsultME',
     tag: 'Marketplace · Real-time',

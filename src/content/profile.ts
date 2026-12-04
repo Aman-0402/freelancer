@@ -21,7 +21,7 @@ export const PROFILE = {
 export const STATS = [
   { value: '2000+', label: 'students trained' },
   { value: '3+', label: 'years in industry & training' },
-  { value: '4', label: 'full-stack products shipped' },
+  { value: '5', label: 'full-stack products shipped' },
   { value: '186', label: 'automated tests in one SaaS' },
 ]
 
