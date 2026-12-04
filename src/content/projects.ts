@@ -11,6 +11,13 @@ export interface Project {
   highlights: string[]
   /** Accent gradient for the card thumbnail. */
   accent: [string, string]
+  /** Full-page captures of the live site, shown in a browser frame ("real view"). */
+  preview?: { desktop: string; mobile?: string }
+  /**
+   * True only if the live site allows being framed (no X-Frame-Options: DENY and no
+   * restrictive frame-ancestors). Then the detail page embeds the real site in an iframe.
+   */
+  embed?: boolean
 }
 
 export const PROJECTS: Project[] = [
@@ -29,13 +36,15 @@ export const PROJECTS: Project[] = [
       '186 automated tests across 7 apps covering RBAC, tenant isolation, analytics and commerce flows.',
     ],
     accent: ['#5b4bff', '#c24bff'],
+    // certibyt.com sends X-Frame-Options: DENY, so it can't be framed: show captures instead.
+    preview: { desktop: '/images/work/certibyt-desktop.webp', mobile: '/images/work/certibyt-mobile.webp' },
   },
   {
     slug: 'consultme',
     title: 'ConsultME',
     tag: 'Marketplace · Real-time',
     blurb: 'Consultancy marketplace with real-time chat, session booking and escrow payments.',
-    live: 'https://consultmee.in',
+    // consultmee.in did not resolve (Dec 2026); add the live URL back once it's up.
     github: 'https://github.com/Aman-0402/ConsultME',
     stack: ['Django', 'DRF', 'React', 'Redis', 'Celery', 'Django Channels', 'MySQL', 'JWT'],
     highlights: [

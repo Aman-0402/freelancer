@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Route, Switch, useLocation } from 'wouter'
+import { Footer } from './components/Footer'
 import { Nav } from './components/Nav'
 import About from './pages/About'
 import Contact from './pages/Contact'
@@ -9,8 +10,8 @@ import ProjectDetail from './pages/ProjectDetail'
 import Services from './pages/Services'
 import Training from './pages/Training'
 import Work from './pages/Work'
-import { PROFILE } from './content/profile'
 import { useReveal, useScrolledTo } from './scroll'
+import { useSpotlight } from './spotlight'
 
 export default function App() {
   const [location] = useLocation()
@@ -18,6 +19,7 @@ export default function App() {
   // Home hides the nav over the garden and the block-letter slide; it appears with the 3rd section (#intro). Inner pages show it right away.
   const scrolled = useScrolledTo('#intro', 0.4, location)
   useReveal(location)
+  useSpotlight()
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -41,9 +43,7 @@ export default function App() {
           <Route component={NotFound} />
         </Switch>
       </main>
-      <footer className="footer">
-        © {new Date().getFullYear()} {PROFILE.name} · {PROFILE.title} · {PROFILE.location}
-      </footer>
+      <Footer />
     </>
   )
 }

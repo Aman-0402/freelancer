@@ -1,6 +1,6 @@
 import { Link } from 'wouter'
 import { PageHeader } from '../components/PageHeader'
-import { ProjectThumb } from '../components/ProjectCard'
+import { RealView } from '../components/RealView'
 import { findProject, PROJECTS } from '../content/projects'
 import { usePageMeta } from '../usePageMeta'
 import NotFound from './NotFound'
@@ -31,8 +31,11 @@ export default function ProjectDetail({ slug }: { slug: string }) {
         </div>
       </PageHeader>
 
+      <div className="section realview-section">
+        <RealView project={project} />
+      </div>
+
       <article className="section section-narrow case">
-        <ProjectThumb project={project} className="case-hero reveal" />
         <h2 className="reveal">What I built</h2>
         <ul className="ticks ticks-lg reveal">
           {project.highlights.map((h) => (

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'wouter'
 import { useTheme } from '../theme'
 
-const LINKS = [
+export const NAV_LINKS = [
   { href: '/work', label: 'Work' },
   { href: '/services', label: 'Services' },
   { href: '/training', label: 'Training' },
@@ -36,7 +36,7 @@ export function Nav({ visible }: { visible: boolean }) {
         </button>
         <nav aria-label="Main" id="main-menu">
           <ul>
-            {LINKS.map((l) => {
+            {NAV_LINKS.map((l) => {
               const active = location === l.href || location.startsWith(`${l.href}/`)
               return (
                 <li key={l.href}>

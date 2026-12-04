@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { Link } from 'wouter'
+import { CopyEmail } from '../components/CopyEmail'
 import { Hero } from '../components/Hero'
 import { Intro } from '../components/Intro'
 import { NEED_WORDS, NeedStatement } from '../components/NeedStatement'
@@ -56,13 +57,21 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section-narrow contact">
-        <h2 className="reveal">Have a product idea or a team to train?</h2>
-        <p className="reveal">Tell me what you’re building. I’ll reply within a day with next steps.</p>
-        <div className="hero-actions reveal">
-          <Link href="/contact" className="btn btn-primary">
-            Get in touch
-          </Link>
+      <section className="section">
+        <div className="cta reveal">
+          <p className="cta-eyebrow">Let’s talk</p>
+          <h2>
+            Have a product idea
+            <br />
+            or a team to train?
+          </h2>
+          <p>Tell me what you’re building. I reply within a day.</p>
+          <div className="cta-actions">
+            <Link href="/contact" className="btn btn-primary btn-lg">
+              Start a project
+            </Link>
+            <CopyEmail className="btn btn-ghost btn-lg" />
+          </div>
         </div>
       </section>
     </>
