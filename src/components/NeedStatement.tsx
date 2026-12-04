@@ -1,5 +1,8 @@
-import { type CSSProperties, forwardRef } from 'react'
+import { type CSSProperties, forwardRef, lazy, type RefObject, Suspense, useEffect, useRef, useState } from 'react'
 import { Link } from 'wouter'
+import { useTheme } from '../theme'
+
+const NeedScene = lazy(() => import('../need/NeedScene'))
 
 export const NEED_WORDS = [
   { word: 'Website?', href: '/services', tone: 'website' },
@@ -7,16 +10,75 @@ export const NEED_WORDS = [
   { word: 'Developer?', href: '/about', tone: 'developer' },
 ] as const
 
+function hasWebGL(): boolean {
+  try {
+    return !!document.createElement('canvas').getContext('webgl2')
+  } catch {
+    return false
+  }
+}
+
+function useMedia(query: string) {
+  const [match, setMatch] = useState(() => window.matchMedia(query).matches)
+  useEffect(() => {
+    const mq = window.matchMedia(query)
+    const on = () => setMatch(mq.matches)
+    mq.addEventListener('change', on)
+    return () => mq.removeEventListener('change', on)
+  }, [query])
+  return match
+}
+
+/** `near`: within a screen of the viewport (load the 3D); `visible`: on screen (render it). */
+function useNearAndVisible(ref: RefObject<HTMLElement | null>) {
+  const [near, setNear] = useState(false)
+  const [visible, setVisible] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const nearIO = new IntersectionObserver(([e]) => e.isIntersecting && setNear(true), { rootMargin: '100% 0px' })
+    const visIO = new IntersectionObserver(([e]) => setVisible(e.isIntersecting))
+    nearIO.observe(el)
+    visIO.observe(el)
+    return () => {
+      nearIO.disconnect()
+      visIO.disconnect()
+    }
+  }, [ref])
+  return { near, visible }
+}
+
 /**
  * Full-screen slide after the garden: "NEED A" stays put and the word beside it
  * changes one step per scroll (driven by useSlideSnap). Letters of the old word slide
  * up out of a clipped window one after another while the new word's letters rise in.
- * The current word links to its page.
+ * Behind it, a particle shape for the current word (see need/NeedScene). The current
+ * word links to its page.
  */
 export const NeedStatement = forwardRef<HTMLElement, { index: number }>(function NeedStatement({ index }, ref) {
   const current = NEED_WORDS[index]
+  const sectionRef = useRef<HTMLElement | null>(null)
+  const { near, visible } = useNearAndVisible(sectionRef)
+  const [webgl] = useState(hasWebGL)
+  const [theme] = useTheme()
+  const reducedMotion = useMedia('(prefers-reduced-motion: reduce)')
+  const compact = useMedia('(max-width: 600px)')
+
   return (
-    <section ref={ref} className={`need is-w${index} tone-${current.tone}`} aria-label="How I can help">
+    <section
+      ref={(node) => {
+        sectionRef.current = node
+        if (typeof ref === 'function') ref(node)
+        else if (ref) ref.current = node
+      }}
+      className={`need is-w${index} tone-${current.tone}`}
+      aria-label="How I can help"
+    >
+      {webgl && near && (
+        <Suspense fallback={null}>
+          <NeedScene tone={current.tone} theme={theme} reducedMotion={reducedMotion} running={visible} compact={compact} />
+        </Suspense>
+      )}
       <Link href={current.href} className="need-line" aria-label={`Need a ${current.word}`}>
         <span className="need-a" aria-hidden>
           Need a
