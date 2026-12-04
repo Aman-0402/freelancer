@@ -23,9 +23,9 @@ const CAMERA = new Vector3(...CAMERA_START)
 /** Fraction of the camera→moon line where called butterflies gather: ~7 units out, nearer than the moon's depth. */
 const MOON_GATHER = 0.14
 
-const WING_COLORS = ['#ff9a3c', '#7ec8ff', '#ffe36e', '#ff7eb6', '#b892ff', '#ffffff', '#6fe3c1']
+export const WING_COLORS = ['#ff9a3c', '#7ec8ff', '#ffe36e', '#ff7eb6', '#b892ff', '#ffffff', '#6fe3c1']
 
-function wingGeometry(): BufferGeometry {
+export function wingGeometry(): BufferGeometry {
   const parts: BufferGeometry[] = []
   for (const side of [1, -1]) {
     const g = new PlaneGeometry(0.5, 0.62, 6, 6)
@@ -43,7 +43,7 @@ function wingGeometry(): BufferGeometry {
   return merged
 }
 
-const vertexShader = /* glsl */ `
+export const vertexShader = /* glsl */ `
   attribute float aSide;
   attribute float aPhase;
   attribute vec3 aColor;
@@ -66,7 +66,7 @@ const vertexShader = /* glsl */ `
   }
 `
 
-const fragmentShader = /* glsl */ `
+export const fragmentShader = /* glsl */ `
   varying vec2 vWing;
   varying float vBody;
   varying vec3 vColor;

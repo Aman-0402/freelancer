@@ -126,35 +126,70 @@ export function websiteShape(n: number, r: Rand): Float32Array {
   )
 }
 
-/** A graduation cap: diamond board on a round cap, button and a hanging tassel. Tilted to show the board. */
+/** Point on a horizontal ring (circle in XZ) at height y. */
+const ring = (y: number, radius: number, t = 0.04): Part['sample'] => (r) => {
+  const a = r() * Math.PI * 2
+  return [Math.cos(a) * radius + jitter(r, t), y + jitter(r, t), Math.sin(a) * radius + jitter(r, t)]
+}
+
+/** A lightbulb (ideas, teaching): glass bulb, coil filament, screw base, and short light rays. */
 export function trainerShape(n: number, r: Rand): Float32Array {
-  const half = 1.75
-  const board: Part['sample'] = (rr) => {
-    // Square rotated 45° in the XZ plane, thin in Y.
-    const u = (rr() - 0.5) * 2 * half
-    const v = (rr() - 0.5) * 2 * half
-    const c = Math.SQRT1_2
-    return [(u - v) * c, 0.55 + jitter(rr, 0.08), (u + v) * c]
+  const cy = 0.45
+  const R = 1.35
+  const neckTop = -0.55
+  // Glass: sphere surface above the neck.
+  const glass: Part['sample'] = (rr) => {
+    for (;;) {
+      const u = rr() * 2 - 1
+      const a = rr() * Math.PI * 2
+      const s = Math.sqrt(1 - u * u)
+      const y = cy + u * R
+      if (y > neckTop) return [Math.cos(a) * s * R, y, Math.sin(a) * s * R]
+    }
   }
-  const cap: Part['sample'] = (rr) => {
+  const neckR = Math.sqrt(R * R - (neckTop - cy) ** 2)
+  // Neck: glass narrowing from the sphere down to the base.
+  const neck: Part['sample'] = (rr) => {
+    const t = rr()
     const a = rr() * Math.PI * 2
-    const y = -0.65 + rr() * 1.15
-    const radius = 1.05 + (0.55 - y) * 0.06
-    return [Math.cos(a) * radius, y, Math.sin(a) * radius]
+    const radius = neckR + (0.6 - neckR) * t
+    return [Math.cos(a) * radius, neckTop - t * 0.5, Math.sin(a) * radius]
   }
-  const corner: Vec = [half * Math.SQRT2 * 0.92, 0.6, 0]
+  const base: Part['sample'] = (rr) => {
+    const a = rr() * Math.PI * 2
+    return [Math.cos(a) * 0.6, -1.05 - rr() * 0.7, Math.sin(a) * 0.6]
+  }
+  // Coil filament: a small helix between two support wires.
+  const coil: Part['sample'] = (rr) => {
+    const t = rr()
+    const a = t * Math.PI * 2 * 6
+    return [-0.32 + t * 0.64, cy - 0.05 + Math.cos(a) * 0.1, Math.sin(a) * 0.1]
+  }
+  const rays: Part[] = []
+  for (let i = 0; i < 7; i++) {
+    const ang = (-30 + (i * 240) / 6) * (Math.PI / 180)
+    const dir: Vec = [Math.cos(ang), Math.sin(ang), 0]
+    rays.push({
+      weight: 0.12,
+      sample: stroke([dir[0] * 1.75, cy + dir[1] * 1.75, 0], [dir[0] * 2.3, cy + dir[1] * 2.3, 0], 0.05),
+    })
+  }
   return build(
     [
-      { weight: 3.2, sample: board },
-      { weight: 1.9, sample: cap },
-      { weight: 0.25, sample: disc(0, 0.62, 0, 0.16) },
-      { weight: 0.35, sample: stroke([0, 0.64, 0], corner, 0.035) },
-      { weight: 0.35, sample: stroke(corner, [corner[0], -0.9, 0], 0.035) },
-      { weight: 0.3, sample: stroke([corner[0], -0.9, 0], [corner[0], -1.4, 0], 0.13) },
+      { weight: 3.4, sample: glass },
+      { weight: 0.7, sample: neck },
+      { weight: 1.0, sample: base },
+      { weight: 0.18, sample: ring(-1.22, 0.64) },
+      { weight: 0.18, sample: ring(-1.42, 0.64) },
+      { weight: 0.18, sample: ring(-1.62, 0.64) },
+      { weight: 0.1, sample: disc(0, -1.85, 0, 0.25) },
+      { weight: 0.5, sample: coil },
+      { weight: 0.18, sample: stroke([-0.32, cy - 0.05, 0], [-0.28, -0.95, 0], 0.025) },
+      { weight: 0.18, sample: stroke([0.32, cy - 0.05, 0], [0.28, -0.95, 0], 0.025) },
+      ...rays,
     ],
     n,
     r,
-    0.55,
   )
 }
 
