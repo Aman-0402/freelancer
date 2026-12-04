@@ -10,13 +10,13 @@ import Services from './pages/Services'
 import Training from './pages/Training'
 import Work from './pages/Work'
 import { PROFILE } from './content/profile'
-import { useReveal, useScrolledPast } from './scroll'
+import { useReveal, useScrolledTo } from './scroll'
 
 export default function App() {
   const [location] = useLocation()
   const isHome = location === '/'
-  // Home hides the nav over the garden until the visitor scrolls; inner pages show it right away.
-  const scrolled = useScrolledPast(0.35)
+  // Home hides the nav over the garden and the block-letter slide; it appears with the 3rd section (#intro). Inner pages show it right away.
+  const scrolled = useScrolledTo('#intro', 0.4, location)
   useReveal(location)
 
   useEffect(() => {

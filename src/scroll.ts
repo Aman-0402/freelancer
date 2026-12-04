@@ -1,13 +1,18 @@
 import { useEffect, useState } from 'react'
 
-/** True once the page is scrolled past `fraction` of the viewport height. */
-export function useScrolledPast(fraction: number): boolean {
+/**
+ * True once the element matching `selector` has scrolled up to `fraction` of the
+ * viewport height from the top. False while it's lower, or if it doesn't exist.
+ * Re-checks when `key` changes (e.g. the route), since the element may be new.
+ */
+export function useScrolledTo(selector: string, fraction: number, key: string): boolean {
   const [past, setPast] = useState(false)
   useEffect(() => {
     let frame = 0
     const check = () => {
       frame = 0
-      setPast(window.scrollY > window.innerHeight * fraction)
+      const el = document.querySelector(selector)
+      setPast(!!el && el.getBoundingClientRect().top <= window.innerHeight * fraction)
     }
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(check)
@@ -20,7 +25,7 @@ export function useScrolledPast(fraction: number): boolean {
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
     }
-  }, [fraction])
+  }, [selector, fraction, key])
   return past
 }
 

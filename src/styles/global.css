@@ -54,6 +54,11 @@
   --radius: 22px;
   --font-display: 'Fraunces', Georgia, serif;
   --font-body: 'Inter', system-ui, sans-serif;
+  /* Max width of page content, site-wide. */
+  --content-max: 1450px;
+  --gutter: clamp(1.2rem, 4vw, 3rem);
+  /* Side padding that also centers content to --content-max on wide screens. */
+  --edge: max(var(--gutter), calc((100% - var(--content-max)) / 2 + var(--gutter)));
 }
 
 *,
@@ -114,7 +119,7 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 1.1rem clamp(1.2rem, 4vw, 3rem);
+  padding: 1.1rem var(--edge);
   pointer-events: none;
   /* Hidden over the garden; slides in after the first scroll. */
   visibility: hidden;
@@ -330,9 +335,9 @@ a {
 
 /* Sections */
 .section {
-  max-width: 72rem;
+  max-width: calc(var(--content-max) + 2 * var(--gutter));
   margin: 0 auto;
-  padding: clamp(4rem, 10vw, 7rem) clamp(1.2rem, 4vw, 3rem);
+  padding: clamp(4rem, 10vw, 7rem) var(--gutter);
 }
 .section-narrow {
   max-width: 44rem;
@@ -388,7 +393,7 @@ a {
 }
 
 .footer {
-  padding: 2rem;
+  padding: 2rem var(--edge);
   text-align: center;
   font-size: 0.85rem;
   color: var(--ink-soft);
@@ -438,7 +443,7 @@ a {
 }
 .page-header-inner {
   position: relative;
-  max-width: 48rem;
+  max-width: var(--content-max);
   margin: 0 auto;
 }
 .page-header h1 {
@@ -450,7 +455,8 @@ a {
   letter-spacing: -0.02em;
 }
 .page-header-lede {
-  margin-top: 1rem;
+  max-width: 46rem;
+  margin: 1rem auto 0;
   color: var(--ink-soft);
   font-size: clamp(1rem, 1.6vw, 1.15rem);
 }
@@ -780,7 +786,7 @@ a {
 }
 .about-intro {
   position: relative;
-  max-width: 64rem;
+  max-width: var(--content-max);
   margin: 0 auto;
   display: grid;
   grid-template-columns: minmax(0, 18rem) 1fr;
@@ -917,5 +923,96 @@ a {
   }
   .about-header .header-actions {
     justify-content: center;
+  }
+}
+
+/* ---------- Home slide 2: full-screen block letters ("Need a Trainer?") ---------- */
+.need {
+  position: relative;
+  /* Pinned for the extra 160vh of scroll while the lines fill. */
+  height: 260vh;
+  --need-stroke: color-mix(in srgb, var(--ink) 42%, transparent);
+  --need-w1: #ffe36e;
+  --need-w2: #ff8a3c;
+}
+[data-theme='light'] .need {
+  --need-w1: #7a3cff;
+  --need-w2: #e2560f;
+}
+.need-sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--edge);
+  overflow: hidden;
+}
+.need-lines {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.4rem, 2vh, 1.4rem);
+}
+.need-line {
+  align-self: flex-start;
+  /* Anton: condensed poster block letters, with clean contours for the outline. */
+  font-family: 'Anton', Impact, sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  /* Longest line ("NEED A DEVELOPER?") spans the content width. */
+  font-size: clamp(2.4rem, calc((min(100vw, var(--content-max) + 2 * var(--gutter)) - 2 * var(--gutter)) / 7.4), 13rem);
+  line-height: 1;
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+  text-decoration: none;
+  color: transparent;
+  -webkit-text-stroke: max(1px, 0.016em) var(--need-stroke);
+}
+.need-line span {
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  transition: background-size 0.08s linear;
+}
+.need-a {
+  background-image: linear-gradient(var(--ink), var(--ink));
+  background-size: calc(var(--f1, 0) * 100%) 100%;
+}
+.need-w {
+  background-image: linear-gradient(90deg, var(--need-w1), var(--need-w2));
+  background-size: calc(var(--f2, 0) * 100%) 100%;
+}
+.need-line:hover span,
+.need-line:focus-visible span {
+  background-size: 100% 100%;
+  transition-duration: 0.35s;
+}
+.need-line.is-lit .need-w {
+  filter: drop-shadow(0 0 0.25em color-mix(in srgb, var(--need-w1) 35%, transparent));
+}
+.need-line:focus-visible {
+  outline: 3px solid var(--need-w1);
+  outline-offset: 0.12em;
+}
+@media (prefers-reduced-motion: reduce) {
+  .need {
+    height: auto;
+  }
+  .need-sticky {
+    position: static;
+    height: auto;
+    min-height: 100svh;
+  }
+}
+/* Phones: "NEED A" above each word, so the words can be much bigger. */
+@media (max-width: 600px) {
+  .need-line {
+    font-size: clamp(2.4rem, calc((100vw - 2 * var(--gutter)) / 4.9), 7rem);
+    line-height: 0.92;
+  }
+  .need-a {
+    display: block;
+    font-size: 0.42em;
+    line-height: 1.1;
   }
 }
