@@ -4,8 +4,7 @@ import { PROFILE } from '../content/profile'
 const STACK = ['React', 'TypeScript', 'Django', 'Node.js', 'Python', 'GenAI', 'PostgreSQL', 'AWS', 'three.js']
 
 /**
- * A holographic ID card. It tilts toward the cursor with a rainbow foil and a glare
- * that follow the pointer, floats when idle, and flips on click to show the stack.
+ * A holographic ID card with a cutout portrait that pops out of its top edge. It tilts\n * toward the cursor with a rainbow foil and a glare that follow the pointer, floats when\n * idle, and flips on click to show the stack.
  * Rings with glowing dots orbit behind it.
  */
 export function HoloCard() {
@@ -54,21 +53,25 @@ export function HoloCard() {
         >
           <span className="holo-inner" aria-hidden>
             <span className="holo-face holo-front">
-              {photoFailed ? (
-                <span className="holo-monogram">{PROFILE.initials}</span>
-              ) : (
-                <img className="holo-photo" src={PROFILE.photo} alt="" onError={() => setPhotoFailed(true)} />
-              )}
+              {photoFailed && <span className="holo-monogram">{PROFILE.initials}</span>}
               <span className="holo-top">
                 <span className="holo-chip" />
                 <span>Vadodara · IN</span>
               </span>
-              <span className="holo-bottom">
-                <span className="holo-name">{PROFILE.name}</span>
-                <span className="holo-role">{PROFILE.title}</span>
-              </span>
               <span className="holo-foil" />
               <span className="holo-glare" />
+            </span>
+            {/* The cutout portrait sits on its own depth layer: clipped to the card at the
+                bottom and sides, its head rises above the top edge. */}
+            {!photoFailed && (
+              <span className="holo-person">
+                <img src={PROFILE.photo} alt="" onError={() => setPhotoFailed(true)} />
+              </span>
+            )}
+            <span className="holo-shine" />
+            <span className="holo-label">
+              <span className="holo-name">{PROFILE.name}</span>
+              <span className="holo-role">{PROFILE.title}</span>
             </span>
             <span className="holo-face holo-back">
               <span className="holo-back-title">Stack</span>

@@ -9,7 +9,7 @@ export const PROFILE = {
     'Full-stack developer and IT trainer with 3+ years across industry and training. I design and ship multi-tenant SaaS platforms, marketplaces and real-time systems with Django, React and Generative AI — and I’ve trained 2000+ students across leading universities.',
   location: 'Vadodara, Gujarat, India',
   email: 'think.like.ai.aman@gmail.com',
-  photo: '/images/aman.jpg',
+  photo: '/images/aman.webp',
   links: {
     github: 'https://github.com/Aman-0402',
     // Add your profile URLs here; empty links are hidden.
