@@ -1,10 +1,9 @@
 import { useRef, useState } from 'react'
 import { Link } from 'wouter'
 import { Hero } from '../components/Hero'
+import { Intro } from '../components/Intro'
 import { NEED_WORDS, NeedStatement } from '../components/NeedStatement'
 import { ProjectCard } from '../components/ProjectCard'
-import { Stats } from '../components/Stats'
-import { PROFILE, TRAINED_AT } from '../content/profile'
 import { PROJECTS } from '../content/projects'
 import { SERVICES } from '../content/services'
 import { useSlideSnap } from '../slideSnap'
@@ -21,28 +20,7 @@ export default function Home() {
       <Hero />
       <NeedStatement ref={slide2} index={word} />
 
-      <section id="intro" className="section intro">
-        <p className="eyebrow reveal">{PROFILE.title} · Available for projects & training</p>
-        <h1 className="reveal">{PROFILE.name}</h1>
-        <p className="intro-headline reveal">{PROFILE.headline}</p>
-        <p className="lede reveal">{PROFILE.summary}</p>
-        <div className="hero-actions reveal">
-          <Link href="/contact" className="btn btn-primary">
-            Start a project
-          </Link>
-          <Link href="/training" className="btn btn-ghost">
-            Book a training
-          </Link>
-        </div>
-      </section>
-
-      <section className="section section-tight">
-        <Stats />
-        <p className="trained-at reveal">
-          <span>Trained & built at</span>
-          {TRAINED_AT.join('  ·  ')}
-        </p>
-      </section>
+      <Intro />
 
       <section className="section">
         <div className="section-head">

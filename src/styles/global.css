@@ -232,37 +232,12 @@ a {
   pointer-events: none;
 }
 
-/* Intro: first content below the garden */
-.intro {
-  min-height: 70vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-}
 .eyebrow {
   margin: 0 0 0.8rem;
   font-size: 0.85rem;
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--ink-soft);
-}
-.intro h1 {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(3rem, 9vw, 6.5rem);
-  line-height: 0.95;
-  letter-spacing: -0.02em;
-}
-.intro h1 span {
-  display: block;
-  margin-top: 0.4rem;
-  font-weight: 400;
-  font-style: italic;
-  font-size: 0.42em;
   color: var(--ink-soft);
 }
 .lede {
@@ -583,19 +558,6 @@ a {
   border: 0;
 }
 
-.intro-headline {
-  max-width: 40rem;
-  margin: 1.1rem 0 0;
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: clamp(1.4rem, 3vw, 2rem);
-  line-height: 1.25;
-  color: var(--ink-soft);
-}
-.intro .lede {
-  max-width: 42rem;
-  color: var(--ink-soft);
-}
 .section-tight {
   padding-top: 1rem;
   padding-bottom: 1rem;
@@ -1087,4 +1049,590 @@ a {
 }
 .need-line {
   z-index: 1;
+}
+
+/* ---------- Home section 3: intro + holographic card ---------- */
+.intro {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(5.5rem, 11vh, 8rem) var(--edge) 0;
+  overflow: hidden;
+}
+.intro::before {
+  content: '';
+  position: absolute;
+  inset: -10%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(38% 34% at 76% 46%, rgba(155, 107, 255, 0.22), transparent 70%),
+    radial-gradient(28% 28% at 62% 72%, rgba(255, 126, 182, 0.14), transparent 70%),
+    radial-gradient(34% 30% at 14% 28%, rgba(111, 227, 193, 0.08), transparent 70%);
+  animation: intro-aurora 16s ease-in-out infinite alternate;
+}
+@keyframes intro-aurora {
+  to {
+    transform: translate3d(-4%, 3%, 0) scale(1.08);
+  }
+}
+.intro-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+/* Copy */
+.intro-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0.45rem 0.95rem 0.45rem 0.75rem;
+  border-radius: 999px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.intro-pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3ee08f;
+  box-shadow: 0 0 0 0 rgba(62, 224, 143, 0.6);
+  animation: intro-pulse 2s ease-out infinite;
+}
+@keyframes intro-pulse {
+  to {
+    box-shadow: 0 0 0 10px rgba(62, 224, 143, 0);
+  }
+}
+.intro-name {
+  position: relative;
+  margin: 1rem 0 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(3.4rem, 8.6vw, 8.6rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+.intro-ch {
+  display: inline-block;
+  color: color-mix(in oklab, var(--ink), #c4a6ff calc(var(--i) * 9%));
+  opacity: 0;
+  transform: translateY(0.45em) rotate(7deg);
+  filter: blur(10px);
+  transition:
+    opacity 0.8s ease,
+    transform 1.1s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.9s ease;
+  transition-delay: calc(0.2s + var(--i) * 60ms);
+}
+.intro-name.is-visible .intro-ch {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+/* A light sheen sweeps across the name now and then. */
+.intro-name::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: transparent;
+  background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, 0.85) 50%, transparent 58%);
+  background-size: 260% 100%;
+  background-position: 150% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  opacity: 0;
+  transition: opacity 0.4s ease 1.4s;
+  animation: intro-sheen 6s ease-in-out 1.8s infinite;
+}
+.intro-name.is-visible::after {
+  opacity: 1;
+}
+@keyframes intro-sheen {
+  0% {
+    background-position: 150% 0;
+  }
+  35%,
+  100% {
+    background-position: -60% 0;
+  }
+}
+.intro-headline {
+  max-width: 34rem;
+  margin: 1.2rem 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.25rem, 2.2vw, 1.8rem);
+  line-height: 1.3;
+  color: var(--ink-soft);
+}
+.intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 2rem;
+}
+.intro-stats {
+  display: flex;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  max-width: 36rem;
+  margin: 2.2rem 0 0;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--card-border);
+}
+.intro-stats div {
+  display: flex;
+  flex-direction: column;
+}
+.intro-stats dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1;
+  order: -1;
+  background: linear-gradient(120deg, var(--petal), #b8a4ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.intro-stats dt {
+  margin-top: 0.35rem;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+/* Holographic card */
+.holo-stage {
+  --mx: 50%;
+  --my: 30%;
+  --rx: 0deg;
+  --ry: 0deg;
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem 0 2.6rem;
+  perspective: 1100px;
+  transform-style: preserve-3d;
+}
+.holo-float {
+  transform-style: preserve-3d;
+  animation: holo-float 7s ease-in-out infinite;
+}
+.holo-stage.is-hover .holo-float {
+  animation-play-state: paused;
+}
+@keyframes holo-float {
+  0%,
+  100% {
+    transform: translateY(0) rotateX(4deg) rotateY(-9deg);
+  }
+  50% {
+    transform: translateY(-14px) rotateX(-2deg) rotateY(7deg);
+  }
+}
+.holo {
+  position: relative;
+  display: block;
+  width: min(340px, 78vw, calc((100svh - 19rem) * 0.714));
+  aspect-ratio: 5 / 7;
+  padding: 0;
+  border: 0;
+  border-radius: 26px;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.holo-stage.is-hover .holo {
+  transition: transform 0.12s ease-out;
+}
+.holo:focus-visible {
+  outline: 2px solid var(--petal);
+  outline-offset: 6px;
+}
+.holo-inner {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.holo.is-flipped .holo-inner {
+  transform: rotateY(180deg);
+}
+.holo-face {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  border-radius: 26px;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  background:
+    radial-gradient(120% 80% at 18% 0%, #3b2f80, transparent 60%),
+    radial-gradient(100% 70% at 100% 100%, #7c2f60, transparent 60%),
+    #120f26;
+  box-shadow:
+    0 40px 80px -30px rgba(0, 0, 0, 0.75),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  color: #f3ecff;
+  text-align: left;
+}
+/* Fine grid behind the monogram, and a scrim so the name reads over a photo. */
+.holo-front::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(circle at 50% 40%, #000, transparent 75%);
+  mask-image: radial-gradient(circle at 50% 40%, #000, transparent 75%);
+}
+.holo-front::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, transparent 55%, rgba(10, 8, 24, 0.85));
+}
+.holo-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+.holo-monogram {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding-bottom: 3.5rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(5rem, 9vw, 7.5rem);
+  letter-spacing: -0.04em;
+  background: linear-gradient(140deg, #ffd9ec, #b8a4ff 45%, #6fe3c1);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.holo-top {
+  position: absolute;
+  z-index: 2;
+  top: 1.2rem;
+  left: 1.3rem;
+  right: 1.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(243, 236, 255, 0.75);
+}
+.holo-chip {
+  position: relative;
+  width: 42px;
+  height: 32px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #f6e27a, #c9a227 50%, #f3d77a);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+.holo-chip::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(90deg, transparent 0 9px, rgba(0, 0, 0, 0.22) 9px 10px);
+}
+.holo-bottom {
+  position: absolute;
+  z-index: 2;
+  left: 1.3rem;
+  right: 1.3rem;
+  bottom: 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.holo-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.7rem;
+  line-height: 1.05;
+}
+.holo-role {
+  font-size: 0.8rem;
+  color: rgba(243, 236, 255, 0.72);
+}
+.holo-foil {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: repeating-linear-gradient(115deg, #ff7eb6 0%, #ffd23f 7%, #6fe3c1 14%, #7ec8ff 21%, #b892ff 28%, #ff7eb6 35%);
+  background-size: 260% 260%;
+  background-position: var(--mx) var(--my);
+  mix-blend-mode: color-dodge;
+  opacity: 0.16;
+  transition: opacity 0.4s ease;
+}
+.holo-stage:not(.is-hover) .holo-foil {
+  animation: holo-foil 9s ease-in-out infinite alternate;
+}
+.holo-stage.is-hover .holo-foil {
+  opacity: 0.4;
+}
+/* Quieter foil on the back, so the stack stays readable. */
+.holo-back .holo-foil {
+  opacity: 0.08;
+}
+.holo-stage.is-hover .holo-back .holo-foil {
+  opacity: 0.2;
+}
+@keyframes holo-foil {
+  from {
+    background-position: 0% 0%;
+  }
+  to {
+    background-position: 100% 100%;
+  }
+}
+.holo-glare {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background: radial-gradient(farthest-corner circle at var(--mx) var(--my), rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.12) 25%, transparent 55%);
+  mix-blend-mode: overlay;
+  opacity: 0.35;
+  transition: opacity 0.4s ease;
+}
+.holo-stage.is-hover .holo-glare {
+  opacity: 1;
+}
+.holo-back {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.6rem;
+  transform: rotateY(180deg);
+}
+.holo-back > span:not(.holo-foil):not(.holo-glare) {
+  position: relative;
+  z-index: 2;
+}
+.holo-back-title {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(243, 236, 255, 0.6);
+}
+.holo-stack {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 0.5rem;
+}
+.holo-stack span {
+  padding: 0.42rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.holo-back-foot {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.78rem;
+  color: rgba(243, 236, 255, 0.6);
+}
+/* Rings orbiting through the card in 3D. */
+.holo-orbit {
+  --tilt: 74deg;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(520px, 110vw);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 1px dashed rgba(184, 164, 255, 0.32);
+  pointer-events: none;
+  animation: holo-orbit 22s linear infinite;
+}
+.holo-orbit-b {
+  --tilt: 66deg;
+  width: min(620px, 125vw);
+  border: 1px solid rgba(111, 227, 193, 0.2);
+  animation-duration: 34s;
+  animation-direction: reverse;
+}
+@keyframes holo-orbit {
+  from {
+    transform: rotateY(-16deg) rotateX(var(--tilt)) rotateZ(0deg);
+  }
+  to {
+    transform: rotateY(-16deg) rotateX(var(--tilt)) rotateZ(360deg);
+  }
+}
+.holo-orbit i {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: #ffb3d6;
+  box-shadow: 0 0 14px 4px rgba(255, 126, 182, 0.75);
+}
+.holo-orbit-b i {
+  background: #a5f5dc;
+  box-shadow: 0 0 14px 4px rgba(111, 227, 193, 0.7);
+}
+.holo-orbit-b i:nth-child(2) {
+  top: auto;
+  bottom: -6px;
+}
+.holo-hint {
+  position: absolute;
+  bottom: 0.4rem;
+  margin: 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  opacity: 0.7;
+}
+
+/* "Trained & built at" ticker */
+.intro-marquee {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: clamp(1rem, 3vh, 2.5rem);
+  padding: 1.1rem 0 1.4rem;
+  border-top: 1px solid var(--card-border);
+}
+.intro-marquee-label {
+  flex: none;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--leaf);
+}
+.marquee {
+  flex: 1;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+.marquee-track span {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.6rem;
+  padding-right: 1.6rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+  white-space: nowrap;
+  color: var(--ink-soft);
+}
+.marquee-track i {
+  font-style: normal;
+  font-size: 0.8em;
+  color: var(--petal);
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 900px) {
+  .intro-grid {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  .holo {
+    width: min(300px, 72vw);
+  }
+  .holo-orbit {
+    width: min(400px, 100vw);
+  }
+  .holo-orbit-b {
+    width: min(470px, 118vw);
+  }
+}
+@media (max-width: 600px) {
+  .intro-copy {
+    text-align: center;
+  }
+  .intro-headline {
+    margin-inline: auto;
+  }
+  .intro-actions {
+    justify-content: center;
+  }
+  .intro-stats {
+    justify-content: center;
+    gap: 1.3rem;
+  }
+  .intro-stats dt {
+    font-size: 0.74rem;
+  }
+  .intro-marquee {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.7rem;
+    text-align: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-ch {
+    transform: none;
+    filter: none;
+    transition: opacity 0.3s ease;
+  }
+  .intro::before,
+  .intro-pulse,
+  .intro-name::after,
+  .holo-float,
+  .holo-orbit,
+  .holo-stage .holo-foil,
+  .marquee-track {
+    animation: none !important;
+  }
+  .marquee {
+    overflow-x: auto;
+  }
 }

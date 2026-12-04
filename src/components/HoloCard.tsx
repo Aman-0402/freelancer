@@ -1,0 +1,92 @@
+import { type PointerEvent, useRef, useState } from 'react'
+import { PROFILE } from '../content/profile'
+
+const STACK = ['React', 'TypeScript', 'Django', 'Node.js', 'Python', 'GenAI', 'PostgreSQL', 'AWS', 'three.js']
+
+/**
+ * A holographic ID card. It tilts toward the cursor with a rainbow foil and a glare
+ * that follow the pointer, floats when idle, and flips on click to show the stack.
+ * Rings with glowing dots orbit behind it.
+ */
+export function HoloCard() {
+  const stage = useRef<HTMLDivElement>(null)
+  const [flipped, setFlipped] = useState(false)
+  const [photoFailed, setPhotoFailed] = useState(false)
+
+  const onMove = (e: PointerEvent) => {
+    const el = stage.current
+    if (!el || e.pointerType !== 'mouse') return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const card = el.querySelector('.holo')
+    if (!card) return
+    const r = card.getBoundingClientRect()
+    const x = Math.min(1.2, Math.max(-0.2, (e.clientX - r.left) / r.width))
+    const y = Math.min(1.2, Math.max(-0.2, (e.clientY - r.top) / r.height))
+    el.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`)
+    el.style.setProperty('--my', `${(y * 100).toFixed(1)}%`)
+    el.style.setProperty('--rx', `${((0.5 - y) * 18).toFixed(2)}deg`)
+    el.style.setProperty('--ry', `${((x - 0.5) * 22).toFixed(2)}deg`)
+    el.classList.add('is-hover')
+  }
+  const onLeave = () => {
+    const el = stage.current
+    if (!el) return
+    el.classList.remove('is-hover')
+    for (const p of ['--mx', '--my', '--rx', '--ry']) el.style.removeProperty(p)
+  }
+
+  return (
+    <div ref={stage} className="holo-stage reveal" onPointerMove={onMove} onPointerLeave={onLeave}>
+      <div className="holo-orbit holo-orbit-a" aria-hidden>
+        <i />
+      </div>
+      <div className="holo-orbit holo-orbit-b" aria-hidden>
+        <i />
+        <i />
+      </div>
+      <div className="holo-float">
+        <button
+          type="button"
+          className={`holo${flipped ? ' is-flipped' : ''}`}
+          onClick={() => setFlipped((f) => !f)}
+          aria-pressed={flipped}
+          aria-label={flipped ? `${PROFILE.name}'s stack: ${STACK.join(', ')}. Flip back` : `${PROFILE.name}, ${PROFILE.title}. Flip to see the stack`}
+        >
+          <span className="holo-inner" aria-hidden>
+            <span className="holo-face holo-front">
+              {photoFailed ? (
+                <span className="holo-monogram">{PROFILE.initials}</span>
+              ) : (
+                <img className="holo-photo" src={PROFILE.photo} alt="" onError={() => setPhotoFailed(true)} />
+              )}
+              <span className="holo-top">
+                <span className="holo-chip" />
+                <span>Vadodara · IN</span>
+              </span>
+              <span className="holo-bottom">
+                <span className="holo-name">{PROFILE.name}</span>
+                <span className="holo-role">{PROFILE.title}</span>
+              </span>
+              <span className="holo-foil" />
+              <span className="holo-glare" />
+            </span>
+            <span className="holo-face holo-back">
+              <span className="holo-back-title">Stack</span>
+              <span className="holo-stack">
+                {STACK.map((s) => (
+                  <span key={s}>{s}</span>
+                ))}
+              </span>
+              <span className="holo-back-foot">github.com/Aman-0402</span>
+              <span className="holo-foil" />
+              <span className="holo-glare" />
+            </span>
+          </span>
+        </button>
+      </div>
+      <p className="holo-hint" aria-hidden>
+        {flipped ? 'Tap to flip back' : 'Tap the card'}
+      </p>
+    </div>
+  )
+}
