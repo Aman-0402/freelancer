@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { AdditiveBlending, BufferAttribute, BufferGeometry, Color, type Group, NormalBlending, ShaderMaterial } from 'three'
 import type { Theme } from '../garden/dayCycle'
 import { developerShape, mulberry32, trainerShape, websiteShape } from './shapes'
+import { FloatingCode } from './FloatingCode'
 import { SlideButterflies } from './SlideButterflies'
 
 export type Tone = 'website' | 'trainer' | 'developer'
@@ -29,7 +30,7 @@ interface Props {
 /**
  * Slide-2 background: thousands of glowing particles forming a shape for the current
  * word (browser window, lightbulb, </> brackets). On each word change they burst,
- * swirl and rebuild into the next shape, recolored to match. Tilts toward the cursor.
+ * swirl and rebuild into the next shape, recolored to match. Butterflies flutter\n * around it, and on the Developer step code tokens and language chips float up. Tilts toward the cursor.
  */
 export default function NeedScene(props: Props) {
   return (
@@ -221,6 +222,7 @@ function Particles({ tone, theme, reducedMotion, compact }: Props) {
     <group ref={group} position={compact ? [0, -0.2, 0] : [1.9, 0.1, 0]} scale={compact ? 0.42 : 1.35}>
       <points geometry={geometry} material={material} frustumCulled={false} />
       <SlideButterflies count={compact ? 4 : 7} shape={shapeRef} burstKey={tone} reducedMotion={reducedMotion} size={compact ? 1.1 : 0.45} />
+      <FloatingCode active={tone === 'developer'} theme={theme} compact={compact} reducedMotion={reducedMotion} />
     </group>
   )
 }
