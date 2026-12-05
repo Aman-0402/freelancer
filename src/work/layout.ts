@@ -25,15 +25,13 @@ export function mulberry32(seed: number) {
 
 /** Lanes (height, depth) the screens drift along; the middle band stays clear for the title. */
 const LANES: [number, number][] = [
-  [3.6, -6],
-  [-3.4, -5],
-  [2.4, -11],
-  [-2.2, -10],
+  [3.7, -4],
+  [-3.7, -4.5],
+  [2.9, -10],
+  [-3, -9.5],
   [4.6, -15],
-  [-4.4, -14],
-  [0.2, -17],
+  [-4.6, -14.5],
 ]
-
 /**
  * Spread `count` screens over the lanes, evenly along each lane, so they drift past
  * at different depths. `span` is how wide a lane is before a screen wraps around.

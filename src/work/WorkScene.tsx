@@ -15,8 +15,8 @@ export interface SceneItem {
 const CAM_Z = 9
 const FOV = 45
 const BASE_SPAN = 30
-const SCREEN_W = 3.2
-const SCREEN_H = 2
+const SCREEN_W = 4.8
+const SCREEN_H = 3
 
 /** How wide the view is at depth z, plus room for a screen to slip out of sight before it wraps. */
 function spanAt(z: number, aspect: number) {
@@ -31,7 +31,7 @@ function spanAt(z: number, aspect: number) {
 export function textMask(x: number, y: number, narrow = false): number {
   // On narrow screens the text spans the full width.
   const fx = narrow ? 1 : THREE.MathUtils.clamp((0.95 - Math.abs(x)) / 0.3, 0, 1)
-  const fy = THREE.MathUtils.clamp((0.75 - Math.abs(y)) / 0.3, 0, 1)
+  const fy = THREE.MathUtils.clamp((0.34 - Math.abs(y)) / 0.2, 0, 1)
   return fx * fy
 }
 
@@ -61,7 +61,7 @@ function Screen({
   const startX = spot.x * (span / BASE_SPAN)
   const glow = useMemo(() => new THREE.Color(item.accent), [item.accent])
   // Farther screens are fainter, so depth reads even without fog.
-  const opacity = THREE.MathUtils.clamp(1 - (-spot.z - 5) / 16, 0.35, 1)
+  const opacity = THREE.MathUtils.clamp(1 - (-spot.z - 4) / 22, 0.6, 1)
   const lift = useRef(0)
   const drift = useRef(0)
 
@@ -79,13 +79,13 @@ function Screen({
     )
     g.rotation.y = spot.rotY * (1 - lift.current) + (reducedMotion ? 0 : Math.sin(t * 0.3 + index) * 0.06)
     g.rotation.z = spot.rotZ * (1 - lift.current)
-    g.scale.setScalar(1 + lift.current * 0.18)
+    g.scale.setScalar(1 + lift.current * 0.12)
     if (frame.current) frame.current.emissiveIntensity = 0.15 + lift.current * 1.2
 
     // Fade screens that drift behind the title and stats, so the text stays readable.
     g.getWorldPosition(projected).project(state.camera)
     const behindText = textMask(projected.x, projected.y, aspect < 0.9)
-    const alpha = opacity * (1 - behindText * 0.9)
+    const alpha = opacity * (1 - behindText * 0.8)
     if (frame.current) frame.current.opacity = alpha
     if (shot.current) shot.current.opacity = alpha
     for (const d of dots.current) if (d) d.opacity = alpha
@@ -103,7 +103,7 @@ function Screen({
 
   return (
     <group ref={group}>
-      <RoundedBox args={[SCREEN_W + 0.16, SCREEN_H + 0.34, 0.1]} radius={0.08} smoothness={4} position={[0, 0.09, -0.06]}>
+      <RoundedBox args={[SCREEN_W + 0.2, SCREEN_H + 0.44, 0.12]} radius={0.1} smoothness={4} position={[0, 0.12, -0.07]}>
         <meshStandardMaterial
           ref={frame}
           color="#17132e"
@@ -117,8 +117,8 @@ function Screen({
       </RoundedBox>
       {/* Browser dots */}
       {[0, 1, 2].map((d) => (
-        <mesh key={d} position={[-SCREEN_W / 2 + 0.14 + d * 0.13, SCREEN_H / 2 + 0.13, 0.001]}>
-          <circleGeometry args={[0.04, 16]} />
+        <mesh key={d} position={[-SCREEN_W / 2 + 0.18 + d * 0.17, SCREEN_H / 2 + 0.17, 0.001]}>
+          <circleGeometry args={[0.055, 16]} />
           <meshBasicMaterial
             ref={(m) => {
               dots.current[d] = m
@@ -147,7 +147,7 @@ function Screens({ items, reducedMotion }: { items: SceneItem[]; reducedMotion: 
   useMemo(() => {
     for (const t of textures) {
       t.colorSpace = THREE.SRGBColorSpace
-      t.anisotropy = 4
+      t.anisotropy = 8
     }
   }, [textures])
   const spots = useMemo(() => screenLayout(items.length, BASE_SPAN), [items.length])

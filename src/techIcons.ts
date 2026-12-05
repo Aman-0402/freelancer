@@ -1,6 +1,14 @@
 import {
   type SimpleIcon,
   siBootstrap,
+  siClaude,
+  siJupyter,
+  siNextdotjs,
+  siNodedotjs,
+  siNvidia,
+  siPostgresql,
+  siScikitlearn,
+  siTensorflow,
   siCreatereactapp,
   siCss,
   siHtml5,
@@ -64,6 +72,16 @@ const KINDS: Record<string, string> = {
   javascript: 'Language',
   markdown: 'Content',
   'create react app': 'Build tool',
+  python: 'Language',
+  'next.js': 'React framework',
+  'node.js': 'Backend',
+  'claude api': 'LLM',
+  'nvidia nim': 'Model serving',
+  'scikit-learn': 'Machine learning',
+  tensorflow: 'Deep learning',
+  jupyter: 'Notebooks',
+  postgresql: 'Database',
+  aws: 'Cloud',
 }
 
 export function techKind(name: string): string {
@@ -112,6 +130,15 @@ const ICONS: Record<string, SimpleIcon> = {
   javascript: siJavascript,
   markdown: siMarkdown,
   'create react app': siCreatereactapp,
+  python: siPython,
+  'next.js': siNextdotjs,
+  'node.js': siNodedotjs,
+  'claude api': siClaude,
+  'nvidia nim': siNvidia,
+  'scikit-learn': siScikitlearn,
+  tensorflow: siTensorflow,
+  jupyter: siJupyter,
+  postgresql: siPostgresql,
 }
 
 /** Lighter official shades for brands whose main color vanishes on the night background. */
