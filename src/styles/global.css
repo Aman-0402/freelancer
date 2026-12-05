@@ -208,6 +208,13 @@ a {
   inset: 0;
   background: var(--fallback);
 }
+.hero-fallback img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 60%;
+}
 .hero-scene {
   position: absolute;
   inset: 0;

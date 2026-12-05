@@ -1,7 +1,11 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
+import { asset } from '../asset'
 import { useTheme } from '../theme'
 
 const GardenCanvas = lazy(() => import('../garden/GardenCanvas'))
+
+/** Portrait screens get the tall picture; keep in sync with the preloads in vite.config.ts. */
+export const GARDEN_TALL_QUERY = '(max-aspect-ratio: 3/4)'
 
 function hasWebGL(): boolean {
   try {
@@ -33,7 +37,11 @@ export function Hero() {
   return (
     // The first screen is only the garden: no text, no nav. Content appears on scroll.
     <section id="top" className="hero" ref={setEl} aria-label="Interactive 3D garden">
-      <div className="hero-fallback" aria-hidden />
+      {/* A still of the garden, shown at once while the 3D loads (and for good without WebGL). */}
+      <picture className="hero-fallback" aria-hidden>
+        <source media={GARDEN_TALL_QUERY} srcSet={asset(`/images/garden/${theme}-tall.webp`)} />
+        <img src={asset(`/images/garden/${theme}-wide.webp`)} alt="" decoding="async" {...{ fetchpriority: 'high' }} />
+      </picture>
       {webgl && el && (
         <div className={`hero-scene${ready ? ' is-ready' : ''}`}>
           <Suspense fallback={null}>

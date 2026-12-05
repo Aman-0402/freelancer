@@ -52,10 +52,21 @@ function preloadTags(bundle: Rollup.OutputBundle, base: string, path: string): s
     const f = files.find((name) => re.test(name))
     return f ? [`<link rel="preload" href="${base}${f}" as="font" type="font/woff2" crossorigin />`] : []
   })
+  if (path === '/') {
+    // The garden still Hero shows while the 3D loads (dark is the default theme). Same
+    // breakpoint as GARDEN_TALL_QUERY in Hero.tsx.
+    const tall = '(max-aspect-ratio: 3/4)'
+    tags.unshift(
+      `<link rel="preload" as="image" href="${base}images/garden/dark-tall.webp" media="${tall}" fetchpriority="high" />`,
+      `<link rel="preload" as="image" href="${base}images/garden/dark-wide.webp" media="not all and ${tall}" fetchpriority="high" />`,
+    )
+  }
   const mod = ROUTE_MODULE(path)
   const chunk = mod && Object.values(bundle).find((c) => c.type === 'chunk' && c.facadeModuleId?.replaceAll('\\', '/').endsWith(mod))
   if (chunk && chunk.type === 'chunk') {
-    for (const f of [chunk.fileName, ...chunk.imports]) tags.push(`<link rel="modulepreload" href="${base}${f}" />`)
+    // Home's 3D is big: fetch it early, but after the garden still and the main code.
+    const priority = path === '/' ? ' fetchpriority="low"' : ''
+    for (const f of [chunk.fileName, ...chunk.imports]) tags.push(`<link rel="modulepreload" href="${base}${f}"${priority} />`)
   }
   return tags.join('\n    ')
 }
@@ -84,7 +95,14 @@ function seoPages(): Plugin {
       if (!index || index.type !== 'asset') return
       const html = String(index.source)
       const withPreloads = (doc: string, path: string) => doc.replace('</head>', `  ${preloadTags(bundle, base, path)}\n  </head>`)
-      index.source = withPreloads(html, '/')
+      // Home paints the garden still from plain HTML, before any script runs; React then
+      // renders the same markup (see Hero.tsx) over it.
+      const still = (theme: string, shape: string) => `${base}images/garden/${theme}-${shape}.webp`
+      const homeHero =
+        `<div id="root"><section class="hero" aria-label="Interactive 3D garden"><picture class="hero-fallback" aria-hidden="true">` +
+        `<source media="(max-aspect-ratio: 3/4)" srcset="${still('dark', 'tall')}" />` +
+        `<img src="${still('dark', 'wide')}" alt="" decoding="async" fetchpriority="high" /></picture></section></div>`
+      index.source = withPreloads(html, '/').replace('<div id="root"></div>', homeHero)
       for (const page of PAGES) {
         if (page.path === '/') continue
         this.emitFile({ type: 'asset', fileName: `${page.path.slice(1)}/index.html`, source: withPreloads(withSeo(html, page), page.path) })
