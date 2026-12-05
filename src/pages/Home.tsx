@@ -2,11 +2,12 @@ import { useRef, useState } from 'react'
 import { Link } from 'wouter'
 import { CopyEmail } from '../components/CopyEmail'
 import { Hero } from '../components/Hero'
+import { HomeServices } from '../components/HomeServices'
 import { Intro } from '../components/Intro'
 import { NEED_WORDS, NeedStatement } from '../components/NeedStatement'
 import { ProjectCard } from '../components/ProjectCard'
 import { PROJECTS } from '../content/projects'
-import { SERVICES } from '../content/services'
+import { PROFILE } from '../content/profile'
 import { useSlideSnap } from '../slideSnap'
 import { usePageMeta } from '../usePageMeta'
 
@@ -30,30 +31,22 @@ export default function Home() {
             All services →
           </Link>
         </div>
-        <div className="cards cards-4">
-          {SERVICES.map((s) => (
-            <article key={s.title} className="card card-plain service-card reveal">
-              <span className="service-icon" aria-hidden>
-                {s.icon}
-              </span>
-              <h3>{s.title}</h3>
-              <p>{s.blurb}</p>
-            </article>
-          ))}
-        </div>
+        <HomeServices />
       </section>
 
       <section className="section">
         <div className="section-head">
           <h2 className="reveal">Products I’ve shipped</h2>
           <Link href="/work" className="text-link reveal">
-            All work →
+            All {PROJECTS.length} projects →
           </Link>
         </div>
         <div className="cards">
-          {PROJECTS.slice(0, 3).map((p) => (
-            <ProjectCard key={p.slug} project={p} />
-          ))}
+          {PROJECTS.filter((p) => p.live)
+            .slice(0, 6)
+            .map((p) => (
+              <ProjectCard key={p.slug} project={p} tilt />
+            ))}
         </div>
       </section>
 
@@ -61,9 +54,9 @@ export default function Home() {
         <div className="cta reveal">
           <p className="cta-eyebrow">Let’s talk</p>
           <h2>
-            Have a product idea
+            Have a <span className="cta-shine">product idea</span>
             <br />
-            or a team to train?
+            or a <span className="cta-shine">team to train?</span>
           </h2>
           <p>Tell me what you’re building. I reply within a day.</p>
           <div className="cta-actions">
@@ -71,6 +64,14 @@ export default function Home() {
               Start a project
             </Link>
             <CopyEmail className="btn btn-ghost btn-lg" />
+          </div>
+          <div className="cta-direct">
+            <a href={`tel:${PROFILE.phone.tel}`} className="cta-chip">
+              <span aria-hidden>☎</span> {PROFILE.phone.display}
+            </a>
+            <a href={PROFILE.phone.whatsapp} target="_blank" rel="noopener noreferrer" className="cta-chip cta-chip-wa">
+              <span aria-hidden>●</span> WhatsApp
+            </a>
           </div>
         </div>
       </section>

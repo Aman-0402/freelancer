@@ -59,6 +59,9 @@ export function Footer() {
           </ul>
         </nav>
       </div>
+      <p className="footer-word" aria-hidden>
+        {PROFILE.name}
+      </p>
       <div className="footer-bottom">
         <span>
           © {new Date().getFullYear()} {PROFILE.name}

@@ -25,9 +25,9 @@ export function ProjectThumb({ project }: { project: Project }) {
   )
 }
 
-export function ProjectCard({ project }: { project: Project }) {
+export function ProjectCard({ project, tilt = false }: { project: Project; tilt?: boolean }) {
   return (
-    <Link href={`/work/${project.slug}`} className="card card-link reveal">
+    <Link href={`/work/${project.slug}`} className={`card card-link reveal${tilt ? ' tilt' : ''}`}>
       <ProjectThumb project={project} />
       <p className="card-tag">
         {project.tag}
