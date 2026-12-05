@@ -21,6 +21,37 @@ import {
   siVite,
 } from 'simple-icons'
 
+/** What each tech does in the project, shown under its name. */
+const KINDS: Record<string, string> = {
+  react: 'Frontend',
+  typescript: 'Language',
+  'redux toolkit': 'State',
+  zustand: 'State',
+  'tailwind css': 'Styling',
+  'bootstrap 5': 'Styling',
+  'framer motion': 'Animation',
+  'three.js': '3D graphics',
+  i18next: 'Translations',
+  vite: 'Build tool',
+  pyodide: 'Python in browser',
+  django: 'Backend',
+  drf: 'REST API',
+  'django channels': 'Real-time',
+  celery: 'Background jobs',
+  redis: 'Cache & queue',
+  mysql: 'Database',
+  mariadb: 'Database',
+  supabase: 'Database & auth',
+  jwt: 'Auth',
+  razorpay: 'Payments',
+  reportlab: 'PDF generation',
+  'github pages': 'Hosting',
+}
+
+export function techKind(name: string): string {
+  return KINDS[name.trim().toLowerCase()] ?? 'Tooling'
+}
+
 export interface TechIcon {
   /** SVG path on a 24×24 viewBox, or null for a letter badge. */
   path: string | null
