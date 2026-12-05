@@ -59,10 +59,6 @@ export function WorkHero() {
         />
       </div>
 
-      <a className="case-scroll" href="#projects">
-        <span>Explore the work</span>
-        <span className="case-scroll-line" aria-hidden />
-      </a>
     </header>
   )
 }

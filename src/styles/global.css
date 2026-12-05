@@ -3040,9 +3040,6 @@ a {
 .work-hero-inner button {
   pointer-events: auto;
 }
-.work-hero .case-scroll {
-  z-index: 1;
-}
 .work-title {
   font-size: clamp(3rem, 7.6vw, 8rem);
   white-space: nowrap;
