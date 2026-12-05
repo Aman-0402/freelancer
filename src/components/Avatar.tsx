@@ -11,7 +11,7 @@ export function Avatar({ className = '' }: { className?: string }) {
           {PROFILE.initials}
         </span>
       ) : (
-        <img src={PROFILE.photo} alt={`Portrait of ${PROFILE.name}`} fetchPriority="high" decoding="async" onError={() => setFailed(true)} />
+        <img src={PROFILE.photo} alt={`Portrait of ${PROFILE.name}`} {...{ fetchpriority: 'high' }} decoding="async" onError={() => setFailed(true)} />
       )}
     </div>
   )

@@ -219,7 +219,7 @@ function Particles({ tone, theme, reducedMotion, compact }: Props) {
   })
 
   return (
-    <group ref={group} position={compact ? [0, -0.2, 0] : [1.9, 0.1, 0]} scale={compact ? 0.42 : 1.35}>
+    <group ref={group} position={compact ? [0, -1.25, 0] : [1.9, 0.1, 0]} scale={compact ? 0.5 : 1.35}>
       <points geometry={geometry} material={material} frustumCulled={false} />
       <SlideButterflies count={compact ? 4 : 7} shape={shapeRef} burstKey={tone} reducedMotion={reducedMotion} size={compact ? 1.1 : 0.45} />
       <FloatingCode active={tone === 'developer'} theme={theme} compact={compact} reducedMotion={reducedMotion} />

@@ -80,7 +80,7 @@ export function FloatingCode({
 }) {
   const tokens = useMemo<Token[]>(() => {
     const r = mulberry32(7)
-    const count = compact ? 10 : 20
+    const count = compact ? 6 : 20
     const out: Token[] = []
     for (let i = 0; i < count; i++) {
       const chip = i % 3 === 0
@@ -88,13 +88,13 @@ export function FloatingCode({
       out.push({
         label: list[Math.floor(i / (chip ? 3 : 1.5)) % list.length],
         chip,
-        x: compact ? -3.4 + r() * 6.8 : -5 + r() * 9.5,
+        x: compact ? -2.6 + r() * 5.2 : -5 + r() * 9.5,
         y: -SPAN_Y + ((i + r() * 0.8) / count) * SPAN_Y * 2,
         z: -1.6 + r() * 3.2,
         speed: 0.12 + r() * 0.2,
         phase: r() * Math.PI * 2,
-        // The phone layout shrinks the whole group to 0.42, so tokens grow to stay legible.
-        size: (chip ? 0.3 : 0.26 + r() * 0.14) * (compact ? 2 : 1),
+        // The phone layout shrinks the whole group to 0.5, so tokens grow to stay legible.
+        size: (chip ? 0.3 : 0.26 + r() * 0.14) * (compact ? 1.6 : 1),
       })
     }
     return out
