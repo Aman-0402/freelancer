@@ -1,4 +1,4 @@
-import { Html, Sparkles } from '@react-three/drei'
+import { Environment, Html, Lightformer, Sparkles } from '@react-three/drei'
 import { Canvas, type ThreeEvent, useFrame, useThree } from '@react-three/fiber'
 import { type ReactNode, useRef, useState } from 'react'
 import * as THREE from 'three'
@@ -112,8 +112,15 @@ export default function FloatScene({
       gl={{ antialias: true, alpha: true }}
       frameloop={reducedMotion ? 'demand' : 'always'}
     >
-      <ambientLight intensity={0.55} />
+      <ambientLight intensity={0.45} />
       <directionalLight position={[3, 5, 6]} intensity={1.4} />
+      {/* Soft studio lights for the glass to reflect; built in place, nothing downloaded. */}
+      <Environment resolution={256} frames={1}>
+        <Lightformer form="rect" intensity={2.2} color="#c9b8ff" position={[0, 4, 4]} scale={[10, 2, 1]} />
+        <Lightformer form="rect" intensity={1.6} color="#ffb3d1" position={[-6, 0, 2]} rotation-y={Math.PI / 2} scale={[6, 3, 1]} />
+        <Lightformer form="rect" intensity={1.6} color="#9fe3ff" position={[6, 0, 2]} rotation-y={-Math.PI / 2} scale={[6, 3, 1]} />
+        <Lightformer form="ring" intensity={3} color="#ffffff" position={[0, 0, 8]} scale={3} />
+      </Environment>
       <Rig reducedMotion={reducedMotion}>
         {items.map((item, i) => (
           <Model key={item.id} item={item} index={i} onPick={onPick} reducedMotion={reducedMotion} />
