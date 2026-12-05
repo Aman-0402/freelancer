@@ -35,7 +35,7 @@ export interface PageMeta {
   image?: string
 }
 
-const DEFAULT_IMAGE = `${SITE_URL}/og-image.png`
+const DEFAULT_IMAGE = `${SITE_URL}/og-image.jpg`
 
 export const HOME_TITLE = 'Aman Raj (Aman-0402) — Freelance Full-Stack Developer & AI Trainer'
 export const HOME_DESCRIPTION =

@@ -5,13 +5,43 @@ import { Nav } from './components/Nav'
 import Home from './pages/Home'
 
 // Home ships in the main bundle; every other page loads when first visited.
-const About = lazy(() => import('./pages/About'))
-const Contact = lazy(() => import('./pages/Contact'))
+const PAGES = {
+  About: () => import('./pages/About'),
+  Contact: () => import('./pages/Contact'),
+  ProjectDetail: () => import('./pages/ProjectDetail'),
+  Services: () => import('./pages/Services'),
+  Training: () => import('./pages/Training'),
+  Work: () => import('./pages/Work'),
+}
+const About = lazy(PAGES.About)
+const Contact = lazy(PAGES.Contact)
 const NotFound = lazy(() => import('./pages/NotFound'))
-const ProjectDetail = lazy(() => import('./pages/ProjectDetail'))
-const Services = lazy(() => import('./pages/Services'))
-const Training = lazy(() => import('./pages/Training'))
-const Work = lazy(() => import('./pages/Work'))
+const ProjectDetail = lazy(PAGES.ProjectDetail)
+const Services = lazy(PAGES.Services)
+const Training = lazy(PAGES.Training)
+const Work = lazy(PAGES.Work)
+
+/** Once the first page has loaded and the browser is idle, fetch the other pages' code so links open instantly. Skipped on data saver. */
+function usePrefetchPages() {
+  useEffect(() => {
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
+    if (conn?.saveData) return
+    const run = () => Object.values(PAGES).forEach((load) => load().catch(() => {}))
+    const hasIdle = typeof window.requestIdleCallback === 'function'
+    const idle = (cb: () => void) => (hasIdle ? window.requestIdleCallback(cb, { timeout: 4000 }) : setTimeout(cb, 2500))
+    let handle = 0
+    const start = () => {
+      handle = idle(run)
+    }
+    if (document.readyState === 'complete') start()
+    else window.addEventListener('load', start, { once: true })
+    return () => {
+      window.removeEventListener('load', start)
+      if (hasIdle) window.cancelIdleCallback(handle)
+      else clearTimeout(handle)
+    }
+  }, [])
+}
 import { useReveal, useScrolledTo } from './scroll'
 import { useSpotlight } from './spotlight'
 
@@ -22,6 +52,7 @@ export default function App() {
   const scrolled = useScrolledTo('#intro', 0.4, location)
   useReveal(location)
   useSpotlight()
+  usePrefetchPages()
 
   useEffect(() => {
     window.scrollTo(0, 0)

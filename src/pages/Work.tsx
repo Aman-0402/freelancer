@@ -19,7 +19,10 @@ export default function Work() {
   return (
     <div className="work-page">
       <WorkHero />
-      <section id="projects" className="section">
+      <section id="projects" className="section" aria-labelledby="projects-h">
+        <h2 id="projects-h" className="sr-only">
+          All projects
+        </h2>
         <div className="work-filters" role="group" aria-label="Filter projects">
           {WORK_FILTERS.map((f) => {
             const count = filterProjects(PROJECTS, f.id).length
