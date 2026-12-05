@@ -47,6 +47,13 @@ Every page except Home is `React.lazy` in `App.tsx`. Once the first page loads, 
 - `FloatHero` and `FloatScene`: a full-screen title with 3D models (`models.tsx`: servers, browser, network, book, code, chart, cloud) floating around it. Clicking a model opens that tab.
 - `TabExplorer`: tabs, panel and project showcase. Accessible (ARIA tablist, arrow keys), and `#id` deep links work through `useHashTab`.
 - `ProcessTimeline`: a scroll-lit steps list (`ptl-*` classes). Logic is in `timeline.ts`, which has tests.
+- `models.tsx`: the animated header models, in a glass-and-glow style:
+  - SaaS: glass dashboard with live bars and orbiting tenant cubes.
+  - Websites: a laptop whose UI layers lift off the screen.
+  - AI: a glass orb with a pulsing core and electrons on rings.
+  - Training: a book with a turning page that releases butterflies.
+  - Code: neon `</>`. Data: growing bars. Cloud: a glass cloud raining data.
+  - The glass is plain transparency, not transmission, because the canvas is see-through. `FloatScene` adds a built-in Lightformer environment so the glass has something to reflect (no downloads, so it is safe under the CSP).
 - `PlaneScene`: the contact page's 3D paper plane.
 
 **`src/components/`**
@@ -86,13 +93,19 @@ The `seoPages` plugin does the following at build time:
 - **No CGPA anywhere.** No flower next to the "AR" logo.
 - **Experience** lives in `profile.ts` `EXPERIENCE`, which has six roles; `Journey` colours cycle through six pairs.
 
+## Light theme
+
+- **Variables:** daylight values live in the `[data-theme='light']` block at the top of `global.css`.
+- **Gradient overrides:** the "Light theme: gradients" block at the end of `global.css`. Night gradients are pastel and end in pale yellow, so in light mode each accent is deepened toward ink with `color-mix(… #1c0b3a 20–30%)`, and dark drop-shadows become soft white ones.
+- **New gradient text** needs a matching light override there.
+
 ## Gotchas
 
 - **Stat cards:** `.trn-stat > span` is the label. CountUp renders its own `<span>` inside `<strong>`, so never style `.trn-stat span`.
 - **Gradient text with descenders** (`background-clip: text` on a letter `span`) needs padding below the glyph plus a matching negative margin, or the tail (the j) is cut off.
 - **Timeline classes are `ptl-*`.** `.timeline` clashed with old About styles.
 - **The work-card featured image** keeps 16/10 with `overflow: hidden`. Don't let a tall capture drive its height.
-- **Puppeteer screenshots:** `clip` uses page coordinates, so add `scrollY`. WebGL needs `--use-angle=swiftshader`, which is slow, so frames mid-animation are normal.
+- **Puppeteer screenshots:** `clip` uses page coordinates, so add `scrollY`. Run screenshot scripts from the scratch folder, not the repo root, or the PNGs land in the repo. WebGL needs `--use-angle=swiftshader`, which is slow, so frames mid-animation are normal.
 
 ## Still waiting on the owner
 
@@ -104,6 +117,8 @@ The `seoPages` plugin does the following at build time:
 
 ## History (newest first)
 
+- **Light theme:** calmer header wash; deeper gradients for accent words, stats, the experience counter and the footer name.
+- **Header 3D models:** rebuilt as animated glass-and-glow objects.
 - **Speed:**
   - Poster thumbnails, per-route preloads, idle page prefetch and the garden still in the HTML.
   - Titles visible at once; the security policy (CSP); a JPEG share image.

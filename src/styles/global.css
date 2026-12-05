@@ -30,11 +30,12 @@
   color-scheme: light;
   --ink: #2a1f3d;
   --ink-soft: #5b4d6e;
-  --page-top: #fbe3c4;
+  --page-top: #fbf1e8;
   --star: rgba(255, 255, 255, 0);
+  /* Calm daylight: soft lavender sky warming to cream, one gentle glow. */
   --header-bg:
-    radial-gradient(ellipse 80% 70% at 30% 0%, rgba(255, 210, 140, 0.6), transparent 70%), linear-gradient(180deg, #a9c8ea, #fbe3c4);
-  --page-bg: linear-gradient(180deg, #fbe3c4 0%, #fff8ef 30%, #fdeff2 100%);
+    radial-gradient(ellipse 70% 60% at 50% 0%, rgba(255, 214, 170, 0.5), transparent 70%), linear-gradient(180deg, #efe7fb 0%, #fbf1e8 100%);
+  --page-bg: linear-gradient(180deg, #fbf1e8 0%, #fff8ef 30%, #fdeff2 100%);
   --petal: #ff7e9d;
   --leaf: #5f8f45;
   --card: rgba(255, 255, 255, 0.72);
@@ -4811,4 +4812,61 @@ a {
   .wcard-status i {
     animation: none;
   }
+}
+
+/* ---------- Light theme: gradients ----------
+   Night-mode gradients are pastel and end in pale yellow, which washes out on cream.
+   In daylight each accent is deepened toward ink, and glows become soft light shadows. */
+[data-theme='light'] {
+  --ink-grad: linear-gradient(100deg, #6d28d9, #c026d3 45%, #e11d48 75%, #ea580c);
+}
+[data-theme='light'] .work-title-accent {
+  background: linear-gradient(
+    100deg,
+    color-mix(in oklab, var(--a1), #1c0b3a 30%),
+    color-mix(in oklab, var(--a2), #3b0a1f 25%) 75%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 2px 12px rgba(255, 255, 255, 0.7));
+}
+[data-theme='light'] .about-accent {
+  background: var(--ink-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+[data-theme='light'] .cta-shine {
+  background: linear-gradient(100deg, #e11d48 0%, #7c3aed 30%, #ea580c 50%, #7c3aed 70%, #e11d48 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+[data-theme='light'] .trn-stat strong,
+[data-theme='light'] .xp-count {
+  background: linear-gradient(
+    100deg,
+    color-mix(in oklab, var(--a1), #1c0b3a 22%),
+    color-mix(in oklab, var(--a2), #3b0a1f 18%)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+[data-theme='light'] .xp-period,
+[data-theme='light'] .xp-where strong {
+  color: color-mix(in oklab, var(--a2), #2a0a20 35%);
+}
+[data-theme='light'] .xp-index {
+  -webkit-text-stroke-color: color-mix(in oklab, var(--a1), #1c0b3a 25%);
+}
+[data-theme='light'] .fw-ch {
+  background-image: linear-gradient(100deg, #e11d48, #7c3aed 50%, #0e7490);
+  filter: drop-shadow(0 0 calc(var(--p) * 22px) rgba(124, 58, 237, 0.35));
+}
+/* Header aurora: softer, no cyan cast. */
+[data-theme='light'] .work-hero-aurora {
+  opacity: 0.55;
+  background:
+    radial-gradient(40% 35% at 20% 30%, color-mix(in oklab, var(--a1), transparent 60%), transparent),
+    radial-gradient(35% 30% at 80% 70%, color-mix(in oklab, var(--a2), transparent 65%), transparent),
+    radial-gradient(30% 30% at 60% 15%, rgba(255, 200, 150, 0.35), transparent);
 }
