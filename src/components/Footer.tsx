@@ -1,5 +1,6 @@
 import { Link } from 'wouter'
 import { PROFILE } from '../content/profile'
+import { FooterWord } from './FooterWord'
 import { NAV_LINKS } from './Nav'
 
 export function Footer() {
@@ -59,9 +60,7 @@ export function Footer() {
           </ul>
         </nav>
       </div>
-      <p className="footer-word" aria-hidden>
-        {PROFILE.name}
-      </p>
+      <FooterWord text={PROFILE.name} />
       <div className="footer-bottom">
         <span>
           © {new Date().getFullYear()} {PROFILE.name} ·{' '}

@@ -3367,25 +3367,95 @@ a {
 }
 
 /* ---------- Footer wordmark ---------- */
+/* Footer name: letters glow and lift toward the cursor (see FooterWord). */
 .footer-word {
-  margin: 2.5rem 0 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  margin: 2.5rem 0 0.5rem;
+  padding-bottom: 0.22em; /* room for the j's tail */
   font-family: var(--font-display);
   font-weight: 700;
   font-size: clamp(4rem, 17vw, 15rem);
-  line-height: 0.85;
+  line-height: 1;
   letter-spacing: -0.04em;
-  text-align: center;
   white-space: nowrap;
-  color: transparent;
-  -webkit-text-stroke: 1.5px color-mix(in oklab, var(--ink), transparent 70%);
-  background: linear-gradient(100deg, var(--petal), #c4a6ff 50%, #7dd3fc) 0 0 / 0% 100% no-repeat;
-  -webkit-background-clip: text;
-  background-clip: text;
-  transition: background-size 1.2s cubic-bezier(0.22, 1, 0.36, 1);
   user-select: none;
 }
-.footer-word:hover {
-  background-size: 100% 100%;
+.fw-gap {
+  width: 0.28em;
+}
+.fw-ch {
+  --p: 0;
+  display: inline-block;
+  color: transparent;
+  /* Each letter shows its slice of one gradient across the name. */
+  background: linear-gradient(100deg, var(--petal), #c4a6ff 50%, #7dd3fc);
+  background-size: calc(var(--n) * 100%) 100%;
+  background-position: calc(var(--t) * 100%) 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  /* Grow the painted box past the glyph so descenders and overhangs (the j) get color too. */
+  padding: 0 0.06em 0.22em;
+  margin: 0 -0.06em -0.22em;
+  opacity: calc(0.38 + var(--p) * 0.62);
+  transform: translateY(calc(var(--p) * -0.12em)) scale(calc(1 + var(--p) * 0.08));
+  filter: drop-shadow(0 0 calc(var(--p) * 28px) color-mix(in oklab, #c4a6ff, transparent 40%));
+  transition:
+    opacity 0.5s ease,
+    transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
+    filter 0.5s ease;
+}
+.footer-word.is-live .fw-ch {
+  transition-duration: 0.15s, 0.35s, 0.2s;
+}
+/* Rise in one after another when the footer comes into view. */
+.footer-word:not(.is-in) .fw-ch {
+  opacity: 0;
+  transform: translateY(0.35em);
+}
+.footer-word.is-in .fw-ch {
+  transition-delay: 0s;
+  animation: fw-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: calc(var(--i) * 45ms);
+}
+@keyframes fw-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+}
+/* Touch screens: a slow wave of light runs through the name. */
+@media (hover: none), (pointer: coarse) {
+  .footer-word.is-in .fw-ch {
+    animation:
+      fw-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards calc(var(--i) * 45ms),
+      fw-wave 4.5s ease-in-out infinite calc(1s + var(--i) * 0.18s);
+  }
+}
+@keyframes fw-wave {
+  0%,
+  60%,
+  100% {
+    opacity: 0.4;
+  }
+  30% {
+    opacity: 1;
+    filter: drop-shadow(0 0 18px color-mix(in oklab, #c4a6ff, transparent 40%));
+  }
+}
+[data-theme='light'] .fw-ch {
+  opacity: calc(0.5 + var(--p) * 0.5);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fw-ch,
+  .footer-word:not(.is-in) .fw-ch,
+  .footer-word.is-in .fw-ch {
+    opacity: 0.7;
+    transform: none;
+    animation: none;
+    transition: none;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .cta-shine {
