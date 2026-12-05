@@ -107,6 +107,23 @@ export const PROJECTS: Project[] = [
     // arxinfotech.in blocks framing (X-Frame-Options: DENY), so show captures instead.
     preview: { desktop: '/images/work/arx-desktop.webp', mobile: '/images/work/arx-mobile.webp' },
   },  {
+    slug: 'tekvora',
+    title: 'TeKVora Infotech',
+    tag: 'Business website · IT institute',
+    blurb: 'Website for an IT training institute: courses, internships, certificate verification and a student login, in three languages.',
+    live: 'https://tekvorainfotech.com/',
+    stack: ['React', 'Vite', 'Supabase', 'JWT'],
+    highlights: [
+      'Courses, internships, faculty, services and college MOU pages, with enrolment and internship applications.',
+      'Certificate verification: QR-coded digital certificates that employers can check on the site.',
+      'Available in English, Hindi and Marathi.',
+      'Student login backed by Supabase.',
+    ],
+    accent: ['#0ea5e9', '#4f46e5'],
+    // tekvorainfotech.com allows framing, so the detail page embeds the real site.
+    embed: true,
+    preview: { desktop: '/images/work/tekvora-desktop.webp' },
+  },  {
     slug: 'consultme',
     title: 'ConsultME',
     tag: 'Marketplace · Real-time',
