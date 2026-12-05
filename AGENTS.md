@@ -1,4 +1,4 @@
-# AGENT.md — read this first
+# AGENTS.md — read this first
 
 Map of Aman Raj's (Aman-0402) freelance portfolio: what exists, where it lives and the rules that keep it working. Read this file, then open only the files your task touches.
 
