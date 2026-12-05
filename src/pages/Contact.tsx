@@ -1,15 +1,29 @@
-import { type FormEvent, useState } from 'react'
+import { type CSSProperties, type FormEvent, lazy, Suspense, useEffect, useState } from 'react'
 import { CopyEmail } from '../components/CopyEmail'
-import { PageHeader } from '../components/PageHeader'
-import { buildMailto } from '../mailto'
+import { SplitTitle } from '../components/SplitTitle'
 import { PROFILE } from '../content/profile'
+import { localTime } from '../localTime'
+import { buildMailto } from '../mailto'
 import { usePageMeta } from '../usePageMeta'
+import { use3D } from '../scene/use3D'
+
+const PlaneScene = lazy(() => import('../scene/PlaneScene'))
 
 const REASONS = [
-  { title: 'Build a product', text: 'SaaS, marketplace, web app or website — tell me the idea and the timeline.' },
-  { title: 'Train a team', text: 'Workshops or full programs in full stack, Generative AI, ML or cloud.' },
-  { title: 'Add AI to your product', text: 'LLM features, automations and assistants that fit your stack.' },
+  { title: 'Build a product', text: 'SaaS, marketplace, web app or website — tell me the idea and the timeline.', icon: '◆', accent: ['#6d5dfc', '#22d3ee'] },
+  { title: 'Train a team', text: 'Workshops or full programs in full stack, Generative AI, ML or cloud.', icon: '❖', accent: ['#f59e0b', '#ef4444'] },
+  { title: 'Add AI to your product', text: 'LLM features, automations and assistants that fit your stack.', icon: '✦', accent: ['#a855f7', '#22c55e'] },
 ]
+
+/** "It's 4:02 PM here", ticking every half minute. */
+function useLocalTime() {
+  const [now, setNow] = useState(() => localTime(new Date(), 'Asia/Kolkata'))
+  useEffect(() => {
+    const id = window.setInterval(() => setNow(localTime(new Date(), 'Asia/Kolkata')), 30_000)
+    return () => clearInterval(id)
+  }, [])
+  return now
+}
 
 const TIMELINES = ['As soon as possible', 'Within a month', '1–3 months', 'Just exploring']
 
@@ -21,6 +35,16 @@ export default function Contact() {
     { label: 'LeetCode', href: PROFILE.links.leetcode },
   ].filter((l) => l.href)
   const [topic, setTopic] = useState(REASONS[0].title)
+  const webgl = use3D()
+  const [reducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const clock = useLocalTime()
+
+  const choose = (title: string) => {
+    setTopic(title)
+    const smooth = !reducedMotion
+    document.getElementById('brief')?.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' })
+    window.setTimeout(() => document.querySelector<HTMLTextAreaElement>('#brief textarea')?.focus({ preventScroll: true }), smooth ? 700 : 0)
+  }
 
   // No backend: the brief opens in the visitor's own mail app, ready to send.
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
@@ -31,22 +55,74 @@ export default function Contact() {
   }
 
   return (
-    <>
-      <PageHeader eyebrow="Contact" title="Let’s work together">
-        <p>Based in {PROFILE.location} · working with clients and institutions everywhere.</p>
-      </PageHeader>
+    <div className="work-page">
+      <header className="work-hero contact-hero">
+        <div className="page-header-stars" aria-hidden />
+        <div className="work-hero-aurora" aria-hidden />
+        {webgl && (
+          <Suspense fallback={null}>
+            <PlaneScene reducedMotion={reducedMotion} />
+          </Suspense>
+        )}
+        <div className="work-hero-veil" aria-hidden />
+        <div className="work-hero-inner">
+          <p className={`contact-status reveal${clock.awake ? ' is-awake' : ''}`}>
+            <span className="contact-dot" aria-hidden />
+            {clock.awake ? 'Available now' : 'Off for the night'} · {clock.text} in Vadodara
+          </p>
+          <SplitTitle
+            title="Let’s build"
+            className="work-title"
+            sheen={false}
+            label="Let’s build something"
+            after={
+              <>
+                {' '}
+                <span className="work-title-accent" aria-hidden>
+                  something
+                </span>
+              </>
+            }
+          />
+          <p className="svc-hero-sub reveal">Send a brief, call, or WhatsApp. I reply within a day.</p>
+          <div className="contact-quick reveal">
+            <a href={`tel:${PROFILE.phone.tel}`} className="cta-chip">
+              <span aria-hidden>☎</span> {PROFILE.phone.display}
+            </a>
+            <a href={PROFILE.phone.whatsapp} target="_blank" rel="noopener noreferrer" className="cta-chip cta-chip-wa">
+              <span aria-hidden>●</span> WhatsApp
+            </a>
+            <a href={`mailto:${PROFILE.email}`} className="cta-chip">
+              <span aria-hidden>✉</span> Email
+            </a>
+          </div>
+        </div>
+      </header>
+
       <section className="section">
-        <div className="cards cards-3">
-          {REASONS.map((r) => (
-            <article key={r.title} className="card card-plain reveal">
+        <p className="eyebrow reveal">Start here</p>
+        <h2 className="reveal">What can I help with?</h2>
+        <div className="reason-grid">
+          {REASONS.map((r, i) => (
+            <button
+              key={r.title}
+              type="button"
+              className={`card reason-card tilt reveal${topic === r.title ? ' is-on' : ''}`}
+              style={{ '--a1': r.accent[0], '--a2': r.accent[1], '--n': i } as CSSProperties}
+              onClick={() => choose(r.title)}
+            >
+              <span className="reason-icon" aria-hidden>
+                {r.icon}
+              </span>
               <h3>{r.title}</h3>
               <p>{r.text}</p>
-            </article>
+              <span className="reason-go">Write the brief →</span>
+            </button>
           ))}
         </div>
       </section>
       <section className="section contact-grid">
-        <form className="card brief reveal" onSubmit={onSubmit}>
+        <form id="brief" className="card brief reveal" onSubmit={onSubmit}>
           <h2>Send a quick brief</h2>
           <fieldset className="brief-topics">
             <legend>I want to</legend>
@@ -108,6 +184,6 @@ export default function Contact() {
           )}
         </aside>
       </section>
-    </>
+    </div>
   )
 }

@@ -1,15 +1,22 @@
 import { type CSSProperties, useEffect, useRef, useState } from 'react'
 import { blockProgress, litSteps } from './timeline'
 
-const STEPS = [
-  { title: 'Discover', text: 'We map your users, goals and constraints into a clear scope and timeline.', icon: '◎' },
-  { title: 'Design', text: 'Architecture, data model and UI flows agreed before any code is written.', icon: '✎' },
-  { title: 'Build', text: 'Weekly previews, tested code and no surprises on deadlines.', icon: '⚙' },
-  { title: 'Launch & support', text: 'Deployment, handover docs and support while you grow.', icon: '➚' },
-]
+export interface Step {
+  title: string
+  text: string
+  icon: string
+}
 
-/** The four project steps on a line that fills in as you scroll; each step lights up as the line reaches it. */
-export function ProcessTimeline() {
+/** Steps on a line that fills in as you scroll; each step lights up as the line reaches it. */
+export function ProcessTimeline({
+  steps,
+  eyebrow = 'Process',
+  heading = 'How a project runs',
+}: {
+  steps: Step[]
+  eyebrow?: string
+  heading?: string
+}) {
   const list = useRef<HTMLOListElement>(null)
   const [progress, setProgress] = useState(0)
 
@@ -39,14 +46,14 @@ export function ProcessTimeline() {
     }
   }, [])
 
-  const lit = litSteps(progress, STEPS.length)
+  const lit = litSteps(progress, steps.length)
 
   return (
     <section className="section svc-process">
-      <p className="eyebrow reveal">Process</p>
-      <h2 className="reveal">How a project runs</h2>
+      <p className="eyebrow reveal">{eyebrow}</p>
+      <h2 className="reveal">{heading}</h2>
       <ol ref={list} className="ptl" style={{ '--fill': progress } as CSSProperties}>
-        {STEPS.map((s, i) => (
+        {steps.map((s, i) => (
           <li key={s.title} className={`ptl-step${i < lit ? ' is-lit' : ''}`}>
             <span className="ptl-dot" aria-hidden>
               {s.icon}

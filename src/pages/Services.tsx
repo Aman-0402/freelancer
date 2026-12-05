@@ -1,55 +1,44 @@
-import { useCallback, useEffect, useState } from 'react'
 import { CtaPanel } from '../components/CtaPanel'
-import { type Service, SERVICES } from '../content/services'
-import { ProcessTimeline } from '../services/ProcessTimeline'
-import { ServiceExplorer } from '../services/ServiceExplorer'
-import { ServicesHero } from '../services/ServicesHero'
-import { serviceFromHash } from '../services/timeline'
+import { SERVICES } from '../content/services'
+import { FloatHero } from '../scene/FloatHero'
+import type { ModelKey } from '../scene/models'
+import { ProcessTimeline } from '../scene/ProcessTimeline'
+import { type TabItem, TabExplorer } from '../scene/TabExplorer'
+import { useHashTab } from '../scene/useHashTab'
 import { usePageMeta } from '../usePageMeta'
 
-type Id = Service['id']
+const MODEL: Record<string, ModelKey> = { saas: 'servers', web: 'browser', ai: 'network', training: 'book' }
 const IDS = SERVICES.map((s) => s.id)
+const HERO = SERVICES.map((s) => ({ id: s.id, short: s.short, accent: s.accent, model: MODEL[s.id] }))
+const TABS: TabItem[] = SERVICES
 
-function scrollToExplorer() {
-  const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  document.getElementById('explore')?.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' })
-}
+const STEPS = [
+  { title: 'Discover', text: 'We map your users, goals and constraints into a clear scope and timeline.', icon: '◎' },
+  { title: 'Design', text: 'Architecture, data model and UI flows agreed before any code is written.', icon: '✎' },
+  { title: 'Build', text: 'Weekly previews, tested code and no surprises on deadlines.', icon: '⚙' },
+  { title: 'Launch & support', text: 'Deployment, handover docs and support while you grow.', icon: '➚' },
+]
 
 export default function Services() {
   usePageMeta('Services', 'SaaS development, websites, AI integration and corporate training by Aman Raj.')
-  const [active, setActive] = useState<Id>(() => serviceFromHash(window.location.hash, IDS) ?? 'saas')
-
-  // Links like /services#ai open that service and scroll to it.
-  useEffect(() => {
-    const fromHash = () => {
-      const id = serviceFromHash(window.location.hash, IDS)
-      if (!id) return
-      setActive(id)
-      requestAnimationFrame(scrollToExplorer)
-    }
-    fromHash()
-    window.addEventListener('hashchange', fromHash)
-    return () => window.removeEventListener('hashchange', fromHash)
-  }, [])
-
-  const select = useCallback((id: Id) => {
-    setActive(id)
-    history.replaceState(null, '', `#${id}`)
-  }, [])
-
-  const pick = useCallback(
-    (id: Id) => {
-      select(id)
-      scrollToExplorer()
-    },
-    [select],
-  )
+  const { active, select, pick } = useHashTab(IDS)
 
   return (
     <div className="work-page">
-      <ServicesHero onPick={pick} />
-      <ServiceExplorer active={active} onSelect={select} />
-      <ProcessTimeline />
+      <FloatHero title="How I can" accent="help" sub="Build your product, level up your team, or both." items={HERO} onPick={pick} />
+      <TabExplorer
+        items={TABS}
+        active={active}
+        onSelect={select}
+        labels={{
+          eyebrow: 'What I do',
+          heading: 'Pick what you need',
+          projects: 'Work that shows it',
+          tools: 'Tools I use',
+          cta: (s) => `Talk about ${s.short.toLowerCase()} →`,
+        }}
+      />
+      <ProcessTimeline steps={STEPS} />
       <CtaPanel
         eyebrow="Not sure yet?"
         title={

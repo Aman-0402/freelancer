@@ -1,6 +1,13 @@
 import {
   type SimpleIcon,
   siBootstrap,
+  siCisco,
+  siDocker,
+  siFlask,
+  siGit,
+  siLinux,
+  siNumpy,
+  siPandas,
   siClaude,
   siJupyter,
   siNextdotjs,
@@ -82,6 +89,13 @@ const KINDS: Record<string, string> = {
   jupyter: 'Notebooks',
   postgresql: 'Database',
   aws: 'Cloud',
+  numpy: 'Arrays & maths',
+  pandas: 'Data analysis',
+  flask: 'Backend',
+  git: 'Version control',
+  linux: 'Servers',
+  cisco: 'Networking',
+  docker: 'Containers',
 }
 
 export function techKind(name: string): string {
@@ -139,6 +153,13 @@ const ICONS: Record<string, SimpleIcon> = {
   tensorflow: siTensorflow,
   jupyter: siJupyter,
   postgresql: siPostgresql,
+  numpy: siNumpy,
+  pandas: siPandas,
+  flask: siFlask,
+  git: siGit,
+  linux: siLinux,
+  cisco: siCisco,
+  docker: siDocker,
 }
 
 /** Lighter official shades for brands whose main color vanishes on the night background. */

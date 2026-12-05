@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { blockProgress, litSteps, serviceFromHash } from './timeline'
+import { blockProgress, litSteps, idFromHash } from './timeline'
 
 describe('blockProgress', () => {
   it('is 0 before the block reaches the line and 1 after it passes', () => {
@@ -22,11 +22,11 @@ describe('litSteps', () => {
   })
 })
 
-describe('serviceFromHash', () => {
+describe('idFromHash', () => {
   const ids = ['saas', 'web', 'ai'] as const
-  it('reads a known id', () => expect(serviceFromHash('#ai', ids)).toBe('ai'))
+  it('reads a known id', () => expect(idFromHash('#ai', ids)).toBe('ai'))
   it('ignores anything else', () => {
-    expect(serviceFromHash('#nope', ids)).toBeNull()
-    expect(serviceFromHash('', ids)).toBeNull()
+    expect(idFromHash('#nope', ids)).toBeNull()
+    expect(idFromHash('', ids)).toBeNull()
   })
 })

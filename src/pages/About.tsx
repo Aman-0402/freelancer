@@ -1,68 +1,110 @@
+import { type CSSProperties, lazy, Suspense, useMemo, useState } from 'react'
 import { Link } from 'wouter'
 import { Avatar } from '../components/Avatar'
-import { Stats } from '../components/Stats'
-import { CERTIFICATIONS, EDUCATION, EXPERIENCE, PROFILE, SKILLS } from '../content/profile'
+import { CountUp } from '../components/CountUp'
+import { CtaPanel } from '../components/CtaPanel'
+import { Journey } from '../components/Journey'
+import { CERTIFICATIONS, EDUCATION, EXPERIENCE, PROFILE, SKILLS, STATS } from '../content/profile'
+import type { GalaxyRing } from '../scene/SkillGalaxy'
+import { techIcon } from '../techIcons'
 import { usePageMeta } from '../usePageMeta'
+import { use3D } from '../scene/use3D'
+
+const SkillGalaxy = lazy(() => import('../scene/SkillGalaxy'))
+
+const GROUP_COLORS = ['#ff8fb0', '#6d5dfc', '#22d3ee', '#a855f7', '#f59e0b', '#22c55e']
+const GROUP_ICONS = ['◐', '⚙', '▤', '✦', '☁', '❖']
 
 export default function About() {
-  usePageMeta('About', `About ${PROFILE.name}: full-stack developer, SaaS builder and AI trainer.`)
+  usePageMeta('About', `About ${PROFILE.name} (Aman-0402): full-stack developer, SaaS builder and AI trainer in Vadodara, India.`)
+  const webgl = use3D()
+  const [reducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const rings = useMemo<GalaxyRing[]>(
+    () =>
+      SKILLS.map((g, i) => ({
+        label: g.group,
+        color: GROUP_COLORS[i % GROUP_COLORS.length],
+        items: g.items.map((name) => ({ name, color: techIcon(name).color ?? GROUP_COLORS[i % GROUP_COLORS.length] })),
+      })),
+    [],
+  )
+  const [first, ...rest] = PROFILE.name.split(' ')
+
   return (
-    <>
-      <header className="page-header about-header">
+    <div className="work-page about-page">
+      <header className="work-hero about-hero">
         <div className="page-header-stars" aria-hidden />
-        <div className="about-intro">
-          <Avatar className="reveal" />
-          <div>
-            <p className="eyebrow reveal">About</p>
-            <h1 className="reveal">Hi, I’m {PROFILE.name}</h1>
-            <p className="page-header-lede reveal">{PROFILE.summary}</p>
-            <div className="hero-actions header-actions reveal">
-              <Link href="/contact" className="btn btn-primary">
-                Work with me
-              </Link>
-              <a className="btn btn-ghost" href={PROFILE.links.github} target="_blank" rel="noopener noreferrer">
-                GitHub ↗
-              </a>
-            </div>
+        <div className="work-hero-aurora" aria-hidden />
+        {webgl && (
+          <Suspense fallback={null}>
+            <SkillGalaxy rings={rings} reducedMotion={reducedMotion} />
+          </Suspense>
+        )}
+        <div className="about-hero-inner">
+          <div className="about-avatar-ring reveal">
+            <Avatar />
           </div>
+          <p className="eyebrow reveal">About · {PROFILE.location}</p>
+          <h1 className="about-title reveal">
+            Hi, I’m {first} <span className="work-title-accent">{rest.join(' ')}</span>
+          </h1>
+          <p className="about-role reveal">{PROFILE.title}</p>
+          <p className="about-lede reveal">{PROFILE.summary}</p>
+          <div className="hero-actions reveal">
+            <Link href="/contact" className="btn btn-primary btn-lg">
+              Work with me
+            </Link>
+            <a className="btn btn-ghost btn-lg" href={PROFILE.links.github} target="_blank" rel="noopener noreferrer">
+              GitHub ↗
+            </a>
+          </div>
+          {webgl && <p className="about-hint reveal">Every dot orbiting here is a skill. Hover one.</p>}
         </div>
       </header>
 
-      <section className="section section-tight">
-        <Stats />
-      </section>
-
       <section className="section">
-        <h2 className="reveal">Experience</h2>
-        <ol className="timeline">
-          {EXPERIENCE.map((r) => (
-            <li key={`${r.title}-${r.period}`} className="timeline-item reveal">
-              <p className="timeline-period">{r.period}</p>
-              <h3>{r.title}</h3>
-              <p className="timeline-org">
-                {r.org}
-                {r.place && ` · ${r.place}`}
-              </p>
-              <ul>
-                {r.points.map((p) => (
-                  <li key={p}>{p}</li>
-                ))}
-              </ul>
+        <ul className="trn-stats about-stats">
+          {STATS.map((s, i) => (
+            <li key={s.label} className="card trn-stat tilt reveal" style={{ '--n': i } as CSSProperties}>
+              <strong>
+                <CountUp value={s.value} delay={i * 120} />
+              </strong>
+              <span>{s.label}</span>
             </li>
           ))}
-        </ol>
+        </ul>
       </section>
 
+      <Journey roles={EXPERIENCE} />
+
       <section className="section">
-        <h2 className="reveal">Skills</h2>
-        <div className="cards cards-3">
-          {SKILLS.map((g) => (
-            <article key={g.group} className="card card-plain reveal">
+        <p className="eyebrow reveal">Skills</p>
+        <h2 className="reveal">What I work with</h2>
+        <div className="skill-grid">
+          {SKILLS.map((g, i) => (
+            <article
+              key={g.group}
+              className="card skill-card tilt reveal"
+              style={{ '--a1': GROUP_COLORS[i % GROUP_COLORS.length], '--n': i } as CSSProperties}
+            >
+              <span className="skill-orb" aria-hidden>
+                {GROUP_ICONS[i % GROUP_ICONS.length]}
+              </span>
               <h3>{g.group}</h3>
-              <ul className="chips">
-                {g.items.map((s) => (
-                  <li key={s}>{s}</li>
-                ))}
+              <ul className="skill-pills">
+                {g.items.map((s) => {
+                  const icon = techIcon(s)
+                  return (
+                    <li key={s}>
+                      {icon.path && (
+                        <svg viewBox="0 0 24 24" aria-hidden style={icon.color ? { fill: icon.color } : undefined}>
+                          <path d={icon.path} />
+                        </svg>
+                      )}
+                      {s}
+                    </li>
+                  )
+                })}
               </ul>
             </article>
           ))}
@@ -70,28 +112,49 @@ export default function About() {
       </section>
 
       <section className="section">
-        <div className="cards cards-2">
-          <article className="card card-plain reveal">
-            <h2 className="card-h2">Education</h2>
+        <div className="cards cards-2 about-creds">
+          <article className="card tilt reveal">
+            <p className="eyebrow">Education</p>
             {EDUCATION.map((e) => (
-              <div key={e.degree}>
+              <div key={e.degree} className="about-edu">
                 <h3>{e.degree}</h3>
-                <p>
-                  {e.school} · {e.detail}
-                </p>
+                <p>{e.school}</p>
+                <span className="about-badge">{e.detail}</span>
               </div>
             ))}
           </article>
-          <article className="card card-plain reveal">
-            <h2 className="card-h2">Certifications</h2>
-            <ul className="ticks">
-              {CERTIFICATIONS.map((c) => (
-                <li key={c}>{c}</li>
-              ))}
+          <article className="card tilt reveal">
+            <p className="eyebrow">Certifications</p>
+            <ul className="cert-list">
+              {CERTIFICATIONS.map((c, i) => {
+                const [name, by] = c.split(' — ')
+                return (
+                  <li key={c} style={{ '--n': i } as CSSProperties}>
+                    <span className="cert-seal" aria-hidden>
+                      ✓
+                    </span>
+                    <span>
+                      <strong>{name}</strong>
+                      {by && <em>{by}</em>}
+                    </span>
+                  </li>
+                )
+              })}
             </ul>
           </article>
         </div>
       </section>
-    </>
+
+      <CtaPanel
+        title={
+          <>
+            Let’s build <span className="cta-shine">something</span>
+            <br />
+            people <span className="cta-shine">actually use</span>
+          </>
+        }
+        text="Product, team training or both. I reply within a day."
+      />
+    </div>
   )
 }

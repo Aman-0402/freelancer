@@ -2,25 +2,16 @@ import { lazy, Suspense, useMemo, useState } from 'react'
 import { PROJECTS } from '../content/projects'
 import { posterOf } from '../workFilters'
 import { SplitTitle } from './SplitTitle'
+import { reducedMotionNow, use3D } from '../scene/use3D'
 
 const WorkScene = lazy(() => import('../work/WorkScene'))
-
-function hasWebGL(): boolean {
-  try {
-    return !!document.createElement('canvas').getContext('webgl2')
-  } catch {
-    return false
-  }
-}
-
-const reducedMotionNow = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /**
  * Full-screen header for the work page: real project screens float past in 3D (hover
  * one for its name, click to open it), with the title, stats and a way into the grid.
  */
 export function WorkHero() {
-  const [webgl] = useState(hasWebGL)
+  const webgl = use3D()
   const [reducedMotion] = useState(reducedMotionNow)
   const items = useMemo(() => {
     const compact = window.matchMedia('(max-width: 760px)').matches

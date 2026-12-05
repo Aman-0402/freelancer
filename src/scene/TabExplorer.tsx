@@ -2,13 +2,34 @@ import { type CSSProperties, type KeyboardEvent, useRef } from 'react'
 import { Link } from 'wouter'
 import { TechChips } from '../components/TechChips'
 import { findProject } from '../content/projects'
-import { type Service, SERVICES } from '../content/services'
 import { posterOf } from '../workFilters'
 
-type Id = Service['id']
+export interface TabItem {
+  id: string
+  icon: string
+  title: string
+  short: string
+  blurb: string
+  /** Small line above the title, e.g. who it is for. */
+  meta?: string
+  includes: string[]
+  stack: string[]
+  projects: string[]
+  accent: [string, string]
+}
 
-function Showcase({ service }: { service: Service }) {
-  const projects = service.projects.flatMap((slug) => {
+export interface TabLabels {
+  eyebrow: string
+  heading: string
+  /** Prefix for each list item, e.g. "Module". Plain ticks when left out. */
+  itemPrefix?: string
+  projects: string
+  tools: string
+  cta: (item: TabItem) => string
+}
+
+function Showcase({ slugs }: { slugs: string[] }) {
+  const projects = slugs.flatMap((slug) => {
     const p = findProject(slug)
     return p ? [p] : []
   })
@@ -34,31 +55,44 @@ function Showcase({ service }: { service: Service }) {
 }
 
 /**
- * Tabs for the four services. The open one shows what it covers, the tools and real
- * projects that show the work. Each tab carries the service id, so /services#ai works.
+ * Tabs for a few offerings. The open one shows what it covers, the tools and real
+ * projects that show the work. Each tab carries the item id, so /page#id works.
  */
-export function ServiceExplorer({ active, onSelect }: { active: Id; onSelect: (id: Id) => void }) {
+export function TabExplorer({
+  items,
+  active,
+  onSelect,
+  labels,
+}: {
+  items: TabItem[]
+  active: string
+  onSelect: (id: string) => void
+  labels: TabLabels
+}) {
   const tabs = useRef<(HTMLButtonElement | null)[]>([])
-  const index = SERVICES.findIndex((s) => s.id === active)
-  const service = SERVICES[index]
-  const style = { '--a1': service.accent[0], '--a2': service.accent[1] } as CSSProperties
+  const index = Math.max(
+    0,
+    items.findIndex((s) => s.id === active),
+  )
+  const item = items[index]
+  const style = { '--a1': item.accent[0], '--a2': item.accent[1] } as CSSProperties
 
   const onKey = (e: KeyboardEvent) => {
     const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
     if (!step) return
     e.preventDefault()
-    const next = (index + step + SERVICES.length) % SERVICES.length
-    onSelect(SERVICES[next].id)
+    const next = (index + step + items.length) % items.length
+    onSelect(items[next].id)
     tabs.current[next]?.focus()
   }
 
   return (
     <section className="section svx" id="explore" style={style}>
-      <p className="eyebrow reveal">What I do</p>
-      <h2 className="reveal">Pick what you need</h2>
+      <p className="eyebrow reveal">{labels.eyebrow}</p>
+      <h2 className="reveal">{labels.heading}</h2>
 
-      <div className="svx-tabs reveal" role="tablist" aria-label="Services" onKeyDown={onKey}>
-        {SERVICES.map((s, i) => (
+      <div className="svx-tabs reveal" role="tablist" aria-label={labels.heading} onKeyDown={onKey}>
+        {items.map((s, i) => (
           <button
             key={s.id}
             id={s.id}
@@ -67,9 +101,9 @@ export function ServiceExplorer({ active, onSelect }: { active: Id; onSelect: (i
             }}
             type="button"
             role="tab"
-            aria-selected={s.id === active}
+            aria-selected={s.id === item.id}
             aria-controls="svx-panel"
-            tabIndex={s.id === active ? 0 : -1}
+            tabIndex={s.id === item.id ? 0 : -1}
             className="svx-tab"
             style={{ '--a1': s.accent[0], '--a2': s.accent[1] } as CSSProperties}
             onClick={() => onSelect(s.id)}
@@ -83,30 +117,40 @@ export function ServiceExplorer({ active, onSelect }: { active: Id; onSelect: (i
         ))}
       </div>
 
-      <div key={service.id} id="svx-panel" role="tabpanel" aria-labelledby={service.id} className="card svx-panel">
+      <div key={item.id} id="svx-panel" role="tabpanel" aria-labelledby={item.id} className="card svx-panel">
         <div className="svx-glow" aria-hidden />
         <div className="svx-info">
           <span className="svx-big" aria-hidden>
             {String(index + 1).padStart(2, '0')}
           </span>
-          <h3>{service.title}</h3>
-          <p className="svx-blurb">{service.blurb}</p>
-          <ul className="svx-includes">
-            {service.includes.map((x, i) => (
+          {item.meta && <p className="svx-meta">{item.meta}</p>}
+          <h3>{item.title}</h3>
+          <p className="svx-blurb">{item.blurb}</p>
+          <ul className={`svx-includes${labels.itemPrefix ? ' svx-numbered' : ''}`}>
+            {item.includes.map((x, i) => (
               <li key={x} style={{ '--n': i } as CSSProperties}>
+                {labels.itemPrefix && (
+                  <span className="svx-prefix">
+                    {labels.itemPrefix} {String(i + 1).padStart(2, '0')}
+                  </span>
+                )}
                 {x}
               </li>
             ))}
           </ul>
           <Link href="/contact" className="btn btn-primary">
-            Talk about {service.short.toLowerCase()} →
+            {labels.cta(item)}
           </Link>
         </div>
         <div className="svx-side">
-          <p className="svx-label">Work that shows it</p>
-          <Showcase service={service} />
-          <p className="svx-label">Tools I use</p>
-          <TechChips stack={service.stack} className="svx-tech" />
+          {item.projects.length > 0 && (
+            <>
+              <p className="svx-label">{labels.projects}</p>
+              <Showcase slugs={item.projects} />
+            </>
+          )}
+          <p className="svx-label">{labels.tools}</p>
+          <TechChips stack={item.stack} className="svx-tech" />
         </div>
       </div>
     </section>

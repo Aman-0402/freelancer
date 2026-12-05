@@ -1,16 +1,8 @@
-import { Html, RoundedBox, Sparkles } from '@react-three/drei'
-import { Canvas, type ThreeEvent, useFrame, useThree } from '@react-three/fiber'
-import { type ReactNode, useMemo, useRef, useState } from 'react'
+import { RoundedBox } from '@react-three/drei'
+import { useMemo } from 'react'
 import * as THREE from 'three'
-import type { Service } from '../content/services'
 
-type Id = Service['id']
-
-export interface SceneService {
-  id: Id
-  short: string
-  accent: [string, string]
-}
+/** Small 3D models built from simple shapes, coloured by two accent colours. */
 
 /** Glowing material in a service's colour. */
 function Glow({ color, intensity = 0.6, opacity = 1 }: { color: string; intensity?: number; opacity?: number }) {
@@ -138,119 +130,99 @@ function Book({ a, b }: { a: string; b: string }) {
   )
 }
 
-const MODELS: Record<Id, (p: { a: string; b: string }) => ReactNode> = {
-  saas: (p) => <Servers {...p} />,
-  web: (p) => <Browser {...p} />,
-  ai: (p) => <Network {...p} />,
-  training: (p) => <Book {...p} />,
-}
 
-/** Corner spots around the title, as fractions of the visible half-width / half-height. */
-const SPOTS: [number, number, number][] = [
-  [-0.72, 0.52, -1],
-  [0.72, 0.52, -1.5],
-  [-0.7, -0.55, -0.5],
-  [0.7, -0.55, -1],
-]
 
-function Model({
-  item,
-  index,
-  onPick,
-  reducedMotion,
-}: {
-  item: SceneService
-  index: number
-  onPick: (id: Id) => void
-  reducedMotion: boolean
-}) {
-  const group = useRef<THREE.Group>(null)
-  const spin = useRef<THREE.Group>(null)
-  const [hover, setHover] = useState(false)
-  const lift = useRef(0)
-  const { viewport, size } = useThree()
-  const narrow = size.width < 760
-  const [fx, fy, z] = SPOTS[index % SPOTS.length]
-  // Phones: models sit above and below the title instead of in the corners.
-  const x = narrow ? Math.sign(fx) * 0.58 * (viewport.width / 2) : fx * (viewport.width / 2)
-  const y = narrow ? Math.sign(fy) * (0.62 + Math.abs(fx) * 0.1) * (viewport.height / 2) : fy * (viewport.height / 2)
-  const scale = narrow ? 0.4 : 0.85
-
-  useFrame((state, dt) => {
-    const g = group.current
-    const s = spin.current
-    if (!g || !s) return
-    const t = state.clock.elapsedTime
-    lift.current = THREE.MathUtils.damp(lift.current, hover ? 1 : 0, 6, dt)
-    g.position.set(x, y + (reducedMotion ? 0 : Math.sin(t * 0.8 + index * 1.7) * 0.2), z + lift.current)
-    g.scale.setScalar(scale * (1 + lift.current * 0.15))
-    if (!reducedMotion) {
-      s.rotation.y = Math.sin(t * 0.35 + index) * 0.6 + (hover ? t * 0.8 : 0)
-      s.rotation.x = Math.sin(t * 0.25 + index * 2) * 0.15
-    }
-  })
-
-  const over = (e: ThreeEvent<PointerEvent>) => {
-    e.stopPropagation()
-    setHover(true)
-    document.body.style.cursor = 'pointer'
-  }
-  const out = () => {
-    setHover(false)
-    document.body.style.cursor = ''
-  }
-
+/** Code: a pair of glowing angle brackets around a slash. */
+function Code({ a, b }: { a: string; b: string }) {
+  const bar = (x: number, y: number, rz: number, color: string) => (
+    <mesh position={[x, y, 0]} rotation={[0, 0, rz]}>
+      <boxGeometry args={[1.05, 0.26, 0.26]} />
+      <Glow color={color} intensity={1.1} />
+    </mesh>
+  )
   return (
-    <group ref={group}>
-      <group ref={spin} onPointerOver={over} onPointerOut={out} onClick={() => onPick(item.id)}>
-        {MODELS[item.id]({ a: item.accent[0], b: item.accent[1] })}
-      </group>
-      <pointLight position={[0, 0, 2]} intensity={hover ? 8 : 3} color={item.accent[0]} distance={6} />
-      {(hover || narrow) && (
-        <Html position={[0, -1.9, 0]} center distanceFactor={9} zIndexRange={[20, 0]}>
-          <span className="work-scene-label">{item.short} →</span>
-        </Html>
-      )}
+    <group>
+      {bar(-1.05, 0.36, 0.7, a)}
+      {bar(-1.05, -0.36, -0.7, a)}
+      {bar(1.05, 0.36, -0.7, b)}
+      {bar(1.05, -0.36, 0.7, b)}
+      <mesh rotation={[0, 0, -1.2]}>
+        <boxGeometry args={[1.9, 0.2, 0.2]} />
+        <Glow color="#ffffff" intensity={0.5} />
+      </mesh>
+      <RoundedBox args={[3.6, 2.2, 0.1]} radius={0.12} smoothness={4} position={[0, 0, -0.35]}>
+        <meshStandardMaterial color={BODY} roughness={0.5} metalness={0.4} />
+      </RoundedBox>
     </group>
   )
 }
 
-function Rig({ children, reducedMotion }: { children: ReactNode; reducedMotion: boolean }) {
-  const group = useRef<THREE.Group>(null)
-  useFrame((state, dt) => {
-    const g = group.current
-    if (!g || reducedMotion) return
-    g.rotation.y = THREE.MathUtils.damp(g.rotation.y, state.pointer.x * 0.1, 3, dt)
-    g.rotation.x = THREE.MathUtils.damp(g.rotation.x, -state.pointer.y * 0.06, 3, dt)
-  })
-  return <group ref={group}>{children}</group>
-}
-
-export default function ServiceScene({
-  items,
-  onPick,
-  reducedMotion,
-}: {
-  items: SceneService[]
-  onPick: (id: Id) => void
-  reducedMotion: boolean
-}) {
+/** Data: a bar chart rising from a base, with a trend line. */
+function Chart({ a, b }: { a: string; b: string }) {
+  const heights = [0.7, 1.2, 0.95, 1.6, 2.1]
   return (
-    <Canvas
-      className="work-scene"
-      camera={{ position: [0, 0, 9], fov: 45 }}
-      dpr={[1, 1.6]}
-      gl={{ antialias: true, alpha: true }}
-      frameloop={reducedMotion ? 'demand' : 'always'}
-    >
-      <ambientLight intensity={0.55} />
-      <directionalLight position={[3, 5, 6]} intensity={1.4} />
-      <Rig reducedMotion={reducedMotion}>
-        {items.map((item, i) => (
-          <Model key={item.id} item={item} index={i} onPick={onPick} reducedMotion={reducedMotion} />
-        ))}
-        <Sparkles count={110} scale={[24, 12, 10]} position={[0, 0, -5]} size={2.2} speed={reducedMotion ? 0 : 0.25} color="#c4b5ff" opacity={0.7} />
-      </Rig>
-    </Canvas>
+    <group position={[0, -0.9, 0]}>
+      <RoundedBox args={[3.4, 0.14, 1.2]} radius={0.05} smoothness={3}>
+        <meshStandardMaterial color={BODY} roughness={0.5} metalness={0.5} />
+      </RoundedBox>
+      {heights.map((h, i) => (
+        <mesh key={i} position={[-1.3 + i * 0.65, h / 2 + 0.07, 0]}>
+          <boxGeometry args={[0.42, h, 0.42]} />
+          <Glow color={i % 2 ? b : a} intensity={0.9} />
+        </mesh>
+      ))}
+      {heights.map((h, i) => (
+        <mesh key={`d${i}`} position={[-1.3 + i * 0.65, h + 0.35, 0]}>
+          <sphereGeometry args={[0.09, 16, 16]} />
+          <meshBasicMaterial color="#ffffff" />
+        </mesh>
+      ))}
+    </group>
   )
 }
+
+/** Cloud: soft puffs over a little server. */
+function Cloud({ a, b }: { a: string; b: string }) {
+  const puffs: [number, number, number][] = [
+    [-0.9, 0.1, 0.62],
+    [-0.25, 0.45, 0.82],
+    [0.55, 0.3, 0.72],
+    [1.15, 0.0, 0.5],
+    [0.1, -0.05, 0.7],
+  ]
+  return (
+    <group>
+      {puffs.map(([x, y, r], i) => (
+        <mesh key={i} position={[x, y + 0.35, 0]}>
+          <sphereGeometry args={[r, 32, 32]} />
+          <Glow color={i % 2 ? a : b} intensity={0.55} />
+        </mesh>
+      ))}
+      {[-0.55, 0, 0.55].map((x) => (
+        <mesh key={x} position={[x, -0.75, 0]}>
+          <boxGeometry args={[0.05, 0.6, 0.05]} />
+          <meshBasicMaterial color="#ffffff" />
+        </mesh>
+      ))}
+      <RoundedBox args={[2.2, 0.4, 0.9]} radius={0.08} smoothness={3} position={[0, -1.2, 0]}>
+        <meshStandardMaterial color={BODY} roughness={0.5} metalness={0.5} />
+      </RoundedBox>
+      <mesh position={[0.3, -1.2, 0.46]}>
+        <boxGeometry args={[1.1, 0.07, 0.02]} />
+        <Glow color={a} intensity={1.4} />
+      </mesh>
+    </group>
+  )
+}
+
+export const MODELS = {
+  servers: (p: { a: string; b: string }) => <Servers {...p} />,
+  browser: (p: { a: string; b: string }) => <Browser {...p} />,
+  network: (p: { a: string; b: string }) => <Network {...p} />,
+  book: (p: { a: string; b: string }) => <Book {...p} />,
+  code: (p: { a: string; b: string }) => <Code {...p} />,
+  chart: (p: { a: string; b: string }) => <Chart {...p} />,
+  cloud: (p: { a: string; b: string }) => <Cloud {...p} />,
+}
+
+export type ModelKey = keyof typeof MODELS

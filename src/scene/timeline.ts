@@ -14,8 +14,8 @@ export function litSteps(progress: number, count: number): number {
   return Math.min(count, Math.floor(progress * count + 0.5))
 }
 
-/** Pick a service from a URL hash like "#ai", if it names one. */
-export function serviceFromHash<T extends string>(hash: string, ids: readonly T[]): T | null {
+/** Pick an id from a URL hash like "#ai", if it names one. */
+export function idFromHash<T extends string>(hash: string, ids: readonly T[]): T | null {
   const id = hash.replace(/^#/, '')
   return (ids as readonly string[]).includes(id) ? (id as T) : null
 }
