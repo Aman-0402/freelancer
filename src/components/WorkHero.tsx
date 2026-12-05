@@ -1,7 +1,6 @@
 import { lazy, Suspense, useMemo, useState } from 'react'
 import { PROJECTS } from '../content/projects'
-import { posterOf, workStats } from '../workFilters'
-import { CountUp } from './CountUp'
+import { posterOf } from '../workFilters'
 import { SplitTitle } from './SplitTitle'
 
 const WorkScene = lazy(() => import('../work/WorkScene'))
@@ -23,8 +22,6 @@ const reducedMotionNow = () => window.matchMedia('(prefers-reduced-motion: reduc
 export function WorkHero() {
   const [webgl] = useState(hasWebGL)
   const [reducedMotion] = useState(reducedMotionNow)
-  const [touch] = useState(() => window.matchMedia('(hover: none)').matches)
-  const stats = workStats(PROJECTS)
   const items = useMemo(() => {
     const compact = window.matchMedia('(max-width: 760px)').matches
     const all = PROJECTS.flatMap((p) => {
@@ -46,11 +43,6 @@ export function WorkHero() {
       <div className="work-hero-veil" aria-hidden />
 
       <div className="work-hero-inner">
-        <p className="case-kicker reveal">
-          <span>Work</span>
-          <span className="case-kicker-dot" aria-hidden />
-          <span>{stats.live} live sites</span>
-        </p>
         <SplitTitle
           title="Products I’ve"
           className="work-title"
@@ -65,34 +57,6 @@ export function WorkHero() {
             </>
           }
         />
-        <p className="case-blurb reveal">
-          SaaS platforms, marketplaces, client websites and course portals: designed, built and tested end to end.
-          {webgl && (
-            <span className="work-hero-tip">
-              {touch ? ' Tap a floating screen to open it.' : ' Hover a floating screen, click to open it.'}
-            </span>
-          )}
-        </p>
-        <dl className="work-stats reveal">
-          <div>
-            <dt>Projects</dt>
-            <dd>
-              <CountUp value={`${stats.projects}`} />
-            </dd>
-          </div>
-          <div>
-            <dt>Live sites</dt>
-            <dd>
-              <CountUp value={`${stats.live}`} delay={150} />
-            </dd>
-          </div>
-          <div>
-            <dt>Technologies</dt>
-            <dd>
-              <CountUp value={`${stats.tech}+`} delay={300} />
-            </dd>
-          </div>
-        </dl>
       </div>
 
       <a className="case-scroll" href="#projects">

@@ -63,15 +63,17 @@ function Screen({
   // Farther screens are fainter, so depth reads even without fog.
   const opacity = THREE.MathUtils.clamp(1 - (-spot.z - 5) / 16, 0.35, 1)
   const lift = useRef(0)
+  const drift = useRef(0)
 
   useFrame((state, dt) => {
     const g = group.current
     if (!g) return
     const t = state.clock.elapsedTime
-    const drift = reducedMotion ? 0 : spot.speed * t
+    // Drift sideways, but hold still while hovered so the screen stays under the pointer.
+    if (!reducedMotion && !hover) drift.current += spot.speed * dt
     lift.current = THREE.MathUtils.damp(lift.current, hover ? 1 : 0, 6, dt)
     g.position.set(
-      wrapX(startX + drift, span),
+      wrapX(startX + drift.current, span),
       spot.y + (reducedMotion ? 0 : Math.sin(t * 0.6 + index) * 0.18),
       spot.z + lift.current * 1.6,
     )

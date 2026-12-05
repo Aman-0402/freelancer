@@ -3080,48 +3080,6 @@ a {
 [data-theme='light'] .work-title .case-ch {
   text-shadow: 0 2px 18px rgba(255, 255, 255, 0.8);
 }
-.work-hero .case-blurb,
-.work-stats dt {
-  color: color-mix(in oklab, var(--ink-soft), var(--ink) 35%);
-  text-shadow: 0 1px 12px rgba(8, 6, 20, 0.8);
-}
-[data-theme='light'] .work-hero .case-blurb,
-[data-theme='light'] .work-stats dt {
-  text-shadow: none;
-}
-.work-hero-tip {
-  color: color-mix(in oklab, var(--a1), var(--lift) 40%);
-}
-.work-stats {
-  display: flex;
-  justify-content: center;
-  gap: clamp(1.5rem, 5vw, 4rem);
-  margin: 2.4rem 0 0;
-}
-.work-stats div {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-}
-.work-stats dt {
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-}
-.work-stats dd {
-  order: -1;
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
-  line-height: 1;
-  font-variant-numeric: lining-nums tabular-nums;
-  color: transparent;
-  background: linear-gradient(135deg, color-mix(in oklab, var(--a1), var(--lift) 35%), var(--a2));
-  -webkit-background-clip: text;
-  background-clip: text;
-}
 .work-scene-label {
   display: inline-block;
   white-space: nowrap;
@@ -3193,10 +3151,5 @@ a {
   .work-hero-aurora,
   .work-cell {
     animation: none;
-  }
-}
-@media (max-width: 760px) {
-  .work-stats {
-    gap: 1.4rem;
   }
 }
