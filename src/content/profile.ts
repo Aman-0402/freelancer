@@ -1,3 +1,5 @@
+import { asset } from '../asset'
+
 // Personal details, from the resume. Edit here; every page reads from this file.
 
 export const PROFILE = {
@@ -9,7 +11,12 @@ export const PROFILE = {
     'Full-stack developer and IT trainer with 3+ years across industry and training. I design and ship multi-tenant SaaS platforms, marketplaces and real-time systems with Django, React and Generative AI — and I’ve trained 2500+ students across leading universities, with an overall training rating of 4.8/5.',
   location: 'Vadodara, Gujarat, India',
   email: 'think.like.ai.aman@gmail.com',
-  photo: '/images/aman.webp',
+  phone: {
+    display: '+91 98521 04967',
+    tel: '+919852104967',
+    whatsapp: 'https://wa.me/919852104967',
+  },
+  photo: asset('/images/aman.webp'),
   links: {
     github: 'https://github.com/Aman-0402',
     // Add your profile URLs here; empty links are hidden.

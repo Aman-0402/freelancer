@@ -1,3 +1,5 @@
+import { asset } from '../asset'
+
 // Projects from the resume. Live/GitHub links are optional.
 
 export interface Project {
@@ -37,7 +39,7 @@ export const PROJECTS: Project[] = [
     ],
     accent: ['#5b4bff', '#c24bff'],
     // certibyt.com sends X-Frame-Options: DENY, so it can't be framed: show captures instead.
-    preview: { desktop: '/images/work/certibyt-desktop.webp', mobile: '/images/work/certibyt-mobile.webp' },
+    preview: { desktop: asset('/images/work/certibyt-desktop.webp'), mobile: asset('/images/work/certibyt-mobile.webp') },
   },
   {
     slug: 'deepsetu',
@@ -54,7 +56,7 @@ export const PROJECTS: Project[] = [
     ],
     accent: ['#2b5cff', '#7c3aed'],
     // deepsetuai.in blocks framing (frame-ancestors 'none'), so show captures instead.
-    preview: { desktop: '/images/work/deepsetu-desktop.webp', mobile: '/images/work/deepsetu-mobile.webp' },
+    preview: { desktop: asset('/images/work/deepsetu-desktop.webp'), mobile: asset('/images/work/deepsetu-mobile.webp') },
   },  {
     slug: 'pyjourney',
     title: 'PyJourney',
@@ -72,7 +74,7 @@ export const PROJECTS: Project[] = [
     accent: ['#22c55e', '#1e3a8a'],
     // GitHub Pages allows framing, so the detail page embeds the real site.
     embed: true,
-    preview: { desktop: '/images/work/pyjourney-desktop.webp' },
+    preview: { desktop: asset('/images/work/pyjourney-desktop.webp') },
   },  {
     slug: 'skillmaster',
     title: 'SkillMaster',
@@ -88,7 +90,7 @@ export const PROJECTS: Project[] = [
     ],
     accent: ['#3b6cff', '#1e1b4b'],
     // learnsolution.dpdns.org blocks framing (X-Frame-Options: DENY), so show captures instead.
-    preview: { desktop: '/images/work/skillmaster-desktop.webp', mobile: '/images/work/skillmaster-mobile.webp' },
+    preview: { desktop: asset('/images/work/skillmaster-desktop.webp'), mobile: asset('/images/work/skillmaster-mobile.webp') },
   },
   {
     slug: 'arx-infotech',
@@ -105,7 +107,7 @@ export const PROJECTS: Project[] = [
     ],
     accent: ['#2f6fed', '#8b5cf6'],
     // arxinfotech.in blocks framing (X-Frame-Options: DENY), so show captures instead.
-    preview: { desktop: '/images/work/arx-desktop.webp', mobile: '/images/work/arx-mobile.webp' },
+    preview: { desktop: asset('/images/work/arx-desktop.webp'), mobile: asset('/images/work/arx-mobile.webp') },
   },  {
     slug: 'tekvora',
     title: 'TeKVora Infotech',
@@ -122,7 +124,7 @@ export const PROJECTS: Project[] = [
     accent: ['#0ea5e9', '#4f46e5'],
     // tekvorainfotech.com allows framing, so the detail page embeds the real site.
     embed: true,
-    preview: { desktop: '/images/work/tekvora-desktop.webp' },
+    preview: { desktop: asset('/images/work/tekvora-desktop.webp') },
   },  {
     slug: 'veyra',
     title: 'Veyra Leather',
@@ -138,7 +140,7 @@ export const PROJECTS: Project[] = [
     ],
     accent: ['#a0522d', '#d4a373'],
     // veyraleather.netlify.app sends X-Frame-Options: SAMEORIGIN, so show captures.
-    preview: { desktop: '/images/work/veyra-desktop.webp', mobile: '/images/work/veyra-mobile.webp' },
+    preview: { desktop: asset('/images/work/veyra-desktop.webp'), mobile: asset('/images/work/veyra-mobile.webp') },
   },
   {
     slug: 'pizza-yum',
@@ -156,7 +158,7 @@ export const PROJECTS: Project[] = [
     accent: ['#ef4b24', '#ffb703'],
     // yummpizza.netlify.app allows framing, so the detail page embeds the real site.
     embed: true,
-    preview: { desktop: '/images/work/pizza-desktop.webp' },
+    preview: { desktop: asset('/images/work/pizza-desktop.webp') },
   },
   {
     slug: 'nuskaa',
@@ -173,7 +175,7 @@ export const PROJECTS: Project[] = [
     ],
     accent: ['#1f4d3a', '#c9a227'],
     // nuskaa.netlify.app sends X-Frame-Options: SAMEORIGIN, so show captures.
-    preview: { desktop: '/images/work/nuskaa-desktop.webp', mobile: '/images/work/nuskaa-mobile.webp' },
+    preview: { desktop: asset('/images/work/nuskaa-desktop.webp'), mobile: asset('/images/work/nuskaa-mobile.webp') },
   },
   {
     slug: 'ai-world',
@@ -192,7 +194,7 @@ export const PROJECTS: Project[] = [
     accent: ['#7c3aed', '#06b6d4'],
     // GitHub Pages allows framing, so the detail page embeds the real site.
     embed: true,
-    preview: { desktop: '/images/work/aiworld-desktop.webp' },
+    preview: { desktop: asset('/images/work/aiworld-desktop.webp') },
   },
   {
     slug: 'stats',
@@ -210,7 +212,7 @@ export const PROJECTS: Project[] = [
     ],
     accent: ['#14b8a6', '#0f766e'],
     embed: true,
-    preview: { desktop: '/images/work/stats-desktop.webp' },
+    preview: { desktop: asset('/images/work/stats-desktop.webp') },
   },
   {
     slug: 'htmlcss',
@@ -228,7 +230,7 @@ export const PROJECTS: Project[] = [
     ],
     accent: ['#e34f26', '#2965f1'],
     embed: true,
-    preview: { desktop: '/images/work/htmlcss-desktop.webp' },
+    preview: { desktop: asset('/images/work/htmlcss-desktop.webp') },
   },
   {
     slug: 'aman-ai',
@@ -246,7 +248,7 @@ export const PROJECTS: Project[] = [
     ],
     accent: ['#6366f1', '#22d3ee'],
     embed: true,
-    preview: { desktop: '/images/work/amanai-desktop.webp' },
+    preview: { desktop: asset('/images/work/amanai-desktop.webp') },
   },
   {
     slug: 'my-portfolio',
@@ -264,7 +266,7 @@ export const PROJECTS: Project[] = [
     ],
     accent: ['#8b5cf6', '#ec4899'],
     embed: true,
-    preview: { desktop: '/images/work/myportfolio-desktop.webp' },
+    preview: { desktop: asset('/images/work/myportfolio-desktop.webp') },
   },
   {
     slug: 'consultme',

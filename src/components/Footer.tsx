@@ -24,6 +24,9 @@ export function Footer() {
           <a className="footer-mail" href={`mailto:${PROFILE.email}`}>
             {PROFILE.email}
           </a>
+          <a className="footer-phone" href={`tel:${PROFILE.phone.tel}`}>
+            {PROFILE.phone.display}
+          </a>
         </div>
         <nav className="footer-col" aria-label="Pages">
           <h2>Pages</h2>
@@ -47,6 +50,11 @@ export function Footer() {
             ))}
             <li>
               <a href={`mailto:${PROFILE.email}`}>Email</a>
+            </li>
+            <li>
+              <a href={PROFILE.phone.whatsapp} target="_blank" rel="noopener noreferrer">
+                WhatsApp ↗
+              </a>
             </li>
           </ul>
         </nav>

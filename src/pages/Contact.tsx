@@ -88,6 +88,13 @@ export default function Contact() {
           </a>
           <p>I usually reply within a day.</p>
           <CopyEmail />
+          <p className="cta-eyebrow contact-call">Or call / WhatsApp</p>
+          <a className="footer-mail contact-mail" href={`tel:${PROFILE.phone.tel}`}>
+            {PROFILE.phone.display}
+          </a>
+          <a className="btn btn-ghost contact-wa" href={PROFILE.phone.whatsapp} target="_blank" rel="noopener noreferrer">
+            Message on WhatsApp ↗
+          </a>
           {links.length > 0 && (
             <ul className="social">
               {links.map((l) => (

@@ -14,6 +14,7 @@ import {
   Vector3,
 } from 'three'
 import { garden, moonFlare, windUniforms } from './store'
+import { asset } from '../asset'
 
 const RADIUS = 5.25
 const BASE = new Vector3(9, 11, -38)
@@ -21,8 +22,8 @@ const BASE = new Vector3(9, 11, -38)
 export const MOON_FOCUS_DEPTH = 9
 
 // NASA SVS CGI Moon Kit (LRO data, public domain): https://svs.gsfc.nasa.gov/4720
-const COLOR_MAP = '/textures/moon-color.jpg'
-const HEIGHT_MAP = '/textures/moon-height.jpg'
+const COLOR_MAP = asset('/textures/moon-color.jpg')
+const HEIGHT_MAP = asset('/textures/moon-height.jpg')
 
 /**
  * Moon surface: NASA LRO color map with boosted maria contrast, gentle relief

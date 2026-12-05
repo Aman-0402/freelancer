@@ -1,3 +1,4 @@
+import { asset } from './asset'
 import type { Project } from './content/projects'
 
 export interface WorkFilter {
@@ -33,5 +34,5 @@ export function workStats(projects: Project[]) {
 
 /** Small top-of-page image for a project, used on the 3D screens. */
 export function posterOf(p: Project): string | null {
-  return p.preview ? `/images/work/posters/${p.slug}.webp` : null
+  return p.preview ? asset(`/images/work/posters/${p.slug}.webp`) : null
 }

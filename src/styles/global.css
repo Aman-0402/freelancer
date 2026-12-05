@@ -3150,3 +3150,23 @@ a {
     animation: none;
   }
 }
+
+/* Phone number */
+.footer-phone {
+  display: block;
+  width: fit-content;
+  margin-top: 0.4rem;
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+.footer-phone:hover {
+  color: var(--ink);
+}
+.contact-call {
+  margin-top: 1.8rem;
+}
+.contact-wa {
+  margin-top: 0.8rem;
+}

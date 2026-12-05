@@ -6,13 +6,17 @@ import '@fontsource/inter/400.css'
 import '@fontsource/inter/500.css'
 import '@fontsource/anton/400.css'
 import './styles/global.css'
+import { Router } from 'wouter'
 import App from './App'
+import { ROUTER_BASE } from './asset'
 import { initTheme } from './theme'
 
 initTheme()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <Router base={ROUTER_BASE}>
+      <App />
+    </Router>
   </StrictMode>,
 )
