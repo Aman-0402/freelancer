@@ -107,7 +107,6 @@ export default function About() {
               <div key={e.degree} className="about-edu">
                 <h3>{e.degree}</h3>
                 <p>{e.school}</p>
-                <span className="about-badge">{e.detail}</span>
               </div>
             ))}
           </article>

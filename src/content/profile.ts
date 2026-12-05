@@ -107,7 +107,7 @@ export const SKILLS: { group: string; items: string[] }[] = [
 ]
 
 export const EDUCATION = [
-  { degree: 'B.Tech, Computer Science & Engineering', school: 'Sambalpur University Institute of Information Technology, Odisha', detail: 'CGPA 7.86/10' },
+  { degree: 'B.Tech, Computer Science & Engineering', school: 'Sambalpur University Institute of Information Technology, Odisha' },
 ]
 
 export const CERTIFICATIONS = [
