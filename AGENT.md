@@ -1,0 +1,119 @@
+# AGENT.md — read this first
+
+Map of Aman Raj's (Aman-0402) freelance portfolio: what exists, where it lives and the rules that keep it working. Read this file, then open only the files your task touches.
+
+- **Live:** https://aman-0402.github.io/freelancer/
+- **Branch:** `feat/garden-hero`. It is also the default branch. Every push builds and deploys through `.github/workflows/pages.yml` (`npm ci` → `vitest` → `build:pages`).
+- **Stack:** React 18, TypeScript, Vite 8, wouter (routing), three.js with @react-three/fiber, drei and postprocessing, simple-icons, vitest. No Tailwind and no CSS-in-JS: all styles live in one file, `src/styles/global.css`.
+
+## House rules
+
+1. **Commit and push after every change.** Use conventional commits (`feat:`, `fix:`, `perf:`, `style:`, `content:`, `chore:`) and no Co-Authored-By trailer.
+2. **Content lives in `src/content/*.ts`.** Pages read from there. To change text or numbers, edit content, not components.
+3. **Never write the email address literally.** Use `PROFILE.email`, because a privacy hook blocks the literal address.
+4. **Paths for public files go through `asset('/images/…')`** (`src/asset.ts`). The site is served from `/freelancer/` on GitHub Pages.
+5. **Phones get no 3D canvases.** `use3D()` (`src/scene/use3D.ts`) is true only at ≥760px with WebGL. Respect `prefers-reduced-motion` everywhere.
+6. **Format** with `npx prettier --no-semi --single-quote --print-width 140`.
+7. **Above-the-fold titles render visible from the first paint.** Don't add `.reveal` or entrance animations to page `h1`s, because that hurts LCP.
+
+## Commands
+
+| Task | Command | Notes |
+|---|---|---|
+| Dev server | `npm run dev` | :5173. If a page goes blank with "does not provide an export", Vite cached a half-written file: `touch` the file or hard-reload. |
+| Type check | `npm run check` | |
+| Tests | `npx vitest run` | Run from **PowerShell**. Under Git Bash, vitest fails with "reading 'config'". |
+| Build | `npm run build` | `build:pages` uses base `/freelancer/`. |
+| Preview | `npx vite preview --port 4173 --strictPort` | Open routes **with a trailing slash** (`/about/`) to get the per-route HTML. |
+
+## Routes → files
+
+| Route | Page | Built from |
+|---|---|---|
+| `/` | `pages/Home.tsx` | `Hero` (3D garden) → `NeedStatement` ("Need a Website?/Trainer?/Developer?" particle slide) → deck of `Intro` (HoloCard ID card), `HomeServices`, 4 live `ProjectCard`s, `CtaPanel` |
+| `/work` | `pages/Work.tsx` | `WorkHero` (3D floating screens, `work/WorkScene.tsx`), filters (`workFilters.ts`), `WorkCard` grid. The first card is featured. |
+| `/work/:slug` | `pages/ProjectDetail.tsx` | Case study: `ScrollTour` (pinned scroll through the full-page capture, `tour.ts`), `RealView` (desktop/mobile switch), `TechChips` |
+| `/services` | `pages/Services.tsx` | `FloatHero` + `TabExplorer` + `ProcessTimeline` + `CtaPanel`, data from `content/services.ts` |
+| `/training` | `pages/Training.tsx` | Same pieces plus stats and a "trained at" marquee, data from `content/training.ts` |
+| `/about` | `pages/About.tsx` | Portrait hero (no 3D, image never cropped), stat cards (`CountUp`), `Journey` (experience), skill cards, education and certifications, `CtaPanel` |
+| `/contact` | `pages/Contact.tsx` | `PlaneScene` (paper plane chasing the cursor), live IST clock (`localTime.ts`), reason cards, brief form that opens a mailto (`mailto.ts`) |
+| other | `pages/NotFound.tsx` | |
+
+Every page except Home is `React.lazy` in `App.tsx`. Once the first page loads, `usePrefetchPages` fetches the others while the browser is idle.
+
+## Shared building blocks
+
+**`src/scene/` (reusable page pieces)**
+- `FloatHero` and `FloatScene`: a full-screen title with 3D models (`models.tsx`: servers, browser, network, book, code, chart, cloud) floating around it. Clicking a model opens that tab.
+- `TabExplorer`: tabs, panel and project showcase. Accessible (ARIA tablist, arrow keys), and `#id` deep links work through `useHashTab`.
+- `ProcessTimeline`: a scroll-lit steps list (`ptl-*` classes). Logic is in `timeline.ts`, which has tests.
+- `PlaneScene`: the contact page's 3D paper plane.
+
+**`src/components/`**
+- `SplitTitle`: a letter-split gradient `h1` with a sheen. Visible at once; letters bounce on hover.
+- `WorkCard` and `ProjectThumb` (in `ProjectCard.tsx`): show a small poster (`public/images/work/posters/<slug>.webp`). On a hover-capable screen the full-page capture loads on first hover, then scrolls.
+- `Journey`: the experience section. A sticky left panel shows the current role (counter, period, org, clickable rail); role cards on the right light up in their own colours when centred.
+- `FooterWord`: the footer name. Letters glow and lift toward the cursor; touch screens get a light wave instead.
+- `Avatar`, `CountUp`, `CtaPanel`, `TechChips`/`TechPills` (logos via `techIcons.ts`), `BrowserFrame`, `CopyEmail`, `HoloCard`, `Nav`, `Footer`.
+
+**Behaviour helpers in `src/`**
+- `scroll.ts`: `useReveal` adds `.is-visible` to `.reveal` elements, including ones mounted later (MutationObserver).
+- `spotlight.ts`: card glow and `.tilt` follow the cursor.
+- `useDeck.ts` with `deck.ts`: Home sections stack like slides with snapping. Off on phones and with reduced motion.
+- `slideSnap.ts`: garden → word-slide snapping.
+- `theme.ts`: dark (default) or light, stored in localStorage `theme`.
+- `usePageMeta.ts`: keeps title, description and canonical in sync on client-side navigation.
+
+**3D garden (`src/garden/`)**
+- `GardenCanvas` renders the scene: Sky, Moon, Clouds, Ground, `flowers/FlowerField` (instanced), Butterflies (steering in `steer.ts`), Pollen and Effects.
+- `quality.ts` picks a device quality tier, and `dayCycle.ts` handles the light/dark palettes.
+- `store.ts` holds per-frame shared state.
+
+## SEO and performance (`vite.config.ts` plus `src/seo.ts`)
+
+The `seoPages` plugin does the following at build time:
+
+- **Head tags per route:** writes `route/index.html` for every route and every project with its own title, description, Open Graph tags, canonical URL and JSON-LD (Person, ProfessionalService with Vadodara geo, BreadcrumbList), plus a `<noscript>` summary.
+- **Search and AI files:** emits `sitemap.xml`, `robots.txt`, `llms.txt` and a `404.html` that is noindex.
+- **Preloads:** adds the main fonts, the route's own page code and, on Home, the 3D garden code at low priority.
+- **Garden still:** Home's HTML contains a static garden picture (`public/images/garden/{dark|light}-{wide|tall}.webp`, tall when `max-aspect-ratio: 3/4`). It paints before any JS, and the live 3D fades in over it. If the garden's look changes, retake the stills with Puppeteer at 1600×900 and 430×932@2x in both themes, with `.hero::after` hidden.
+- **Security policy:** a CSP `<meta>` in the build only. It allows `'self'` only, inline styles, `data:`/`blob:` images and `mailto:` form actions. Adding a third-party script or font means updating `CSP` in `vite.config.ts`.
+- **Share image:** `public/og-image.jpg` (68 KB).
+
+## Content facts that must stay consistent
+
+- **Stats** (`profile.ts` `STATS`): 2500+ students trained, 4.8/5 rating, 3+ years, 10+ products, 744 automated tests in one SaaS. The 744 also appears in `projects.ts`, so change both.
+- **No CGPA anywhere.** No flower next to the "AR" logo.
+- **Experience** lives in `profile.ts` `EXPERIENCE`, which has six roles; `Journey` colours cycle through six pairs.
+
+## Gotchas
+
+- **Stat cards:** `.trn-stat > span` is the label. CountUp renders its own `<span>` inside `<strong>`, so never style `.trn-stat span`.
+- **Gradient text with descenders** (`background-clip: text` on a letter `span`) needs padding below the glyph plus a matching negative margin, or the tail (the j) is cut off.
+- **Timeline classes are `ptl-*`.** `.timeline` clashed with old About styles.
+- **The work-card featured image** keeps 16/10 with `overflow: hidden`. Don't let a tall capture drive its height.
+- **Puppeteer screenshots:** `clip` uses page coordinates, so add `scrollY`. WebGL needs `--use-angle=swiftshader`, which is slow, so frames mid-animation are normal.
+
+## Still waiting on the owner
+
+- LinkedIn and LeetCode URLs.
+- The ConsultME live URL.
+- Copyright confirmation for the Veyra images.
+- Consent for the NUSKAA video.
+- Optional: a Google Search Console verification code, and a custom domain (which would allow real security headers and caching control).
+
+## History (newest first)
+
+- **Speed:**
+  - Poster thumbnails, per-route preloads, idle page prefetch and the garden still in the HTML.
+  - Titles visible at once; the security policy (CSP); a JPEG share image.
+- **About:**
+  - Pinned-chapter experience section; stat cards fixed and coloured; plain tinted certificate seals.
+  - CGPA removed; uncropped large portrait (3D removed at the owner's request).
+- **Footer:** an interactive glowing name; the flower removed from the logo.
+- **Phone:** words above the particle shape on the "Need a…" slide; simple headers instead of 3D on every page.
+- **SEO:** per-route pages, structured data, sitemap, `llms.txt`, aliases (Aman-0402, aman0402) and geo tags.
+- **Work:** large premium cards.
+- **Home:** a stacked slide deck; 4 shipped products.
+- **Services, Training, About, Contact:** made interactive (float heroes, tabs, timelines, paper plane).
+- **Earlier:** the 3D garden hero, the particle word slide, project case studies with scroll tours. See `git log`.
