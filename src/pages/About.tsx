@@ -1,64 +1,52 @@
-import { type CSSProperties, lazy, Suspense, useMemo, useState } from 'react'
+import type { CSSProperties } from 'react'
 import { Link } from 'wouter'
 import { Avatar } from '../components/Avatar'
 import { CountUp } from '../components/CountUp'
 import { CtaPanel } from '../components/CtaPanel'
 import { Journey } from '../components/Journey'
 import { CERTIFICATIONS, EDUCATION, EXPERIENCE, PROFILE, SKILLS, STATS } from '../content/profile'
-import type { GalaxyRing } from '../scene/SkillGalaxy'
 import { techIcon } from '../techIcons'
 import { usePageMeta } from '../usePageMeta'
-import { use3D } from '../scene/use3D'
-
-const SkillGalaxy = lazy(() => import('../scene/SkillGalaxy'))
 
 const GROUP_COLORS = ['#ff8fb0', '#6d5dfc', '#22d3ee', '#a855f7', '#f59e0b', '#22c55e']
 const GROUP_ICONS = ['◐', '⚙', '▤', '✦', '☁', '❖']
 
 export default function About() {
   usePageMeta('About', `About ${PROFILE.name} (Aman-0402): full-stack developer, SaaS builder and AI trainer in Vadodara, India.`)
-  const webgl = use3D()
-  const [reducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-  const rings = useMemo<GalaxyRing[]>(
-    () =>
-      SKILLS.map((g, i) => ({
-        label: g.group,
-        color: GROUP_COLORS[i % GROUP_COLORS.length],
-        items: g.items.map((name) => ({ name, color: techIcon(name).color ?? GROUP_COLORS[i % GROUP_COLORS.length] })),
-      })),
-    [],
-  )
   const [first, ...rest] = PROFILE.name.split(' ')
 
   return (
     <div className="work-page about-page">
-      <header className="work-hero about-hero">
+      <header className="about-hero">
         <div className="page-header-stars" aria-hidden />
         <div className="work-hero-aurora" aria-hidden />
-        {webgl && (
-          <Suspense fallback={null}>
-            <SkillGalaxy rings={rings} reducedMotion={reducedMotion} />
-          </Suspense>
-        )}
-        <div className="about-hero-inner">
-          <div className="about-avatar-ring reveal">
+        <div className="about-hero-grid">
+          <div className="about-copy">
+            <p className="eyebrow reveal">About · {PROFILE.location}</p>
+            <h1 className="about-title reveal">
+              Hi, I’m{' '}
+              <span className="about-name">
+                {first} <span className="about-accent">{rest.join(' ')}</span>
+              </span>
+            </h1>
+            <p className="about-role reveal">{PROFILE.title}</p>
+            <p className="about-lede reveal">{PROFILE.summary}</p>
+            <div className="hero-actions reveal">
+              <Link href="/contact" className="btn btn-primary btn-lg">
+                Work with me
+              </Link>
+              <a className="btn btn-ghost btn-lg" href={PROFILE.links.github} target="_blank" rel="noopener noreferrer">
+                GitHub ↗
+              </a>
+            </div>
+          </div>
+          <div className="about-portrait reveal">
+            <div className="about-portrait-glow" aria-hidden />
             <Avatar />
+            <span className="about-portrait-tag">
+              <strong>2500+</strong> students trained
+            </span>
           </div>
-          <p className="eyebrow reveal">About · {PROFILE.location}</p>
-          <h1 className="about-title reveal">
-            Hi, I’m {first} <span className="work-title-accent">{rest.join(' ')}</span>
-          </h1>
-          <p className="about-role reveal">{PROFILE.title}</p>
-          <p className="about-lede reveal">{PROFILE.summary}</p>
-          <div className="hero-actions reveal">
-            <Link href="/contact" className="btn btn-primary btn-lg">
-              Work with me
-            </Link>
-            <a className="btn btn-ghost btn-lg" href={PROFILE.links.github} target="_blank" rel="noopener noreferrer">
-              GitHub ↗
-            </a>
-          </div>
-          {webgl && <p className="about-hint reveal">Every dot orbiting here is a skill. Hover one.</p>}
         </div>
       </header>
 

@@ -125,7 +125,7 @@ export function ScrollTour({ project }: { project: Project }) {
             {mobile && (
               <div className="tour-phone" aria-hidden>
                 <div className="tour-phone-view" ref={phoneView}>
-                  <img ref={phoneShot} src={mobile} alt="" decoding="async" />
+                  <img ref={phoneShot} src={mobile} alt="" loading="lazy" decoding="async" />
                 </div>
               </div>
             )}

@@ -65,7 +65,7 @@ export function HoloCard() {
                 bottom and sides, its head rises above the top edge. */}
             {!photoFailed && (
               <span className="holo-person">
-                <img src={PROFILE.photo} alt="" onError={() => setPhotoFailed(true)} />
+                <img src={PROFILE.photo} alt="" loading="lazy" decoding="async" onError={() => setPhotoFailed(true)} />
               </span>
             )}
             <span className="holo-shine" />

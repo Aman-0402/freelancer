@@ -41,7 +41,7 @@ export function RealView({ project }: { project: Project }) {
           ) : shot ? (
             // Keyboard users can focus the capture and scroll it with the arrow keys.
             <div className="realview-scroll" tabIndex={0} aria-label={`Full-page capture of ${project.title}. Scroll to explore.`}>
-              <img src={shot} alt={`${project.title} ${device} page, top to bottom`} decoding="async" />
+              <img src={shot} alt={`${project.title} ${device} page, top to bottom`} loading="lazy" decoding="async" />
             </div>
           ) : (
             <div className="project-mock realview-mock" style={style}>

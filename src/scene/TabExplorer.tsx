@@ -41,7 +41,7 @@ function Showcase({ slugs }: { slugs: string[] }) {
         return (
           <Link key={p.slug} href={`/work/${p.slug}`} className="svx-shot" style={style}>
             <span className="svx-shot-frame">
-              {poster ? <img src={poster} alt="" decoding="async" /> : <span className="svx-shot-mock">{p.title}</span>}
+              {poster ? <img src={poster} alt="" loading="lazy" decoding="async" /> : <span className="svx-shot-mock">{p.title}</span>}
             </span>
             <span className="svx-shot-meta">
               <strong>{p.title}</strong>

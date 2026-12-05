@@ -31,7 +31,8 @@ export function useScrolledTo(selector: string, fraction: number, key: string): 
 
 /**
  * Adds `is-visible` to every `.reveal` element as it enters the viewport.
- * Each element reveals once and stays visible. Re-scans whenever `key` changes (e.g. the route).
+ * Each element reveals once and stays visible. Re-scans whenever `key` changes (e.g. the route),
+ * and picks up elements mounted later (pages that load lazily, tab panels).
  */
 export function useReveal(key: string) {
   useEffect(() => {
@@ -51,6 +52,18 @@ export function useReveal(key: string) {
       { threshold: 0.15, rootMargin: '0px 0px -8% 0px' },
     )
     els.forEach((el) => io.observe(el))
-    return () => io.disconnect()
+    const mo = new MutationObserver((records) => {
+      for (const r of records)
+        for (const n of r.addedNodes) {
+          if (!(n instanceof HTMLElement)) continue
+          if (n.matches('.reveal:not(.is-visible)')) io.observe(n)
+          n.querySelectorAll<HTMLElement>('.reveal:not(.is-visible)').forEach((el) => io.observe(el))
+        }
+    })
+    mo.observe(document.body, { childList: true, subtree: true })
+    return () => {
+      io.disconnect()
+      mo.disconnect()
+    }
   }, [key])
 }
