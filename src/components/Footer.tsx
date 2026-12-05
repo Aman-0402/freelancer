@@ -64,7 +64,11 @@ export function Footer() {
       </p>
       <div className="footer-bottom">
         <span>
-          © {new Date().getFullYear()} {PROFILE.name}
+          © {new Date().getFullYear()} {PROFILE.name} ·{' '}
+          <a href={PROFILE.links.github} target="_blank" rel="noopener noreferrer" className="footer-handle">
+            @Aman-0402
+          </a>{' '}
+          · Freelance developer & AI trainer, Vadodara
         </span>
         <button type="button" className="footer-top" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
           Back to top ↑
