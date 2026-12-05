@@ -35,7 +35,7 @@ export const PROJECTS: Project[] = [
       'Super Admin, Org Admin and Candidate portals with complete tenant isolation.',
       'Proctored exam engine: tab-switch detection, webcam presence monitoring and per-attempt question shuffling.',
       'Voucher commerce, PDF certificate generation and public certificate verification without login.',
-      '186 automated tests across 7 apps covering RBAC, tenant isolation, analytics and commerce flows.',
+      '744 automated tests across 7 apps covering RBAC, tenant isolation, analytics and commerce flows.',
     ],
     accent: ['#5b4bff', '#c24bff'],
     // certibyt.com sends X-Frame-Options: DENY, so it can't be framed: show captures instead.

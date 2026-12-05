@@ -30,7 +30,7 @@ export const STATS = [
   { value: '4.8/5', label: 'overall training rating' },
   { value: '3+', label: 'years in industry & training' },
   { value: '10+', label: 'full-stack products shipped' },
-  { value: '186', label: 'automated tests in one SaaS' },
+  { value: '744', label: 'automated tests in one SaaS' },
 ]
 
 export interface Role {
