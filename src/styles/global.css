@@ -4405,9 +4405,16 @@ a {
   width: 2rem;
   height: 2rem;
   border-radius: 50%;
-  color: #fff;
+  color: #a99cff;
   font-size: 0.85rem;
-  background: conic-gradient(from 45deg, #8b7bff, #22d3ee, #ff8fb0, #8b7bff);
+  font-weight: 700;
+  background: rgba(139, 123, 255, 0.14);
+  border: 1px solid rgba(139, 123, 255, 0.4);
+}
+[data-theme='light'] .cert-seal {
+  color: #5b4bd6;
+  background: rgba(91, 75, 214, 0.1);
+  border-color: rgba(91, 75, 214, 0.35);
 }
 .cert-list strong {
   display: block;
