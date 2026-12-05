@@ -1,42 +1,15 @@
-import { type CSSProperties, Fragment } from 'react'
+import type { CSSProperties } from 'react'
 import { Link } from 'wouter'
 import { domainOf } from '../components/BrowserFrame'
 import { RealView } from '../components/RealView'
 import { ScrollTour } from '../components/ScrollTour'
+import { SplitTitle } from '../components/SplitTitle'
 import { TechChips } from '../components/TechChips'
 import { findProject, PROJECTS } from '../content/projects'
 import { usePageMeta } from '../usePageMeta'
 import NotFound from './NotFound'
 
 const pad = (n: number) => String(n).padStart(2, '0')
-
-/** The project name, one letter at a time, words kept whole so lines break between them. */
-function CaseTitle({ title }: { title: string }) {
-  const last = Math.max(1, [...title].length - 1)
-  // Index of each word's first letter in the whole title (the space counts as one).
-  let start = 0
-  const words = title.split(' ').map((word) => {
-    const w = { word, start }
-    start += [...word].length + 1
-    return w
-  })
-  return (
-    <h1 className="case-title reveal" aria-label={title} data-text={title}>
-      {words.map(({ word, start }, w) => (
-        <Fragment key={w}>
-          {w > 0 && ' '}
-          <span className="case-word" aria-hidden>
-            {[...word].map((ch, k) => (
-              <span key={k} className="case-ch" style={{ '--i': start + k, '--t': (start + k) / last } as CSSProperties}>
-                {ch}
-              </span>
-            ))}
-          </span>
-        </Fragment>
-      ))}
-    </h1>
-  )
-}
 
 export default function ProjectDetail({ slug }: { slug: string }) {
   const project = findProject(slug)
@@ -64,7 +37,7 @@ export default function ProjectDetail({ slug }: { slug: string }) {
             <span className="case-kicker-dot" aria-hidden />
             <span>{project.tag}</span>
           </p>
-          <CaseTitle title={project.title} />
+          <SplitTitle title={project.title} />
           <p className="case-blurb reveal">{project.blurb}</p>
           <div className="hero-actions header-actions case-actions reveal">
             {project.live && (

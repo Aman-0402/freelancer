@@ -2985,3 +2985,218 @@ a {
     font-size: 0.88rem;
   }
 }
+
+/* ---------- Work page: full-screen 3D header ---------- */
+.work-page {
+  --a1: #8b7bff;
+  --a2: #ff8fb0;
+  --lift: #ffffff;
+}
+[data-theme='light'] .work-page {
+  --lift: #2a1f3d;
+}
+.work-hero {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: 7rem var(--gutter) 7rem;
+  text-align: center;
+  background: var(--header-bg);
+  isolation: isolate;
+}
+.work-hero-aurora {
+  position: absolute;
+  inset: -30% -10%;
+  z-index: -2;
+  background:
+    radial-gradient(40% 35% at 20% 30%, color-mix(in oklab, var(--a1), transparent 55%), transparent),
+    radial-gradient(35% 30% at 80% 70%, color-mix(in oklab, var(--a2), transparent 62%), transparent),
+    radial-gradient(30% 30% at 60% 15%, color-mix(in oklab, #22d3ee, transparent 70%), transparent);
+  filter: blur(50px);
+  animation: case-drift 18s ease-in-out infinite alternate;
+}
+.work-scene {
+  position: absolute !important;
+  inset: 0;
+  z-index: -1;
+}
+/* Darkens the middle so the title reads over the screens; lets clicks through. */
+.work-hero-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(62% 52% at 50% 52%, color-mix(in oklab, var(--page-top), transparent 8%) 30%, transparent 80%);
+}
+.work-hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: var(--content-max);
+  pointer-events: none;
+}
+.work-hero-inner a,
+.work-hero-inner button {
+  pointer-events: auto;
+}
+.work-hero .case-scroll {
+  z-index: 1;
+}
+.work-title {
+  font-size: clamp(3rem, 7.6vw, 8rem);
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .work-title {
+    white-space: normal;
+  }
+}
+.work-title .case-ch {
+  color: var(--ink);
+  text-shadow:
+    0 2px 18px rgba(8, 6, 20, 0.75),
+    0 0 50px rgba(8, 6, 20, 0.6);
+}
+.work-title-accent {
+  display: inline-block;
+  font-style: italic;
+  padding-right: 0.08em;
+  color: transparent;
+  background: linear-gradient(100deg, var(--a1), var(--a2) 65%, #ffd166);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 2px 14px rgba(8, 6, 20, 0.7));
+  opacity: 0;
+  transform: translateY(0.4em);
+  transition:
+    opacity 0.8s ease 0.9s,
+    transform 1s cubic-bezier(0.16, 1, 0.3, 1) 0.9s;
+}
+.work-title.is-visible .work-title-accent {
+  opacity: 1;
+  transform: none;
+}
+[data-theme='light'] .work-title .case-ch {
+  text-shadow: 0 2px 18px rgba(255, 255, 255, 0.8);
+}
+.work-hero .case-blurb,
+.work-stats dt {
+  color: color-mix(in oklab, var(--ink-soft), var(--ink) 35%);
+  text-shadow: 0 1px 12px rgba(8, 6, 20, 0.8);
+}
+[data-theme='light'] .work-hero .case-blurb,
+[data-theme='light'] .work-stats dt {
+  text-shadow: none;
+}
+.work-hero-tip {
+  color: color-mix(in oklab, var(--a1), var(--lift) 40%);
+}
+.work-stats {
+  display: flex;
+  justify-content: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  margin: 2.4rem 0 0;
+}
+.work-stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.work-stats dt {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.work-stats dd {
+  order: -1;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: transparent;
+  background: linear-gradient(135deg, color-mix(in oklab, var(--a1), var(--lift) 35%), var(--a2));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.work-scene-label {
+  display: inline-block;
+  white-space: nowrap;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(14, 11, 30, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #f3ecff;
+  font: 600 0.85rem var(--font-body);
+  pointer-events: none;
+}
+
+/* Filter chips above the grid */
+.work-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: 2.4rem;
+}
+.work-filters button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.6rem 0.75rem 0.6rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: var(--card);
+  color: var(--ink);
+  font: 500 0.95rem var(--font-body);
+  cursor: pointer;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.work-filters button:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in oklab, var(--a1), transparent 40%);
+}
+.work-filters button[aria-pressed='true'] {
+  background: linear-gradient(135deg, var(--a1), var(--a2));
+  border-color: transparent;
+  color: #fff;
+}
+.work-filter-count {
+  min-width: 1.6rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--ink), transparent 88%);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+.work-cell {
+  display: flex;
+  animation: work-card-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--n) * 45ms);
+}
+.work-cell > .card {
+  flex: 1;
+}
+@keyframes work-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .work-hero-aurora,
+  .work-cell {
+    animation: none;
+  }
+}
+@media (max-width: 760px) {
+  .work-stats {
+    gap: 1.4rem;
+  }
+}
