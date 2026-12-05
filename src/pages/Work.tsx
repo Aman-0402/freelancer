@@ -1,5 +1,5 @@
 import { type CSSProperties, useEffect, useState } from 'react'
-import { ProjectCard } from '../components/ProjectCard'
+import { WorkCard } from '../components/WorkCard'
 import { WorkHero } from '../components/WorkHero'
 import { PROJECTS } from '../content/projects'
 import { usePageMeta } from '../usePageMeta'
@@ -34,12 +34,15 @@ export default function Work() {
         <p className="sr-only" aria-live="polite">
           Showing {shown.length} projects
         </p>
-        <div key={filter} className="cards cards-2 work-grid">
-          {shown.map((p, n) => (
-            <div key={p.slug} className="work-cell" style={{ '--n': n } as CSSProperties}>
-              <ProjectCard project={p} />
-            </div>
-          ))}
+        <div key={filter} className="work-grid">
+          {shown.map((p, n) => {
+            const featured = n === 0 && shown.length > 2
+            return (
+              <div key={p.slug} className={`work-cell${featured ? ' is-featured' : ''}`} style={{ '--n': n } as CSSProperties}>
+                <WorkCard project={p} index={n} featured={featured} />
+              </div>
+            )
+          })}
         </div>
       </section>
     </div>

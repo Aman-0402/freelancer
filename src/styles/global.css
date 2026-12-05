@@ -4494,3 +4494,218 @@ a {
 .footer-handle:hover {
   color: var(--petal);
 }
+
+/* ---------- Work page: large premium project cards ---------- */
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.4rem, 2.4vw, 2.2rem);
+}
+.work-cell.is-featured {
+  grid-column: 1 / -1;
+}
+@media (max-width: 900px) {
+  .work-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.card.wcard {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 28px;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--card-solid, #1a1536), var(--card-solid, #1a1536)) padding-box,
+    linear-gradient(140deg, color-mix(in oklab, var(--a1), transparent 55%), rgba(255, 255, 255, 0.08) 40%, color-mix(in oklab, var(--a2), transparent 60%)) border-box;
+  color: inherit;
+  text-decoration: none;
+  box-shadow: 0 30px 70px -45px rgba(0, 0, 0, 0.9);
+  transform-style: preserve-3d;
+  transform: perspective(1200px) rotateX(calc(var(--ty, 0) * -5deg)) rotateY(calc(var(--tx, 0) * 6deg));
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s ease;
+}
+[data-theme='light'] .card.wcard {
+  --card-solid: #fffaf5;
+}
+.card.wcard:hover {
+  box-shadow:
+    0 40px 90px -40px color-mix(in oklab, var(--a1), transparent 30%),
+    0 0 0 1px color-mix(in oklab, var(--a1), transparent 40%);
+}
+.wcard-glow {
+  position: absolute;
+  inset: -30% -20% auto;
+  height: 70%;
+  z-index: -1;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--a1), transparent 70%), transparent);
+  opacity: 0.5;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.wcard:hover .wcard-glow {
+  opacity: 1;
+}
+.wcard-media {
+  padding: 1.1rem 1.1rem 0;
+}
+.wcard-media .card-thumb {
+  margin: 0;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: 16px;
+  box-shadow: 0 24px 50px -30px rgba(0, 0, 0, 0.9);
+  transform: translateZ(30px);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.wcard:hover .wcard-media .card-thumb {
+  transform: translateZ(30px) scale(1.015);
+}
+.wcard:hover .shot-scroll {
+  object-position: 50% 100%;
+  transition-duration: 9s;
+}
+.wcard-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.5rem 1.8rem 1.8rem;
+}
+.wcard-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.6rem;
+}
+.wcard-num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2.6rem;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.2px color-mix(in oklab, var(--a1), #ffffff 25%);
+}
+.wcard-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  background: color-mix(in oklab, var(--ink), transparent 92%);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 70%;
+}
+.wcard-status.is-live {
+  color: #3ee08f;
+  background: rgba(62, 224, 143, 0.12);
+}
+.wcard-status i {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 0 rgba(62, 224, 143, 0.6);
+  animation: contact-pulse 2s ease-out infinite;
+}
+.wcard-tag {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--a2), #ffffff 20%);
+}
+[data-theme='light'] .wcard-tag {
+  color: color-mix(in oklab, var(--a1), #000000 25%);
+}
+.card.wcard h3 {
+  margin: 0.35rem 0 0.6rem;
+  font-size: clamp(1.7rem, 2.4vw, 2.3rem);
+  line-height: 1.1;
+  color: var(--ink);
+}
+.wcard-blurb {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.wcard .tech-pills {
+  margin-top: 1.2rem;
+}
+.wcard-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 1.4rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.wcard-cta span {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(135deg, var(--a1), var(--a2));
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.wcard:hover .wcard-cta span {
+  transform: translateX(6px);
+}
+
+/* Featured: wide, image beside text */
+@media (min-width: 901px) {
+  .card.wcard-featured {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .wcard-featured .wcard-media {
+    align-self: center;
+    padding: 1.4rem 0 1.4rem 1.4rem;
+  }
+  .wcard-featured .wcard-body {
+    justify-content: center;
+    padding: 2.4rem 2.6rem;
+  }
+  .wcard-featured h3 {
+    font-size: clamp(2.2rem, 3.4vw, 3.2rem);
+  }
+  .wcard-featured .wcard-num {
+    font-size: 4rem;
+  }
+}
+@media (max-width: 600px) {
+  .wcard-body {
+    padding: 1.2rem 1.3rem 1.4rem;
+  }
+  .wcard-media {
+    padding: 0.8rem 0.8rem 0;
+  }
+  .card.wcard {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card.wcard {
+    transform: none;
+  }
+  .wcard-status i {
+    animation: none;
+  }
+}
