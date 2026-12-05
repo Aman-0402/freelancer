@@ -14,7 +14,7 @@ export function Footer() {
       <div className="footer-inner">
         <div className="footer-brand">
           <Link className="nav-logo" href="/" aria-label="Home">
-            AR<span aria-hidden>✿</span>
+            AR
           </Link>
           <p>
             {PROFILE.title}.

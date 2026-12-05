@@ -21,7 +21,7 @@ export function Nav({ visible }: { visible: boolean }) {
     // Hidden with visibility (see .nav in CSS) so its links can't be tabbed to over the garden.
     <header className={`nav${visible ? ' is-visible' : ''}${open ? ' is-open' : ''}`}>
       <Link className="nav-logo" href="/" aria-label="Home">
-        AR<span aria-hidden>✿</span>
+        AR
       </Link>
       <div className="nav-right">
         <button
