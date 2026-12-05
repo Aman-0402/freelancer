@@ -74,6 +74,39 @@ export const PROJECTS: Project[] = [
     embed: true,
     preview: { desktop: '/images/work/pyjourney-desktop.webp' },
   },  {
+    slug: 'skillmaster',
+    title: 'SkillMaster',
+    tag: 'EdTech · Course marketplace',
+    blurb: 'Sells live online and in-person classes: students pick a batch, pay by UPI and start learning.',
+    live: 'https://learnsolution.dpdns.org/',
+    stack: ['React', 'Tailwind CSS', 'Django', 'DRF', 'JWT', 'MySQL', 'Razorpay'],
+    highlights: [
+      'Course catalog by subject and format (online, offline, hybrid), with batches, seat limits and duplicate-enrollment protection.',
+      'UPI payments where staff verify the transaction ID and screenshot; Razorpay checkout and webhook wired in, ready to switch on.',
+      'Admin dashboard inside the app: courses, subjects and instructors, payment verification, revenue summary, leads, messages and an activity log.',
+      'Assignments sent to the paid students of a course or batch, with due dates and files, shown under the navbar bell.',
+    ],
+    accent: ['#3b6cff', '#1e1b4b'],
+    // learnsolution.dpdns.org blocks framing (X-Frame-Options: DENY), so show captures instead.
+    preview: { desktop: '/images/work/skillmaster-desktop.webp', mobile: '/images/work/skillmaster-mobile.webp' },
+  },
+  {
+    slug: 'arx-infotech',
+    title: 'ARX Infotech',
+    tag: 'Business website · IT services',
+    blurb: 'Rebuilt company website for an IT services firm, with services, team and blog managed from a Django backend.',
+    live: 'https://arxinfotech.in/',
+    stack: ['React', 'Vite', 'Tailwind CSS', 'Framer Motion', 'Django', 'DRF', 'MySQL'],
+    highlights: [
+      'React front end on a Django REST API: services, the leadership team and the blog all come from the backend.',
+      'Blog with post pages and a public submission form, plus a working contact form.',
+      'Per-page SEO: titles, canonical and Open Graph tags, JSON-LD, and a sitemap that includes every published post.',
+      'Protected admin dashboard behind a login, and scroll-reveal and parallax motion built on Framer Motion.',
+    ],
+    accent: ['#2f6fed', '#8b5cf6'],
+    // arxinfotech.in blocks framing (X-Frame-Options: DENY), so show captures instead.
+    preview: { desktop: '/images/work/arx-desktop.webp', mobile: '/images/work/arx-mobile.webp' },
+  },  {
     slug: 'consultme',
     title: 'ConsultME',
     tag: 'Marketplace · Real-time',
