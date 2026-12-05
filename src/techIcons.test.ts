@@ -21,7 +21,7 @@ describe('techIcon', () => {
   it('has a logo for most of the stack used in projects', () => {
     const names = [...new Set(PROJECTS.flatMap((p) => p.stack))]
     const missing = names.filter((n) => !techIcon(n).path)
-    expect(missing.sort()).toEqual(['ReportLab', 'Zustand'])
+    expect(missing.sort()).toEqual(['Playwright', 'ReportLab', 'Zustand'])
   })
 })
 

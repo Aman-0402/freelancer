@@ -2,6 +2,7 @@ import { type CSSProperties, Fragment } from 'react'
 import { Link } from 'wouter'
 import { domainOf } from '../components/BrowserFrame'
 import { RealView } from '../components/RealView'
+import { ScrollTour } from '../components/ScrollTour'
 import { TechChips } from '../components/TechChips'
 import { findProject, PROJECTS } from '../content/projects'
 import { usePageMeta } from '../usePageMeta'
@@ -80,11 +81,13 @@ export default function ProjectDetail({ slug }: { slug: string }) {
           </div>
         </div>
 
-        <a className="case-scroll" href="#live-view">
-          <span>See it live</span>
+        <a className="case-scroll" href={project.preview ? '#tour' : '#live-view'}>
+          <span>{project.preview ? 'Take the tour' : 'See it live'}</span>
           <span className="case-scroll-line" aria-hidden />
         </a>
       </header>
+
+      <ScrollTour key={project.slug} project={project} />
 
       <div id="live-view" className="section realview-section">
         <RealView project={project} />

@@ -1,6 +1,14 @@
 import {
   type SimpleIcon,
   siBootstrap,
+  siCreatereactapp,
+  siCss,
+  siHtml5,
+  siJavascript,
+  siMarkdown,
+  siNetlify,
+  siReactrouter,
+  siVitest,
   siCelery,
   siDjango,
   siFramer,
@@ -46,6 +54,16 @@ const KINDS: Record<string, string> = {
   razorpay: 'Payments',
   reportlab: 'PDF generation',
   'github pages': 'Hosting',
+  'react three fiber': '3D in React',
+  'react router': 'Routing',
+  netlify: 'Hosting',
+  vitest: 'Unit tests',
+  playwright: 'End-to-end tests',
+  html: 'Markup',
+  css: 'Styling',
+  javascript: 'Language',
+  markdown: 'Content',
+  'create react app': 'Build tool',
 }
 
 export function techKind(name: string): string {
@@ -85,6 +103,15 @@ const ICONS: Record<string, SimpleIcon> = {
   bootstrap: siBootstrap,
   'redux toolkit': siRedux,
   redux: siRedux,
+  'react three fiber': siThreedotjs,
+  'react router': siReactrouter,
+  netlify: siNetlify,
+  vitest: siVitest,
+  html: siHtml5,
+  css: siCss,
+  javascript: siJavascript,
+  markdown: siMarkdown,
+  'create react app': siCreatereactapp,
 }
 
 /** Lighter official shades for brands whose main color vanishes on the night background. */
