@@ -1,6 +1,5 @@
 import { type CSSProperties, useEffect, useRef, useState } from 'react'
 import type { Role } from '../content/profile'
-import { blockProgress } from '../scene/timeline'
 
 const COLORS: [string, string][] = [
   ['#8b7bff', '#ff8fb0'],
@@ -11,104 +10,102 @@ const COLORS: [string, string][] = [
   ['#38bdf8', '#a78bfa'],
 ]
 
+const pad = (n: number) => String(n).padStart(2, '0')
+
 /**
- * Career as a ride: the section pins while you scroll and the roles slide past
- * sideways, newest first. Wide screens with motion only; otherwise a plain stack.
+ * Career as chapters: a pinned panel on the left shows the role you're reading, big,
+ * with a rail to jump between roles; the roles scroll on the right and the one in the
+ * middle of the screen lights up in its colour.
  */
 export function Journey({ roles }: { roles: Role[] }) {
-  const wrap = useRef<HTMLElement>(null)
-  const track = useRef<HTMLOListElement>(null)
-  const [progress, setProgress] = useState(0)
-  const [ride, setRide] = useState(false)
+  const [active, setActive] = useState(0)
+  const items = useRef<(HTMLLIElement | null)[]>([])
 
   useEffect(() => {
-    const mq = window.matchMedia('(min-width: 900px) and (prefers-reduced-motion: no-preference)')
-    const sync = () => setRide(mq.matches)
-    sync()
-    mq.addEventListener('change', sync)
-    return () => mq.removeEventListener('change', sync)
-  }, [])
+    if (!('IntersectionObserver' in window)) return
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.i))
+      },
+      { rootMargin: '-45% 0px -45% 0px' },
+    )
+    items.current.forEach((el) => el && io.observe(el))
+    return () => io.disconnect()
+  }, [roles.length])
 
-  useEffect(() => {
-    if (!ride) return
-    let raf = 0
-    const update = () => {
-      raf = 0
-      const el = wrap.current
-      if (!el) return
-      const r = el.getBoundingClientRect()
-      // 0 when the section top reaches the top of the view, 1 when its end does.
-      setProgress(blockProgress(r.top, r.height - window.innerHeight, window.innerHeight, 0))
-    }
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update)
-    }
-    update()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
-      cancelAnimationFrame(raf)
-    }
-  }, [ride])
+  const go = (i: number) => {
+    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    items.current[i]?.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'center' })
+  }
 
-  // How far the track must slide so its last card ends at the right edge.
-  const [shift, setShift] = useState(0)
-  useEffect(() => {
-    if (!ride) return
-    const measure = () => {
-      const t = track.current
-      if (t) setShift(Math.max(0, t.scrollWidth - window.innerWidth + 96))
-    }
-    measure()
-    window.addEventListener('resize', measure)
-    return () => window.removeEventListener('resize', measure)
-  }, [ride])
-
-  const style = { '--roles': roles.length, '--p': progress } as CSSProperties
+  const now = roles[active]
+  const [a1, a2] = COLORS[active % COLORS.length]
 
   return (
-    <section ref={wrap} className={`journey${ride ? ' is-ride' : ''}`} style={style} aria-labelledby="journey-h">
-      <div className="journey-pin">
-        <div className="journey-head">
+    <section className="section xp" aria-labelledby="xp-h" style={{ '--a1': a1, '--a2': a2 } as CSSProperties}>
+      <div className="xp-side">
+        <div className="xp-pin">
           <p className="eyebrow">Experience</p>
-          <h2 id="journey-h">The road so far</h2>
-          {ride && (
-            <div className="journey-bar" aria-hidden>
-              <span />
-            </div>
-          )}
-        </div>
-        <ol ref={track} className="journey-track" style={ride ? { transform: `translate3d(${-progress * shift}px,0,0)` } : undefined}>
-          {roles.map((r, i) => {
-            const [a1, a2] = COLORS[i % COLORS.length]
-            const near = ride ? Math.max(0, 1 - Math.abs(progress * (roles.length - 1) - i)) : 1
-            return (
-              <li
-                key={`${r.title}-${r.period}`}
-                className={`card journey-card${ride ? '' : ' reveal'}`}
-                style={{ '--a1': a1, '--a2': a2, '--near': near } as CSSProperties}
-              >
-                <span className="journey-num" aria-hidden>
-                  {String(roles.length - i).padStart(2, '0')}
-                </span>
-                <p className="journey-period">{r.period}</p>
-                <h3>{r.title}</h3>
-                <p className="journey-org">
-                  {r.org}
-                  {r.place && ` · ${r.place}`}
-                </p>
-                <ul>
-                  {r.points.map((p) => (
-                    <li key={p}>{p}</li>
-                  ))}
-                </ul>
+          <h2 id="xp-h">The road so far</h2>
+          <div className="xp-now" aria-hidden key={active}>
+            <span className="xp-count">
+              {pad(active + 1)} <i>/ {pad(roles.length)}</i>
+            </span>
+            <span className="xp-period">{now.period}</span>
+            <span className="xp-org">{now.org}</span>
+          </div>
+          <ol className="xp-rail" aria-label="Jump to a role">
+            {roles.map((r, i) => (
+              <li key={`${r.title}-${r.period}`}>
+                <button
+                  type="button"
+                  className={i === active ? 'is-on' : undefined}
+                  aria-current={i === active ? 'step' : undefined}
+                  style={{ '--c': COLORS[i % COLORS.length][0] } as CSSProperties}
+                  onClick={() => go(i)}
+                >
+                  <span className="xp-rail-dot" />
+                  <span className="xp-rail-label">{r.period.split(' – ')[0]}</span>
+                </button>
               </li>
-            )
-          })}
-        </ol>
+            ))}
+          </ol>
+        </div>
       </div>
+
+      <ol className="xp-list">
+        {roles.map((r, i) => {
+          const [c1, c2] = COLORS[i % COLORS.length]
+          return (
+            <li
+              key={`${r.title}-${r.period}`}
+              ref={(el) => {
+                items.current[i] = el
+              }}
+              data-i={i}
+              className={`card xp-card${i === active ? ' is-active' : ''}`}
+              style={{ '--a1': c1, '--a2': c2 } as CSSProperties}
+            >
+              <div className="xp-card-head">
+                <span className="xp-chip">{r.period}</span>
+                <span className="xp-index" aria-hidden>
+                  {pad(i + 1)}
+                </span>
+              </div>
+              <h3>{r.title}</h3>
+              <p className="xp-where">
+                <strong>{r.org}</strong>
+                {r.place && <span>{r.place}</span>}
+              </p>
+              <ul className="xp-points">
+                {r.points.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ul>
+            </li>
+          )
+        })}
+      </ol>
     </section>
   )
 }
