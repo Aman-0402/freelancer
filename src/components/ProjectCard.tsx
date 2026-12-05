@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react'
 import { Link } from 'wouter'
 import type { Project } from '../content/projects'
 import { BrowserFrame } from './BrowserFrame'
+import { TechPills } from './TechChips'
 
 /**
  * Card thumbnail in a browser frame. With a real capture of the live site, the page
@@ -34,11 +35,7 @@ export function ProjectCard({ project }: { project: Project }) {
       </p>
       <h3>{project.title}</h3>
       <p>{project.blurb}</p>
-      <ul className="chips" aria-label="Tech stack">
-        {project.stack.slice(0, 4).map((s) => (
-          <li key={s}>{s}</li>
-        ))}
-      </ul>
+      <TechPills stack={project.stack} />
     </Link>
   )
 }

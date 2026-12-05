@@ -2720,3 +2720,59 @@ a {
     font-size: 0.68rem;
   }
 }
+
+/* Project card stack: small brand logos */
+.tech-pill {
+  --shown: color-mix(in oklab, var(--brand, var(--ink)), #ffffff 22%);
+}
+[data-theme='light'] .tech-pill {
+  --shown: var(--brand, var(--ink));
+}
+.tech-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.tech-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.25rem 0.75rem 0.25rem 0.3rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--glass-hover);
+  border: 1px solid var(--card-border);
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease;
+}
+.tech-pill-logo {
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--shown), transparent 84%);
+}
+.tech-pill-logo svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  fill: var(--shown);
+}
+.tech-pill-logo .tech-letter {
+  font-size: 0.85rem;
+}
+.tech-pill-more {
+  padding: 0.25rem 0.75rem;
+  color: var(--ink-soft);
+}
+/* When the card is hovered, each pill picks up its brand color. */
+.card-link:hover .tech-pill:not(.tech-pill-more) {
+  border-color: color-mix(in oklab, var(--shown), transparent 55%);
+  background: color-mix(in oklab, var(--shown), transparent 88%);
+}
