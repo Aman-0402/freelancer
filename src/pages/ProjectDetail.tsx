@@ -71,7 +71,8 @@ export default function ProjectDetail({ slug }: { slug: string }) {
                 Visit {domainOf(project.live)} ↗
               </a>
             )}
-            {project.github && (
+            {/* A live site speaks for itself; code links only for projects not public yet. */}
+            {project.github && !project.live && (
               <a className="btn btn-ghost" href={project.github} target="_blank" rel="noopener noreferrer">
                 View code ↗
               </a>
