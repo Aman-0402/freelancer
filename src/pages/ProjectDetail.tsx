@@ -2,6 +2,7 @@ import { type CSSProperties, Fragment } from 'react'
 import { Link } from 'wouter'
 import { domainOf } from '../components/BrowserFrame'
 import { RealView } from '../components/RealView'
+import { TechChips } from '../components/TechChips'
 import { findProject, PROJECTS } from '../content/projects'
 import { usePageMeta } from '../usePageMeta'
 import NotFound from './NotFound'
@@ -108,11 +109,7 @@ export default function ProjectDetail({ slug }: { slug: string }) {
 
         <div className="case-stack reveal">
           <h2>Built with</h2>
-          <ul className="chips chips-lg">
-            {project.stack.map((s) => (
-              <li key={s}>{s}</li>
-            ))}
-          </ul>
+          <TechChips stack={project.stack} />
         </div>
 
         <nav className="case-nav reveal" aria-label="More projects">

@@ -2573,3 +2573,93 @@ a {
     display: none;
   }
 }
+
+/* Tech stack chips with brand logos */
+.tech-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tech-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 1.15rem 0.45rem 0.5rem;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 500;
+  transition:
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease;
+}
+.tech-chip {
+  /* Brand colors lifted a little so deep purples and blues still read on the night sky. */
+  --shown: color-mix(in oklab, var(--brand), #ffffff 22%);
+}
+[data-theme='light'] .tech-chip {
+  --shown: var(--brand);
+}
+.tech-chip svg,
+.tech-chip-letter {
+  flex: none;
+  width: 2.3rem;
+  height: 2.3rem;
+  padding: 0.42rem;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--shown), transparent 84%);
+  fill: var(--shown);
+}
+.tech-chip-letter {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: linear-gradient(135deg, color-mix(in oklab, var(--a1, #7c6cff), transparent 55%), color-mix(in oklab, var(--a2, #c24bff), transparent 55%));
+}
+.tech-chip:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in oklab, var(--shown), transparent 40%);
+  background: color-mix(in oklab, var(--shown), var(--card) 88%);
+  box-shadow: 0 12px 28px -14px var(--shown);
+}
+.tech-chip:hover svg {
+  animation: tech-spin 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes tech-spin {
+  from {
+    transform: rotate(-25deg) scale(0.8);
+  }
+}
+/* Chips pop in one after another when the stack row scrolls into view. */
+.reveal .tech-chip {
+  opacity: 0;
+  translate: 0 12px;
+  transition-property: transform, border-color, box-shadow, background, opacity, translate;
+  transition-duration: 0.3s, 0.3s, 0.3s, 0.3s, 0.5s, 0.6s;
+  transition-delay: 0s, 0s, 0s, 0s, calc(0.2s + var(--i) * 60ms), calc(0.2s + var(--i) * 60ms);
+}
+.reveal.is-visible .tech-chip {
+  opacity: 1;
+  translate: 0 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal .tech-chip {
+    opacity: 1;
+    translate: 0 0;
+    transition: none;
+  }
+  .tech-chip:hover svg {
+    animation: none;
+  }
+}

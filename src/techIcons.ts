@@ -1,0 +1,80 @@
+import {
+  type SimpleIcon,
+  siBootstrap,
+  siCelery,
+  siDjango,
+  siFramer,
+  siGithub,
+  siI18next,
+  siJsonwebtokens,
+  siMariadb,
+  siMysql,
+  siPython,
+  siRazorpay,
+  siReact,
+  siRedis,
+  siRedux,
+  siSupabase,
+  siTailwindcss,
+  siThreedotjs,
+  siTypescript,
+  siVite,
+} from 'simple-icons'
+
+export interface TechIcon {
+  /** SVG path on a 24×24 viewBox, or null for a letter badge. */
+  path: string | null
+  /** Color for the icon, or null to use the text color (brand colors too dark for a dark page). */
+  color: string | null
+}
+
+/** Stack names as written in content, mapped to their logo. DRF and Channels are Django projects. */
+const ICONS: Record<string, SimpleIcon> = {
+  react: siReact,
+  typescript: siTypescript,
+  django: siDjango,
+  drf: siDjango,
+  'django channels': siDjango,
+  mysql: siMysql,
+  mariadb: siMariadb,
+  'tailwind css': siTailwindcss,
+  'three.js': siThreedotjs,
+  i18next: siI18next,
+  pyodide: siPython,
+  vite: siVite,
+  // The Pages mark is a tiny wordmark; the GitHub mark reads at chip size.
+  'github pages': siGithub,
+  razorpay: siRazorpay,
+  'framer motion': siFramer,
+  supabase: siSupabase,
+  jwt: siJsonwebtokens,
+  redis: siRedis,
+  celery: siCelery,
+  'bootstrap 5': siBootstrap,
+  bootstrap: siBootstrap,
+  'redux toolkit': siRedux,
+  redux: siRedux,
+}
+
+/** Lighter official shades for brands whose main color vanishes on the night background. */
+const COLOR_OVERRIDES: Record<string, string> = {
+  django: '#44b78b',
+  razorpay: '#3395ff',
+}
+
+/** Relative luminance of a 6-digit hex color, 0 (black) to 1 (white). */
+export function luminance(hex: string): number {
+  const [r, g, b] = [0, 2, 4].map((i) => {
+    const c = parseInt(hex.slice(i, i + 2), 16) / 255
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+  })
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b
+}
+
+export function techIcon(name: string): TechIcon {
+  const icon = ICONS[name.trim().toLowerCase()]
+  if (!icon) return { path: null, color: null }
+  const override = COLOR_OVERRIDES[icon.slug]
+  if (override) return { path: icon.path, color: override }
+  return { path: icon.path, color: luminance(icon.hex) < 0.06 ? null : `#${icon.hex}` }
+}
