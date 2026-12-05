@@ -6,7 +6,8 @@
   --ink-soft: #b7aed0;
   --page-top: #0d0b1e;
   --star: rgba(255, 255, 255, 0.9);
-  --header-bg: radial-gradient(ellipse 80% 70% at 70% 0%, rgba(120, 100, 220, 0.35), transparent 70%), linear-gradient(180deg, #070a24, #0d0b1e);
+  --header-bg:
+    radial-gradient(ellipse 80% 70% at 70% 0%, rgba(120, 100, 220, 0.35), transparent 70%), linear-gradient(180deg, #070a24, #0d0b1e);
   --page-bg: linear-gradient(180deg, #0d0b1e 0%, #141130 35%, #1a1235 100%);
   --petal: #ff8fb0;
   --leaf: #9fd27a;
@@ -31,7 +32,8 @@
   --ink-soft: #5b4d6e;
   --page-top: #fbe3c4;
   --star: rgba(255, 255, 255, 0);
-  --header-bg: radial-gradient(ellipse 80% 70% at 30% 0%, rgba(255, 210, 140, 0.6), transparent 70%), linear-gradient(180deg, #a9c8ea, #fbe3c4);
+  --header-bg:
+    radial-gradient(ellipse 80% 70% at 30% 0%, rgba(255, 210, 140, 0.6), transparent 70%), linear-gradient(180deg, #a9c8ea, #fbe3c4);
   --page-bg: linear-gradient(180deg, #fbe3c4 0%, #fff8ef 30%, #fdeff2 100%);
   --petal: #ff7e9d;
   --leaf: #5f8f45;
@@ -125,7 +127,10 @@ a {
   visibility: hidden;
   opacity: 0;
   transform: translateY(-110%);
-  transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 0.55s;
+  transition:
+    opacity 0.45s ease,
+    transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 0s linear 0.55s;
 }
 .nav.is-visible {
   /* Soft backing so the logo stays readable over scrolling content. */
@@ -133,7 +138,10 @@ a {
   visibility: visible;
   opacity: 1;
   transform: none;
-  transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s;
+  transition:
+    opacity 0.45s ease,
+    transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 0s;
 }
 .nav > * {
   pointer-events: auto;
@@ -188,7 +196,9 @@ a {
   padding: 0;
   color: var(--ink);
   cursor: pointer;
-  transition: background 0.2s, transform 0.2s;
+  transition:
+    background 0.2s,
+    transform 0.2s;
 }
 .theme-toggle:hover {
   background: var(--glass-hover);
@@ -247,11 +257,6 @@ a {
   text-transform: uppercase;
   color: var(--ink-soft);
 }
-.lede {
-  max-width: 34rem;
-  margin: 1.2rem 0 1.8rem;
-  font-size: clamp(1rem, 1.6vw, 1.15rem);
-}
 .hero-actions {
   display: flex;
   gap: 0.8rem;
@@ -263,7 +268,9 @@ a {
 .reveal {
   opacity: 0;
   transform: translateY(28px);
-  transition: opacity 0.8s ease, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition:
+    opacity 0.8s ease,
+    transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .reveal.is-visible {
   opacity: 1;
@@ -298,7 +305,10 @@ a {
   font-weight: 500;
   text-decoration: none;
   text-shadow: none;
-  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    background 0.2s;
 }
 .btn:hover {
   transform: translateY(-2px);
@@ -343,9 +353,6 @@ a {
   padding: 1rem 1rem 1.4rem;
   box-shadow: var(--card-shadow);
 }
-.card-plain {
-  padding: 1.6rem;
-}
 .card-thumb {
   aspect-ratio: 16 / 10;
   border-radius: calc(var(--radius) - 8px);
@@ -373,7 +380,6 @@ a {
 .contact {
   text-align: center;
 }
-
 
 /* ---------- Multi-page additions ---------- */
 .nav a.is-active {
@@ -464,7 +470,10 @@ a {
 .card-link {
   display: block;
   text-decoration: none;
-  transition: transform 0.25s ease, border-color 0.25s ease, opacity 0.8s ease;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    opacity 0.8s ease;
 }
 .card-link:hover {
   transform: translateY(-4px);
@@ -492,17 +501,14 @@ a {
   color: var(--petal);
   font-size: 0.85em;
 }
-.card .ticks + p,
-.card-plain > p:last-of-type {
+.card .ticks + p {
   color: var(--ink-soft);
 }
 
-.prose p,
 .case p {
   color: var(--ink-soft);
   font-size: 1.05rem;
 }
-.prose h2,
 .case h2 {
   margin: 2.5rem 0 0.8rem;
   font-size: clamp(1.5rem, 3vw, 2rem);
@@ -516,23 +522,6 @@ a {
 }
 .steps strong {
   color: var(--ink);
-}
-
-.case-meta {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
-  gap: 1rem;
-  margin: 0 0 1rem;
-}
-.case-meta dt {
-  font-size: 0.78rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--leaf);
-}
-.case-meta dd {
-  margin: 0.2rem 0 0;
 }
 .case-nav {
   display: flex;
@@ -556,78 +545,8 @@ a {
   border: 0;
 }
 
-.section-tight {
-  padding-top: 1rem;
-  padding-bottom: 1rem;
-}
-
 .cards-2 {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-}
-.cards-3 {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-}
-.cards-4 {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-}
-
-/* Stats strip */
-.stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
-  gap: 1rem;
-  margin: 0;
-}
-.stat {
-  display: flex;
-  flex-direction: column-reverse;
-  padding: 1.4rem 1.6rem;
-  border-radius: var(--radius);
-  background: var(--card);
-  border: 1px solid var(--card-border);
-}
-.stat dd {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(2.2rem, 4vw, 3rem);
-  line-height: 1;
-  background: linear-gradient(120deg, var(--petal), #b8a4ff);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.stat dt {
-  margin-top: 0.5rem;
-  color: var(--ink-soft);
-  font-size: 0.92rem;
-}
-.trained-at {
-  margin: 2rem 0 0;
-  text-align: center;
-  color: var(--ink-soft);
-  font-size: 0.95rem;
-}
-.trained-at span {
-  display: block;
-  margin-bottom: 0.4rem;
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--leaf);
-}
-
-/* Services */
-.service-icon {
-  display: inline-grid;
-  place-items: center;
-  width: 2.6rem;
-  height: 2.6rem;
-  margin-bottom: 0.8rem;
-  border-radius: 12px;
-  font-size: 1.2rem;
-  color: var(--petal);
-  background: color-mix(in srgb, var(--petal) 14%, transparent);
 }
 
 /* Chips */
@@ -647,29 +566,6 @@ a {
   background: var(--glass-hover);
   border: 1px solid var(--card-border);
 }
-.chips-lg li {
-  font-size: 0.9rem;
-  padding: 0.35rem 0.85rem;
-}
-.ticks-lg li {
-  font-size: 1.05rem;
-  margin: 0.7rem 0;
-}
-
-/* Process steps */
-.process {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-  gap: 1.2rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.process-num {
-  font-family: var(--font-display);
-  font-size: 1.6rem;
-  color: var(--petal);
-}
 
 /* Experience timeline */
 .timeline {
@@ -679,68 +575,14 @@ a {
   list-style: none;
   border-left: 2px solid var(--card-border);
 }
-.timeline-item {
-  position: relative;
-  padding: 0 0 2.2rem 0.6rem;
-}
-.timeline-item::before {
-  content: '';
-  position: absolute;
-  left: calc(-1.6rem - 7px);
-  top: 0.35rem;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--petal);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--petal) 25%, transparent);
-}
-.timeline-period {
-  margin: 0;
-  font-size: 0.8rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--leaf);
-}
-.timeline-item h3 {
-  margin: 0.2rem 0 0;
-  font-family: var(--font-display);
-  font-size: 1.3rem;
-}
-.timeline-org {
-  margin: 0.1rem 0 0.5rem;
-  color: var(--ink-soft);
-}
-.timeline-item ul {
-  margin: 0;
-  padding-left: 1.1rem;
-  color: var(--ink-soft);
-}
-.timeline-item li {
-  margin: 0.3rem 0;
-}
-
-/* About header with photo */
-.about-header {
-  text-align: left;
-}
-.about-intro {
-  position: relative;
-  max-width: var(--content-max);
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: minmax(0, 18rem) 1fr;
-  gap: clamp(1.5rem, 4vw, 3.5rem);
-  align-items: center;
-}
-.about-intro .page-header-lede {
-  color: var(--ink-soft);
-}
 .avatar {
   aspect-ratio: 4 / 5;
   border-radius: 28px;
   overflow: hidden;
   background: linear-gradient(135deg, #2b2468, #c2577f);
-  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.7), 0 0 0 1px var(--card-border);
+  box-shadow:
+    0 30px 60px -30px rgba(0, 0, 0, 0.7),
+    0 0 0 1px var(--card-border);
 }
 .avatar img {
   width: 100%;
@@ -758,13 +600,6 @@ a {
 }
 .header-actions {
   margin-top: 1.6rem;
-}
-.about-header .header-actions {
-  justify-content: flex-start;
-}
-.card-h2 {
-  margin: 0 0 1rem !important;
-  font-size: 1.5rem !important;
 }
 .btn-lg {
   padding: 1rem 1.8rem;
@@ -800,7 +635,9 @@ a {
   margin: 0 auto;
   border-radius: 2px;
   background: currentColor;
-  transition: transform 0.25s ease, opacity 0.2s ease;
+  transition:
+    transform 0.25s ease,
+    opacity 0.2s ease;
 }
 .menu-bars {
   position: relative;
@@ -851,17 +688,6 @@ a {
   .nav a:not(.nav-logo) {
     padding: 0.7rem 1rem;
     font-size: 1rem;
-  }
-  .about-intro {
-    grid-template-columns: 1fr;
-    text-align: center;
-  }
-  .about-intro .avatar {
-    width: min(14rem, 70%);
-    margin: 0 auto;
-  }
-  .about-header .header-actions {
-    justify-content: center;
   }
 }
 
@@ -1258,9 +1084,7 @@ a {
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
   background:
-    radial-gradient(120% 80% at 18% 0%, #3b2f80, transparent 60%),
-    radial-gradient(100% 70% at 100% 100%, #7c2f60, transparent 60%),
-    #120f26;
+    radial-gradient(120% 80% at 18% 0%, #3b2f80, transparent 60%), radial-gradient(100% 70% at 100% 100%, #7c2f60, transparent 60%), #120f26;
   box-shadow:
     0 40px 80px -30px rgba(0, 0, 0, 0.75),
     inset 0 0 0 1px rgba(255, 255, 255, 0.14);
@@ -1273,8 +1097,7 @@ a {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
   background-size: 22px 22px;
   -webkit-mask-image: radial-gradient(circle at 50% 40%, #000, transparent 75%);
   mask-image: radial-gradient(circle at 50% 40%, #000, transparent 75%);
@@ -1435,7 +1258,12 @@ a {
   inset: 0;
   z-index: 4;
   pointer-events: none;
-  background: radial-gradient(farthest-corner circle at var(--mx) var(--my), rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.12) 25%, transparent 55%);
+  background: radial-gradient(
+    farthest-corner circle at var(--mx) var(--my),
+    rgba(255, 255, 255, 0.55),
+    rgba(255, 255, 255, 0.12) 25%,
+    transparent 55%
+  );
   mix-blend-mode: overlay;
   opacity: 0.35;
   transition: opacity 0.4s ease;
@@ -1760,9 +1588,7 @@ a {
   align-items: center;
   justify-content: center;
   gap: 1rem;
-  background:
-    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.25), transparent 40%),
-    linear-gradient(135deg, var(--a1), var(--a2));
+  background: radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.25), transparent 40%), linear-gradient(135deg, var(--a1), var(--a2));
   transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .card-link:hover .project-mock {
@@ -1850,7 +1676,9 @@ a {
   font-size: 0.85rem;
   color: var(--ink-soft);
   cursor: pointer;
-  transition: background 0.25s ease, color 0.25s ease;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
 }
 .seg button[aria-pressed='true'] {
   background: var(--btn-bg);
@@ -2005,7 +1833,14 @@ a {
   position: absolute;
   inset: -50%;
   z-index: -2;
-  background: conic-gradient(from 0deg, transparent 0 62%, rgba(255, 126, 182, 0.7), rgba(184, 164, 255, 0.8), rgba(111, 227, 193, 0.6), transparent 92%);
+  background: conic-gradient(
+    from 0deg,
+    transparent 0 62%,
+    rgba(255, 126, 182, 0.7),
+    rgba(184, 164, 255, 0.8),
+    rgba(111, 227, 193, 0.6),
+    transparent 92%
+  );
   animation: cta-spin 9s linear infinite;
 }
 .cta::after {
@@ -2014,14 +1849,10 @@ a {
   inset: 1.5px;
   z-index: -1;
   border-radius: 34.5px;
-  background:
-    radial-gradient(60% 80% at 50% 0%, rgba(155, 107, 255, 0.22), transparent 70%),
-    #15112e;
+  background: radial-gradient(60% 80% at 50% 0%, rgba(155, 107, 255, 0.22), transparent 70%), #15112e;
 }
 [data-theme='light'] .cta::after {
-  background:
-    radial-gradient(60% 80% at 50% 0%, rgba(255, 158, 176, 0.25), transparent 70%),
-    #fff7f1;
+  background: radial-gradient(60% 80% at 50% 0%, rgba(255, 158, 176, 0.25), transparent 70%), #fff7f1;
 }
 @keyframes cta-spin {
   to {
@@ -2195,7 +2026,9 @@ a {
   font: inherit;
   font-size: 0.95rem;
   color: var(--ink);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 .brief textarea {
   resize: vertical;
@@ -2235,7 +2068,10 @@ a {
   background: var(--glass);
   color: var(--ink);
   cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
 }
 .brief .brief-topics label.is-on {
   background: var(--btn-bg);
@@ -2624,7 +2460,9 @@ a {
   border-radius: 50%;
   background: radial-gradient(closest-side, color-mix(in oklab, var(--shown), transparent 55%), transparent);
   opacity: 0.6;
-  transition: opacity 0.35s ease, transform 0.5s ease;
+  transition:
+    opacity 0.35s ease,
+    transform 0.5s ease;
 }
 .tech-badge {
   position: relative;
@@ -3218,7 +3056,9 @@ a {
   z-index: -1;
   border-radius: 50%;
   background: radial-gradient(closest-side, color-mix(in oklab, var(--a1), transparent 60%), transparent);
-  transition: transform 0.6s ease, opacity 0.6s ease;
+  transition:
+    transform 0.6s ease,
+    opacity 0.6s ease;
   opacity: 0.7;
 }
 .svc-num {
@@ -3356,7 +3196,9 @@ a {
   text-decoration: none;
   font-size: 0.95rem;
   font-variant-numeric: tabular-nums;
-  transition: border-color 0.3s ease, transform 0.3s ease;
+  transition:
+    border-color 0.3s ease,
+    transform 0.3s ease;
 }
 .cta-chip:hover {
   transform: translateY(-2px);
@@ -3797,7 +3639,9 @@ a {
   color: #fff;
   border-color: transparent;
   background: linear-gradient(135deg, var(--a1), var(--a2));
-  box-shadow: 0 0 0 6px color-mix(in oklab, var(--a1), transparent 80%), 0 10px 30px -8px var(--a1);
+  box-shadow:
+    0 0 0 6px color-mix(in oklab, var(--a1), transparent 80%),
+    0 10px 30px -8px var(--a1);
 }
 .ptl-step.is-lit .ptl-card {
   opacity: 1;
@@ -4469,16 +4313,6 @@ a {
 .about-edu p {
   color: var(--ink-soft);
 }
-.about-badge {
-  display: inline-block;
-  margin-top: 0.4rem;
-  padding: 0.3rem 0.8rem;
-  border-radius: 999px;
-  font-weight: 700;
-  font-size: 0.85rem;
-  color: #fff;
-  background: linear-gradient(135deg, #8b7bff, #ff8fb0);
-}
 .cert-list {
   list-style: none;
   margin: 0.6rem 0 0;
@@ -4718,9 +4552,7 @@ a {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  background:
-    radial-gradient(70% 50% at 50% 0%, color-mix(in oklab, #8b7bff, transparent 88%), transparent),
-    var(--deck-bg);
+  background: radial-gradient(70% 50% at 50% 0%, color-mix(in oklab, #8b7bff, transparent 88%), transparent), var(--deck-bg);
   border-radius: 32px 32px 0 0;
   box-shadow: 0 -30px 60px -30px rgba(0, 0, 0, 0.55);
   transform-origin: 50% 0%;
@@ -4785,7 +4617,13 @@ a {
   border: 1px solid transparent;
   background:
     linear-gradient(var(--card-solid, #1a1536), var(--card-solid, #1a1536)) padding-box,
-    linear-gradient(140deg, color-mix(in oklab, var(--a1), transparent 55%), rgba(255, 255, 255, 0.08) 40%, color-mix(in oklab, var(--a2), transparent 60%)) border-box;
+    linear-gradient(
+        140deg,
+        color-mix(in oklab, var(--a1), transparent 55%),
+        rgba(255, 255, 255, 0.08) 40%,
+        color-mix(in oklab, var(--a2), transparent 60%)
+      )
+      border-box;
   color: inherit;
   text-decoration: none;
   box-shadow: 0 30px 70px -45px rgba(0, 0, 0, 0.9);
