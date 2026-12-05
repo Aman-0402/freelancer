@@ -23,7 +23,7 @@ export default function About() {
         <div className="about-hero-grid">
           <div className="about-copy">
             <p className="eyebrow reveal">About · {PROFILE.location}</p>
-            <h1 className="about-title reveal">
+            <h1 className="about-title">
               Hi, I’m{' '}
               <span className="about-name">
                 {first} <span className="about-accent">{rest.join(' ')}</span>

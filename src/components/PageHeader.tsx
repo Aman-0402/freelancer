@@ -7,7 +7,7 @@ export function PageHeader({ eyebrow, title, children }: { eyebrow?: string; tit
       <div className="page-header-stars" aria-hidden />
       <div className="page-header-inner">
         {eyebrow && <p className="eyebrow reveal">{eyebrow}</p>}
-        <h1 className="reveal">{title}</h1>
+        <h1>{title}</h1>
         {children && <div className="page-header-lede reveal">{children}</div>}
       </div>
     </header>

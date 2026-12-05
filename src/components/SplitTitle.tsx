@@ -1,7 +1,7 @@
 import { type CSSProperties, Fragment, type ReactNode } from 'react'
 
 /**
- * A big title that comes in one letter at a time. Words stay whole so lines break
+ * A big title split into letters (each colored along the gradient, bouncing on hover). Words stay whole so lines break
  * between them. `after` is put at the end of the title (e.g. a cycling word);
  * `label` is what screen readers hear, defaulting to the title.
  */
@@ -27,7 +27,7 @@ export function SplitTitle({
     return w
   })
   return (
-    <h1 className={`case-title reveal ${className}`} aria-label={label ?? title} data-text={sheen ? title : undefined}>
+    <h1 className={`case-title ${className}`} aria-label={label ?? title} data-text={sheen ? title : undefined}>
       {words.map(({ word, start }, w) => (
         <Fragment key={w}>
           {w > 0 && ' '}
