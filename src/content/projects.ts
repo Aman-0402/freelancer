@@ -56,6 +56,24 @@ export const PROJECTS: Project[] = [
     // deepsetuai.in blocks framing (frame-ancestors 'none'), so show captures instead.
     preview: { desktop: '/images/work/deepsetu-desktop.webp', mobile: '/images/work/deepsetu-mobile.webp' },
   },  {
+    slug: 'pyjourney',
+    title: 'PyJourney',
+    tag: 'EdTech · Interactive course',
+    blurb: 'A 29-session Python course that runs in the browser, from your first print() to a finished data project.',
+    live: 'https://aman-0402.github.io/pythonSkill/',
+    github: 'https://github.com/Aman-0402/pythonSkill',
+    stack: ['React', 'TypeScript', 'three.js', 'Pyodide', 'Vite', 'GitHub Pages'],
+    highlights: [
+      '29 sessions: Python basics, functions and files, then NumPy, Pandas, Matplotlib, Seaborn and capstone projects.',
+      'Code examples run right in the page with Pyodide (Python on WebAssembly), so learners need nothing installed.',
+      'Pen and whiteboard overlay (pen, shapes, arrows, text) for explaining dry runs live in class.',
+      'Reading progress saved per lesson, sessions unlocked as the class moves on, plus PDF notes and quiz banks.',
+    ],
+    accent: ['#22c55e', '#1e3a8a'],
+    // GitHub Pages allows framing, so the detail page embeds the real site.
+    embed: true,
+    preview: { desktop: '/images/work/pyjourney-desktop.webp' },
+  },  {
     slug: 'consultme',
     title: 'ConsultME',
     tag: 'Marketplace · Real-time',

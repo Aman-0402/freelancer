@@ -6,7 +6,7 @@ export const PROFILE = {
   title: 'Full-Stack Developer & AI Trainer',
   headline: 'I build SaaS products — and train the developers who build them.',
   summary:
-    'Full-stack developer and IT trainer with 3+ years across industry and training. I design and ship multi-tenant SaaS platforms, marketplaces and real-time systems with Django, React and Generative AI — and I’ve trained 2000+ students across leading universities.',
+    'Full-stack developer and IT trainer with 3+ years across industry and training. I design and ship multi-tenant SaaS platforms, marketplaces and real-time systems with Django, React and Generative AI — and I’ve trained 2500+ students across leading universities, with an overall training rating of 4.8/5.',
   location: 'Vadodara, Gujarat, India',
   email: 'think.like.ai.aman@gmail.com',
   photo: '/images/aman.webp',
@@ -19,9 +19,10 @@ export const PROFILE = {
 }
 
 export const STATS = [
-  { value: '2000+', label: 'students trained' },
+  { value: '2500+', label: 'students trained' },
+  { value: '4.8/5', label: 'overall training rating' },
   { value: '3+', label: 'years in industry & training' },
-  { value: '5', label: 'full-stack products shipped' },
+  { value: '10+', label: 'full-stack products shipped' },
   { value: '186', label: 'automated tests in one SaaS' },
 ]
 

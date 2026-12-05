@@ -10,10 +10,6 @@ export function Intro() {
     <section id="intro" className="intro">
       <div className="intro-grid">
         <div className="intro-copy">
-          <p className="intro-status reveal">
-            <span className="intro-pulse" aria-hidden />
-            Available for projects & training
-          </p>
           <h1 className="intro-name reveal" aria-label={PROFILE.name} data-text={PROFILE.name}>
             {[...PROFILE.name].map((ch, i) => (
               <span key={i} className="intro-ch" style={{ '--i': i } as CSSProperties} aria-hidden>
@@ -31,7 +27,7 @@ export function Intro() {
             </Link>
           </div>
           <dl className="intro-stats reveal">
-            {STATS.slice(0, 3).map((s, i) => (
+            {STATS.slice(0, 4).map((s, i) => (
               <div key={s.label}>
                 <dt>{s.label}</dt>
                 <dd>

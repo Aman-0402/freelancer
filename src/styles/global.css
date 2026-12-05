@@ -1057,21 +1057,6 @@ a {
 }
 
 /* Copy */
-.intro-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin: 0;
-  padding: 0.45rem 0.95rem 0.45rem 0.75rem;
-  border-radius: 999px;
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  font-size: 0.78rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-}
 .intro-pulse {
   width: 8px;
   height: 8px;
@@ -1087,7 +1072,7 @@ a {
 }
 .intro-name {
   position: relative;
-  margin: 1rem 0 0;
+  margin: 0;
   font-family: var(--font-display);
   font-weight: 600;
   font-size: clamp(3.4rem, 8.6vw, 8.6rem);
@@ -1155,9 +1140,11 @@ a {
   margin-top: 2rem;
 }
 .intro-stats {
-  display: flex;
-  gap: clamp(1.5rem, 4vw, 3.5rem);
-  max-width: 36rem;
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: start;
+  gap: clamp(1.2rem, 3vw, 2.6rem);
+  max-width: 44rem;
   margin: 2.2rem 0 0;
   padding-top: 1.4rem;
   border-top: 1px solid var(--card-border);
@@ -1595,6 +1582,10 @@ a {
   .holo {
     width: min(300px, 72vw);
   }
+  /* Room for the portrait's head, which rises above the card. */
+  .holo-stage {
+    padding-top: 5rem;
+  }
   .holo-orbit {
     width: min(400px, 100vw);
   }
@@ -1613,7 +1604,8 @@ a {
     justify-content: center;
   }
   .intro-stats {
-    justify-content: center;
+    grid-template-columns: repeat(2, 1fr);
+    justify-items: center;
     gap: 1.3rem;
   }
   .intro-stats dt {

@@ -9,7 +9,7 @@ export default function Training() {
   return (
     <>
       <PageHeader eyebrow="Training & L&D" title="Training that builds real skills">
-        <p>2000+ students trained across leading universities — full stack, AI/ML and cloud, taught hands-on by a working developer.</p>
+        <p>2500+ students trained across leading universities, rated 4.8/5 overall — full stack, AI/ML and cloud, taught hands-on by a working developer.</p>
       </PageHeader>
 
       <section className="section">
