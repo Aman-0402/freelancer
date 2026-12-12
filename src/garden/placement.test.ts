@@ -33,3 +33,12 @@ describe('placeFlowers', () => {
     expect(species).toEqual(new Set(['sunflower', 'rose', 'tulip']))
   })
 })
+
+it('keeps sunflowers on both sides of the view at every quality tier', () => {
+  for (const total of [600, 300, 120]) {
+    const sunflowers = placeFlowers(2026, { total, radius: 14, minSpacing: 0.5 }).filter((f) => f.species === 'sunflower')
+    const right = sunflowers.filter((f) => f.x > 0).length / sunflowers.length
+    expect(right).toBeGreaterThan(0.3)
+    expect(right).toBeLessThan(0.7)
+  }
+})

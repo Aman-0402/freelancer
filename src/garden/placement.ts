@@ -41,10 +41,12 @@ export function placeFlowers(seed: number, { total, radius, minSpacing }: Placem
 
   // Patch centers: each species grows in a few clusters.
   const patches = SPECIES.flatMap((species) =>
-    Array.from({ length: PATCHES_PER_SPECIES }, () => {
+    Array.from({ length: PATCHES_PER_SPECIES }, (_, i) => {
       const a = rand() * Math.PI * 2
       const r = Math.sqrt(rand()) * radius * 0.85
-      return { species, x: Math.cos(a) * r, z: Math.sin(a) * r, spread: radius * (0.18 + rand() * 0.15) }
+      // Alternate sides, or a species can end up almost entirely on one half of the view.
+      const x = Math.abs(Math.cos(a) * r) * (i % 2 ? 1 : -1)
+      return { species, x, z: Math.sin(a) * r, spread: radius * (0.18 + rand() * 0.15) }
     }),
   )
 
