@@ -1,33 +1,4 @@
-import { useEffect, useState } from 'react'
-
-/**
- * True once the element matching `selector` has scrolled up to `fraction` of the
- * viewport height from the top. False while it's lower, or if it doesn't exist.
- * Re-checks when `key` changes (e.g. the route), since the element may be new.
- */
-export function useScrolledTo(selector: string, fraction: number, key: string): boolean {
-  const [past, setPast] = useState(false)
-  useEffect(() => {
-    let frame = 0
-    const check = () => {
-      frame = 0
-      const el = document.querySelector(selector)
-      setPast(!!el && el.getBoundingClientRect().top <= window.innerHeight * fraction)
-    }
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(check)
-    }
-    check()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
-    return () => {
-      cancelAnimationFrame(frame)
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
-    }
-  }, [selector, fraction, key])
-  return past
-}
+import { useEffect } from 'react'
 
 /**
  * Adds `is-visible` to every `.reveal` element as it enters the viewport.

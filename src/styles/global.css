@@ -124,25 +124,8 @@ a {
   justify-content: space-between;
   padding: 1.1rem var(--edge);
   pointer-events: none;
-  /* Hidden over the garden; slides in after the first scroll. */
-  visibility: hidden;
-  opacity: 0;
-  transform: translateY(-110%);
-  transition:
-    opacity 0.45s ease,
-    transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
-    visibility 0s linear 0.55s;
-}
-.nav.is-visible {
-  /* Soft backing so the logo stays readable over scrolling content. */
+  /* Soft backing so the logo stays readable over the garden and scrolling content. */
   background: linear-gradient(180deg, var(--page-top) 0%, color-mix(in srgb, var(--page-top) 70%, transparent) 60%, transparent);
-  visibility: visible;
-  opacity: 1;
-  transform: none;
-  transition:
-    opacity 0.45s ease,
-    transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
-    visibility 0s;
 }
 .nav > * {
   pointer-events: auto;
@@ -240,6 +223,68 @@ a {
   inset: 0;
 }
 
+/* Who this is and where to go next, over the garden. Also in the static home HTML (vite.config.ts). */
+.hero-caption {
+  position: absolute;
+  inset: auto var(--edge) max(1.2rem, 3.5svh);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  text-align: center;
+  color: var(--ink);
+  text-shadow:
+    0 1px 2px var(--page-top),
+    0 0 18px var(--page-top);
+  pointer-events: none;
+}
+.hero-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2rem, 4.5vw, 3.4rem);
+  line-height: 1.1;
+}
+.hero-role {
+  margin: 0;
+  font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+  font-weight: 500;
+}
+.hero-scroll {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 0.6rem;
+  padding: 0.2rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  pointer-events: auto;
+}
+.hero-scroll::after {
+  content: '';
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-top: 0.35rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+  animation: hero-bob 1.6s ease-in-out infinite;
+}
+@keyframes hero-bob {
+  50% {
+    translate: 0 0.35rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-scroll::after {
+    animation: none;
+  }
+}
+
 /* Garden melts into the page below it. */
 .hero::after {
   content: '';
@@ -292,9 +337,6 @@ a {
   .reveal {
     transform: none;
     transition: opacity 0.3s ease;
-  }
-  .nav {
-    transform: none;
   }
 }
 
@@ -697,9 +739,50 @@ a {
   position: relative;
   height: 100svh;
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
   padding: 0 var(--edge);
   overflow: hidden;
+}
+/* Says the word is a link, and shows there are three of them. */
+.need-actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.6rem;
+  margin-top: clamp(1.4rem, 4svh, 2.6rem);
+}
+.need-dots {
+  display: flex;
+}
+.need-dots button {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+.need-dots button::before {
+  content: '';
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.3;
+  transition:
+    width 0.3s ease,
+    opacity 0.3s ease;
+}
+.need-dots button[aria-current]::before {
+  width: 1.4rem;
+  opacity: 1;
 }
 /* Palettes: c1 → c2 for each word; the section's class sets the tint for "NEED A" and the glow. */
 .tone-trainer {
@@ -830,7 +913,7 @@ a {
    the top third and the particle shape gets the lower half to itself. */
 @media (max-width: 600px) {
   .need {
-    align-items: flex-start;
+    justify-content: flex-start;
     padding-top: 17svh;
   }
   .need::before {

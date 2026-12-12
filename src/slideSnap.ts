@@ -121,6 +121,8 @@ export function useSlideSnap(target: RefObject<HTMLElement | null>, steps: Steps
       const down = ['ArrowDown', 'PageDown'].includes(e.key) || (e.key === ' ' && !e.shiftKey)
       const up = ['ArrowUp', 'PageUp'].includes(e.key) || (e.key === ' ' && e.shiftKey)
       if (!down && !up) return
+      // Space on a focused button or link presses it; don't take it for a scroll.
+      if (e.key === ' ' && el && /^(BUTTON|A)$/.test(el.tagName)) return
       if (busy()) {
         if (owned()) e.preventDefault()
         return

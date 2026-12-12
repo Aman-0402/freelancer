@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { asset } from '../asset'
+import { PROFILE } from '../content/profile'
 import { useTheme } from '../theme'
 
 const GardenCanvas = lazy(() => import('../garden/GardenCanvas'))
@@ -35,7 +36,7 @@ export function Hero() {
   const [theme] = useTheme()
 
   return (
-    // The first screen is only the garden: no text, no nav. Content appears on scroll.
+    // The garden fills the first screen; the caption says whose site it is and that there is more below.
     <section id="top" className="hero" ref={setEl} aria-label="Interactive 3D garden">
       {/* A still of the garden, shown at once while the 3D loads (and for good without WebGL). */}
       <picture className="hero-fallback" aria-hidden>
@@ -49,6 +50,13 @@ export function Hero() {
           </Suspense>
         </div>
       )}
+      <div className="hero-caption">
+        <p className="hero-name">{PROFILE.name}</p>
+        <p className="hero-role">{PROFILE.title}</p>
+        <a className="hero-scroll" href="#help">
+          Scroll to explore
+        </a>
+      </div>
     </section>
   )
 }

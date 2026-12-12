@@ -30,7 +30,7 @@ Map of Aman Raj's (Aman-0402) freelance portfolio: what exists, where it lives a
 
 | Route | Page | Built from |
 |---|---|---|
-| `/` | `pages/Home.tsx` | `Hero` (3D garden) → `NeedStatement` ("Need a Website?/Trainer?/Developer?" particle slide) → deck of `Intro` (HoloCard ID card), `HomeServices`, 4 live `ProjectCard`s, `CtaPanel` |
+| `/` | `pages/Home.tsx` | Menu shows from the first screen. `Hero` (3D garden, name/role/scroll caption, duplicated in `vite.config.ts`) → `NeedStatement` ("Need a Website?/Trainer?/Developer?" particle slide with a button and dots per word) → deck of `Intro` (HoloCard ID card), `HomeServices`, 4 live `ProjectCard`s, `CtaPanel` |
 | `/work` | `pages/Work.tsx` | `WorkHero` (3D floating screens, `work/WorkScene.tsx`), filters (`workFilters.ts`), `WorkCard` grid. The first card is featured. |
 | `/work/:slug` | `pages/ProjectDetail.tsx` | Case study: `ScrollTour` (pinned scroll through the full-page capture, `tour.ts`), `RealView` (desktop/mobile switch), `TechChips` |
 | `/services` | `pages/Services.tsx` | `FloatHero` + `TabExplorer` + `ProcessTimeline` + `CtaPanel`, data from `content/services.ts` |

@@ -1,6 +1,7 @@
 import { defineConfig, type Plugin } from 'vitest/config'
 import type { Rollup } from 'vite'
 import react from '@vitejs/plugin-react'
+import { PROFILE } from './src/content/profile'
 import { headTags, llmsTxt, noscriptHtml, pageMeta, PAGES, ROBOTS, sitemap, type PageMeta } from './src/seo'
 
 // Static site, no third-party scripts: everything comes from this origin. Styles allow inline
@@ -88,7 +89,12 @@ function seoPages(): Plugin {
     transformIndexHtml: (html, ctx) => {
       const out = withSeo(html, pageMeta('/'))
       // Only in the build: the dev server injects inline scripts this policy would block.
-      return ctx.server ? out : out.replace('<meta charset="UTF-8" />', `<meta charset="UTF-8" />\n    <meta http-equiv="Content-Security-Policy" content="${CSP}" />`)
+      return ctx.server
+        ? out
+        : out.replace(
+            '<meta charset="UTF-8" />',
+            `<meta charset="UTF-8" />\n    <meta http-equiv="Content-Security-Policy" content="${CSP}" />`,
+          )
     },
     generateBundle(_, bundle) {
       const index = bundle['index.html']
@@ -101,7 +107,9 @@ function seoPages(): Plugin {
       const homeHero =
         `<div id="root"><section class="hero" aria-label="Interactive 3D garden"><picture class="hero-fallback" aria-hidden="true">` +
         `<source media="(max-aspect-ratio: 3/4)" srcset="${still('dark', 'tall')}" />` +
-        `<img src="${still('dark', 'wide')}" alt="" decoding="async" fetchpriority="high" /></picture></section></div>`
+        `<img src="${still('dark', 'wide')}" alt="" decoding="async" fetchpriority="high" /></picture>` +
+        `<div class="hero-caption"><p class="hero-name">${PROFILE.name}</p><p class="hero-role">${PROFILE.title.replace('&', '&amp;')}</p>` +
+        `<a class="hero-scroll" href="#help">Scroll to explore</a></div></section></div>`
       index.source = withPreloads(html, '/').replace('<div id="root"></div>', homeHero)
       for (const page of PAGES) {
         if (page.path === '/') continue

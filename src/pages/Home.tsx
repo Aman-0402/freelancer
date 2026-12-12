@@ -27,7 +27,7 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <NeedStatement ref={slide2} index={word} />
+      <NeedStatement ref={slide2} index={word} onPick={setWord} />
 
       <div ref={deck} className="deck">
         <div className="deck-slide">

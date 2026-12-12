@@ -42,14 +42,12 @@ function usePrefetchPages() {
     }
   }, [])
 }
-import { useReveal, useScrolledTo } from './scroll'
+import { useReveal } from './scroll'
 import { useSpotlight } from './spotlight'
 
 export default function App() {
   const [location] = useLocation()
   const isHome = location === '/'
-  // Home hides the nav over the garden and the block-letter slide; it appears with the 3rd section (#intro). Inner pages show it right away.
-  const scrolled = useScrolledTo('#intro', 0.4, location)
   useReveal(location)
   useSpotlight()
   usePrefetchPages()
@@ -63,7 +61,7 @@ export default function App() {
       <a className="skip-link" href="#content">
         Skip to content
       </a>
-      <Nav visible={!isHome || scrolled} />
+      <Nav />
       <main id="content" className={isHome ? undefined : 'page'}>
         <Suspense fallback={<div className="page-loading" aria-hidden />}>
           <Switch>

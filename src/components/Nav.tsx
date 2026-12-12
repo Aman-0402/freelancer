@@ -10,7 +10,7 @@ export const NAV_LINKS = [
   { href: '/contact', label: 'Contact' },
 ]
 
-export function Nav({ visible }: { visible: boolean }) {
+export function Nav() {
   const [location] = useLocation()
   const [open, setOpen] = useState(false)
 
@@ -18,8 +18,7 @@ export function Nav({ visible }: { visible: boolean }) {
   useEffect(() => setOpen(false), [location])
 
   return (
-    // Hidden with visibility (see .nav in CSS) so its links can't be tabbed to over the garden.
-    <header className={`nav${visible ? ' is-visible' : ''}${open ? ' is-open' : ''}`}>
+    <header className={`nav${open ? ' is-open' : ''}`}>
       <Link className="nav-logo" href="/" aria-label="Home">
         AR
       </Link>

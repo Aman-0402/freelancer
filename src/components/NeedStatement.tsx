@@ -5,9 +5,9 @@ import { useTheme } from '../theme'
 const NeedScene = lazy(() => import('../need/NeedScene'))
 
 export const NEED_WORDS = [
-  { word: 'Website?', href: '/services', tone: 'website' },
-  { word: 'Trainer?', href: '/training', tone: 'trainer' },
-  { word: 'Developer?', href: '/about', tone: 'developer' },
+  { word: 'Website?', href: '/services', tone: 'website', cta: 'See services' },
+  { word: 'Trainer?', href: '/training', tone: 'trainer', cta: 'See training' },
+  { word: 'Developer?', href: '/about', tone: 'developer', cta: 'About me' },
 ] as const
 
 function hasWebGL(): boolean {
@@ -53,9 +53,12 @@ function useNearAndVisible(ref: RefObject<HTMLElement | null>) {
  * changes one step per scroll (driven by useSlideSnap). Letters of the old word slide
  * up out of a clipped window one after another while the new word's letters rise in.
  * Behind it, a particle shape for the current word (see need/NeedScene). The current
- * word links to its page.
+ * word links to its page, with a button saying so and a dot per word.
  */
-export const NeedStatement = forwardRef<HTMLElement, { index: number }>(function NeedStatement({ index }, ref) {
+export const NeedStatement = forwardRef<HTMLElement, { index: number; onPick: (i: number) => void }>(function NeedStatement(
+  { index, onPick },
+  ref,
+) {
   const current = NEED_WORDS[index]
   const sectionRef = useRef<HTMLElement | null>(null)
   const { near, visible } = useNearAndVisible(sectionRef)
@@ -66,6 +69,7 @@ export const NeedStatement = forwardRef<HTMLElement, { index: number }>(function
 
   return (
     <section
+      id="help"
       ref={(node) => {
         sectionRef.current = node
         if (typeof ref === 'function') ref(node)
@@ -99,6 +103,22 @@ export const NeedStatement = forwardRef<HTMLElement, { index: number }>(function
           ))}
         </span>
       </Link>
+      <div className="need-actions">
+        <Link href={current.href} className="btn btn-primary btn-lg">
+          {current.cta} →
+        </Link>
+        <div className="need-dots" role="group" aria-label="Choose what you need">
+          {NEED_WORDS.map((w, i) => (
+            <button
+              key={w.word}
+              type="button"
+              aria-label={`Need a ${w.word}`}
+              aria-current={i === index ? 'true' : undefined}
+              onClick={() => onPick(i)}
+            />
+          ))}
+        </div>
+      </div>
     </section>
   )
 })
