@@ -112,3 +112,73 @@ export const PACKAGE_ADDONS = 'your own domain, login and admin panel, database,
 export const rupees = (n: number) => `₹${n.toLocaleString('en-IN')}`
 
 export const STARTING_PRICE = rupees(Math.min(...PACKAGES.map((p) => p.price)))
+
+export interface Extra {
+  name: string
+  /** Starting price in rupees. */
+  from: number
+  unit: 'setup' | 'a month'
+  for: string
+  features: string[]
+}
+
+export const EXTRAS: Extra[] = [
+  {
+    name: 'WhatsApp automation',
+    from: 7000,
+    unit: 'setup',
+    for: 'Answer customers even when you are busy.',
+    features: [
+      'Auto replies to common questions',
+      'Menu, price list or catalogue in chat',
+      'Order and booking confirmations',
+      'Appointment and fee reminders',
+      'Offers sent to customers who agreed to get them',
+      'New enquiries saved to a Google Sheet',
+    ],
+  },
+  {
+    name: 'Business automation',
+    from: 10000,
+    unit: 'setup',
+    for: 'Stop doing the same work by hand every day.',
+    features: [
+      'Website enquiries saved and followed up',
+      'Bills and receipts made automatically',
+      'Daily sales or enquiry report',
+      'Excel and Google Sheets work automated',
+      'Email replies and reminders',
+      'AI chatbot trained on your business details',
+    ],
+  },
+  {
+    name: 'Digital marketing',
+    from: 6000,
+    unit: 'a month',
+    for: 'Get found and get more enquiries.',
+    features: [
+      'Google Business Profile setup and updates',
+      '12 social media posts a month',
+      'Festival and offer creatives',
+      'Local SEO for searches near you',
+      'Google and Instagram ad management',
+      'Monthly report in plain language',
+    ],
+  },
+  {
+    name: 'Care and add-ons',
+    from: 1000,
+    unit: 'a month',
+    for: 'Keep the website fresh after launch.',
+    features: [
+      'Text, photo and price updates',
+      'Backups and fixes',
+      'Your own domain setup',
+      'Logo design',
+      'Content writing',
+      'Business email setup',
+    ],
+  },
+]
+
+export const EXTRA_FEES = 'Ad budget, domain, WhatsApp message charges and paid tools are extra, paid by you.'

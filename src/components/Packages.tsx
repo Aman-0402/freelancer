@@ -3,7 +3,7 @@ import { Link } from 'wouter'
 import { EVERY_PLAN, PACKAGE_ADDONS, PACKAGES, rupees } from '../content/packages'
 import { PROFILE } from '../content/profile'
 
-const enquiry = (text: string) => `${PROFILE.phone.whatsapp}?text=${encodeURIComponent(text)}`
+export const enquiry = (text: string) => `${PROFILE.phone.whatsapp}?text=${encodeURIComponent(text)}`
 
 /** Website price plans. Each button opens WhatsApp with the plan already written. */
 export function Packages() {

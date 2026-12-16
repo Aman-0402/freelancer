@@ -53,7 +53,7 @@ export const PAGES: PageMeta[] = [
     path: '/services',
     title: 'Services — SaaS, websites, AI integration & training | Aman Raj',
     description:
-      'Hire Aman Raj (Aman-0402), freelance developer in Vadodara: websites from ₹5,000, SaaS development, web apps, AI/LLM integration and corporate training.',
+      'Hire Aman Raj (Aman-0402), freelance developer in Vadodara: websites from ₹5,000, WhatsApp and business automation, digital marketing, SaaS, AI and training.',
   },
   {
     path: '/training',
