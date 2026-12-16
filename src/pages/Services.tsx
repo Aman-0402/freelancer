@@ -1,4 +1,6 @@
 import { CtaPanel } from '../components/CtaPanel'
+import { Packages } from '../components/Packages'
+import { STARTING_PRICE } from '../content/packages'
 import { SERVICES } from '../content/services'
 import { FloatHero } from '../scene/FloatHero'
 import type { ModelKey } from '../scene/models'
@@ -20,7 +22,7 @@ const STEPS = [
 ]
 
 export default function Services() {
-  usePageMeta('Services', 'SaaS development, websites, AI integration and corporate training by Aman Raj.')
+  usePageMeta('Services', `Websites from ${STARTING_PRICE}, SaaS development, AI integration and corporate training by Aman Raj.`)
   const { active, select, pick } = useHashTab(IDS)
 
   return (
@@ -38,6 +40,7 @@ export default function Services() {
           cta: (s) => `Talk about ${s.short.toLowerCase()} →`,
         }}
       />
+      <Packages />
       <ProcessTimeline steps={STEPS} />
       <CtaPanel
         eyebrow="Not sure yet?"

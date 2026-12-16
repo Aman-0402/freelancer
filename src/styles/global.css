@@ -223,6 +223,97 @@ a {
   inset: 0;
 }
 
+.section-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.6rem;
+}
+/* Website packages on /services. */
+#packages {
+  scroll-margin-top: 2rem;
+}
+.plans-intro {
+  margin: -1.2rem 0 2.4rem;
+  color: var(--ink-soft);
+}
+.plans {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.2rem;
+}
+@media (max-width: 1080px) {
+  .plans {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 620px) {
+  .plans {
+    grid-template-columns: 1fr;
+  }
+}
+.plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.6rem 1.4rem;
+}
+.plan.is-best {
+  border-color: var(--ink);
+}
+.plan-badge {
+  position: absolute;
+  top: 0;
+  right: 1.2rem;
+  translate: 0 -50%;
+  margin: 0;
+  padding: 0.25rem 0.8rem;
+  border-radius: 999px;
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.plan-price {
+  margin: 0.2rem 0 0.6rem;
+  font-family: var(--font-display);
+  font-size: 2.3rem;
+  font-weight: 600;
+}
+.plan-for,
+.plan-terms {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+.plan ul {
+  flex: 1;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+.plan li {
+  position: relative;
+  padding: 0.3rem 0 0.3rem 1.4rem;
+}
+.plan li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  font-weight: 700;
+}
+.plan .plan-terms {
+  margin: 0 0 1rem;
+}
+.plan .btn {
+  text-align: center;
+}
+.plans-note {
+  margin: 2rem 0 0;
+  color: var(--ink-soft);
+}
+.plans-note a {
+  color: var(--ink);
+}
+
 /* Who this is and where to go next, over the garden. Also in the static home HTML (vite.config.ts). */
 .hero-caption {
   position: absolute;

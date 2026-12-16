@@ -6,6 +6,7 @@ import { HomeServices } from '../components/HomeServices'
 import { Intro } from '../components/Intro'
 import { NEED_WORDS, NeedStatement } from '../components/NeedStatement'
 import { ProjectCard } from '../components/ProjectCard'
+import { STARTING_PRICE } from '../content/packages'
 import { PROJECTS } from '../content/projects'
 import { useSlideSnap } from '../slideSnap'
 import { useDeck } from '../useDeck'
@@ -37,9 +38,14 @@ export default function Home() {
         <section className="section deck-slide">
           <div className="section-head">
             <h2 className="reveal">What I do</h2>
-            <Link href="/services" className="text-link reveal">
-              All services →
-            </Link>
+            <div className="section-links">
+              <Link href="/services#packages" className="text-link reveal">
+                Websites from {STARTING_PRICE} →
+              </Link>
+              <Link href="/services" className="text-link reveal">
+                All services →
+              </Link>
+            </div>
           </div>
           <HomeServices />
         </section>
