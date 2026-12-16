@@ -40,6 +40,9 @@ export default function NeedScene(props: Props) {
       dpr={[1, 1.5]}
       camera={{ position: [0, 0, 9], fov: 40 }}
       gl={{ antialias: false, alpha: true, powerPreference: 'high-performance' }}
+      // No 3D pointer events: the cursor is read from `window`. With the default ones, leaving
+      // the page while this canvas is still starting throws (it connects to a removed element).
+      events={() => ({ enabled: false, priority: 0 })}
       aria-hidden
     >
       <Particles {...props} />
