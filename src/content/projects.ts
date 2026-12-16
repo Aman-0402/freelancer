@@ -128,7 +128,7 @@ export const PROJECTS: Project[] = [
   },  {
     slug: 'veyra',
     title: 'Veyra Leather',
-    tag: 'E-commerce · Leather brand',
+    tag: 'E-commerce demo · Leather brand',
     blurb: 'Storefront for a premium leather brand, with a 3D bag you can turn and recolour before you buy.',
     live: 'https://veyraleather.netlify.app/',
     stack: ['React', 'Vite', 'three.js', 'React Three Fiber', 'Framer Motion', 'React Router', 'Netlify'],
