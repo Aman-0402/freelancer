@@ -13,7 +13,8 @@ export const WORK_FILTERS: WorkFilter[] = [
   { id: 'all', label: 'All', match: () => true },
   { id: 'live', label: 'Live', match: (p) => Boolean(p.live) },
   { id: 'platforms', label: 'SaaS & platforms', match: (p) => tagHas(p, /SaaS|Marketplace|platform/i) },
-  { id: 'client', label: 'Client sites', match: (p) => tagHas(p, /Business website|E-commerce|Restaurant|Hotel|Clinic|Coaching/i) },
+  { id: 'client', label: 'Client sites', match: (p) => !tagHas(p, /Demo/i) && tagHas(p, /Business website|E-commerce|Restaurant/i) },
+  { id: 'demos', label: 'Demo sites', match: (p) => tagHas(p, /Demo/i) },
   { id: 'edtech', label: 'EdTech', match: (p) => tagHas(p, /EdTech/i) },
   { id: 'personal', label: 'Personal', match: (p) => tagHas(p, /Personal site/i) },
 ]

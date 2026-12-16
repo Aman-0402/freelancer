@@ -3,6 +3,11 @@ import { PROJECTS } from './content/projects'
 import { filterProjects, posterOf, WORK_FILTERS, workStats } from './workFilters'
 
 describe('filterProjects', () => {
+  it('keeps demo sites out of client sites', () => {
+    const client = filterProjects(PROJECTS, 'client')
+    expect(filterProjects(PROJECTS, 'demos').some((p) => client.includes(p))).toBe(false)
+  })
+
   it('returns everything for "all" and for an unknown filter', () => {
     expect(filterProjects(PROJECTS, 'all')).toHaveLength(PROJECTS.length)
     expect(filterProjects(PROJECTS, 'nope')).toHaveLength(PROJECTS.length)

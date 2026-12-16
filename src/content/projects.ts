@@ -163,7 +163,7 @@ export const PROJECTS: Project[] = [
   {
     slug: 'nuskaa',
     title: 'NUSKAA',
-    tag: 'E-commerce · Herbal hair care',
+    tag: 'E-commerce demo · Hair care',
     blurb: 'Premium storefront demo for a herbal hair-care brand, with a gold 3D logo and the full shopping journey.',
     live: 'https://nuskaa.netlify.app/',
     stack: ['React', 'Vite', 'three.js', 'React Router', 'Vitest', 'Playwright', 'Netlify'],
