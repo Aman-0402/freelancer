@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { Link } from 'wouter'
-import { PACKAGE_ADDONS, PACKAGES, rupees } from '../content/packages'
+import { EVERY_PLAN, PACKAGE_ADDONS, PACKAGES, rupees } from '../content/packages'
 import { PROFILE } from '../content/profile'
 
 const enquiry = (text: string) => `${PROFILE.phone.whatsapp}?text=${encodeURIComponent(text)}`
@@ -26,6 +26,10 @@ export function Packages() {
             <h3>{p.name}</h3>
             <p className="plan-price">{rupees(p.price)}</p>
             <p className="plan-for">{p.for}</p>
+            <p className="plan-pages">
+              <strong>Up to {p.pages} pages</strong>
+              <span>{p.pageList}</span>
+            </p>
             <ul>
               {p.features.map((f) => (
                 <li key={f}>{f}</li>
@@ -44,6 +48,14 @@ export function Packages() {
             </a>
           </article>
         ))}
+      </div>
+      <div className="card plans-every reveal">
+        <h3>Every plan includes</h3>
+        <ul>
+          {EVERY_PLAN.map((f) => (
+            <li key={f}>{f}</li>
+          ))}
+        </ul>
       </div>
       <p className="plans-note reveal">
         Not included, quoted separately: {PACKAGE_ADDONS}. <Link href="/work">See demo websites →</Link>

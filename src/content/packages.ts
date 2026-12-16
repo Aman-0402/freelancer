@@ -4,6 +4,10 @@ export interface Package {
   name: string
   price: number
   for: string
+  /** Most pages in the plan. */
+  pages: number
+  /** The kind of pages those are. */
+  pageList: string
   features: string[]
   days: number
   revisions: number
@@ -17,17 +21,37 @@ export const PACKAGES: Package[] = [
     name: 'Starter',
     price: 5000,
     for: 'A shop or freelancer who needs to be found online.',
-    features: ['1-page website', 'Works well on phones', 'WhatsApp and call buttons', 'Google Map'],
-    days: 3,
-    revisions: 1,
+    pages: 3,
+    pageList: 'Home, About, Contact',
+    features: [
+      'Hero banner with your offer',
+      'Services or products section',
+      'Photo gallery (up to 10 photos)',
+      'Customer reviews section',
+      'WhatsApp, call and email buttons',
+      'Google Map and opening hours',
+      'Social media links',
+    ],
+    days: 4,
+    revisions: 2,
     support: 7,
   },
   {
     name: 'Basic',
     price: 9000,
     for: 'A small business with a few things to show.',
-    features: ['Up to 3 pages', 'Everything in Starter', 'Photo gallery', 'Enquiry form that sends on WhatsApp'],
-    days: 5,
+    pages: 6,
+    pageList: 'Home, About, Services, Gallery, FAQ, Contact',
+    features: [
+      'Everything in Starter',
+      'Photo gallery (up to 30 photos) with full-screen view',
+      'Enquiry form that sends on WhatsApp',
+      'Price list or rate card',
+      'FAQ section',
+      'Scroll animations',
+      'Basic SEO for Google search',
+    ],
+    days: 6,
     revisions: 2,
     support: 15,
   },
@@ -35,9 +59,20 @@ export const PACKAGES: Package[] = [
     name: 'Business',
     price: 15000,
     for: 'Clinics, coaching centres, restaurants and hotels.',
-    features: ['Up to 6 pages', 'Everything in Basic', 'Menu, services or batch listings', 'Basic SEO for Google search', 'Animations'],
-    days: 8,
-    revisions: 2,
+    pages: 10,
+    pageList: 'Basic pages plus Team, Menu or Courses, Booking, Offers',
+    features: [
+      'Everything in Basic',
+      'Menu, services or batch listings with filters',
+      'Booking or order request sent on WhatsApp',
+      'Cost estimate calculator',
+      'Offer banner for festivals and sales',
+      'Light and dark mode',
+      'Full SEO: page titles, sitemap, business details for Google',
+      'Visitor statistics setup',
+    ],
+    days: 10,
+    revisions: 3,
     support: 15,
     best: true,
   },
@@ -45,11 +80,31 @@ export const PACKAGES: Package[] = [
     name: 'Premium',
     price: 30000,
     for: 'A brand that wants to stand out.',
-    features: ['Up to 10 pages', 'Everything in Business', 'Custom design with 3D or motion', 'Two languages', 'Speed and SEO tuning'],
-    days: 15,
-    revisions: 3,
+    pages: 20,
+    pageList: 'Business pages plus Blog, product or project pages, Careers',
+    features: [
+      'Everything in Business',
+      'Custom design made for your brand',
+      '3D scenes or advanced animation',
+      'Two languages',
+      'Product catalogue with cart, order sent on WhatsApp',
+      'Blog or news pages',
+      'Installs on phones like an app',
+      'Speed tuning and accessibility check',
+    ],
+    days: 18,
+    revisions: 4,
     support: 30,
   },
+]
+
+export const EVERY_PLAN = [
+  'Looks right on phone, tablet and computer',
+  'Free hosting with HTTPS (the lock in the browser)',
+  'Free web address such as yourname.netlify.app',
+  'Fast loading, with compressed photos',
+  'Your logo and brand colours',
+  'Source code handed over to you',
 ]
 
 export const PACKAGE_ADDONS = 'your own domain, login and admin panel, database, online payments'

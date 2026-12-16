@@ -7,4 +7,9 @@ describe('website packages', () => {
     const prices = PACKAGES.map((p) => p.price)
     expect(prices).toEqual([...prices].sort((a, b) => a - b))
   })
+
+  it('gives more pages for more money', () => {
+    const pages = PACKAGES.map((p) => p.pages)
+    expect(pages).toEqual([...pages].sort((a, b) => a - b))
+  })
 })
