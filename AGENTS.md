@@ -65,6 +65,7 @@ Every page except Home is `React.lazy` in `App.tsx`. Once the first page loads, 
 - `Avatar`, `CountUp`, `CtaPanel`, `TechChips`/`TechPills` (logos via `techIcons.ts`), `BrowserFrame`, `CopyEmail`, `HoloCard`, `Nav`, `Footer`.
 
 **Behaviour helpers in `src/`**
+- `introDone.ts`: Home's 3D (garden and word slide) waits until the welcome screen closes. `scene/useOnScreen.ts`: header 3D stops drawing once scrolled past.
 - `scroll.ts`: `useReveal` adds `.is-visible` to `.reveal` elements, including ones mounted later (MutationObserver).
 - `spotlight.ts`: card glow and `.tilt` follow the cursor.
 - `useDeck.ts` with `deck.ts`: Home sections stack like slides with snapping. Off on phones and with reduced motion.

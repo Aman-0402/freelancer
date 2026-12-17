@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { type CSSProperties, useEffect, useRef, useState } from 'react'
 import { asset } from '../asset'
 import { INTRO } from '../content/intro'
+import { INTRO_DONE } from '../introDone'
 import { crowdSize, newWalker, type Walker, walkerAt } from '../intro/walk'
 
 // Sprite sheet: Open Peeps (openpeeps.com), 15 people across and 7 down.
@@ -8,6 +9,8 @@ const COLS = 15
 const ROWS = 7
 /** How long the crowd stays once it is on screen. */
 const SHOW_MS = 6000
+/** Sets the order in which things animate in. */
+const step = (n: number) => ({ '--n': n }) as CSSProperties
 
 /**
  * A white welcome screen with a walking crowd, shown every time the site is opened on Home.
@@ -16,6 +19,7 @@ const SHOW_MS = 6000
 export function CrowdIntro() {
   const [open, setOpen] = useState(() => document.documentElement.classList.contains('intro-pending'))
   const [leaving, setLeaving] = useState(false)
+  const [ready, setReady] = useState(false)
   const dialog = useRef<HTMLDialogElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
 
@@ -26,6 +30,8 @@ export function CrowdIntro() {
     if (!open || !box || !cv || !ctx) return
     // A modal dialog keeps focus inside and the page behind inactive.
     if (!box.open) box.showModal()
+    // Focus the screen, not the button, so no focus ring shows until someone uses the keyboard.
+    box.focus()
     // Keep scrolling and arrow keys from moving the slides underneath.
     const hold = (e: Event) => {
       e.preventDefault()
@@ -50,8 +56,9 @@ export function CrowdIntro() {
     const resize = () => {
       width = cv.clientWidth
       height = cv.clientHeight
-      scale = width < 760 ? 0.65 : 0.8
-      const ratio = Math.min(window.devicePixelRatio, 2)
+      // Big people, but the crowd stays in the lower half of the screen.
+      scale = Math.min(1.2, Math.max(0.55, Math.min((window.innerHeight * 0.45) / 474, width / 500)))
+      const ratio = Math.min(window.devicePixelRatio, 1.5)
       cv.width = width * ratio
       cv.height = height * ratio
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
@@ -93,6 +100,7 @@ export function CrowdIntro() {
       frame = requestAnimationFrame(draw)
       clearTimeout(timer)
       timer = window.setTimeout(() => setLeaving(true), SHOW_MS)
+      setReady(true)
     }
     sheet.src = asset('/images/intro/peeps.png')
 
@@ -114,28 +122,53 @@ export function CrowdIntro() {
     const id = window.setTimeout(() => {
       dialog.current?.close()
       setOpen(false)
-    }, 450)
+      window.dispatchEvent(new Event(INTRO_DONE))
+    }, 800)
     return () => clearTimeout(id)
   }, [leaving])
 
   if (!open) return null
+  const answer = INTRO.answer.split(' ')
+  const highlight = INTRO.highlight.split(' ')
+  const word = (text: string, n: number) => (
+    <span key={n} className="crowd-intro-word" style={step(n)}>
+      {text}
+    </span>
+  )
   return (
     <dialog
       ref={dialog}
-      className={`crowd-intro${leaving ? ' is-leaving' : ''}`}
+      tabIndex={-1}
+      className={`crowd-intro${ready ? ' is-ready' : ''}${leaving ? ' is-leaving' : ''}`}
+      style={{ '--show': `${SHOW_MS}ms` } as CSSProperties}
       aria-labelledby="crowd-intro-title"
       onCancel={(e) => {
         e.preventDefault()
         setLeaving(true)
       }}
     >
-      <p id="crowd-intro-title" className="crowd-intro-title">
-        <span>{INTRO.question}</span>
-        <strong>{INTRO.answer}</strong>
-      </p>
-      <button type="button" className="crowd-intro-skip" onClick={() => setLeaving(true)}>
-        {INTRO.skip} →
-      </button>
+      <div className="crowd-intro-copy">
+        <p className="crowd-intro-question">{INTRO.question}</p>
+        <p id="crowd-intro-title" className="crowd-intro-title">
+          {answer.flatMap((text, i) => [word(text, i), ' '])}
+          <span className="crowd-intro-mark">
+            {highlight.flatMap((text, i) => [word(text, answer.length + i), ' '])}
+            <svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden>
+              <path d="M4 17 C 70 6, 170 4, 296 12" pathLength="1" />
+            </svg>
+          </span>
+        </p>
+        <ul className="crowd-intro-points">
+          {INTRO.points.map((point, i) => (
+            <li key={point} style={step(i)}>
+              {point}
+            </li>
+          ))}
+        </ul>
+        <button type="button" className="crowd-intro-enter" onClick={() => setLeaving(true)}>
+          <span>{INTRO.enter} →</span>
+        </button>
+      </div>
       <canvas ref={canvas} aria-hidden />
       <p className="crowd-intro-credit">
         Crowd animation:{' '}

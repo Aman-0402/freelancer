@@ -4,6 +4,7 @@ import { type ReactNode, Suspense, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { useLocation } from 'wouter'
 import { screenLayout, wrapX } from './layout'
+import { useOnScreen } from '../scene/useOnScreen'
 
 export interface SceneItem {
   slug: string
@@ -173,13 +174,15 @@ function Rig({ children, reducedMotion }: { children: ReactNode; reducedMotion: 
 }
 
 export default function WorkScene({ items, reducedMotion }: { items: SceneItem[]; reducedMotion: boolean }) {
+  const [watch, onScreen] = useOnScreen()
   return (
     <Canvas
+      ref={watch}
       className="work-scene"
       camera={{ position: [0, 0, CAM_Z], fov: FOV }}
       dpr={[1, 1.6]}
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
-      frameloop={reducedMotion ? 'demand' : 'always'}
+      frameloop={!onScreen ? 'never' : reducedMotion ? 'demand' : 'always'}
     >
       <ambientLight intensity={0.6} />
       <pointLight position={[0, 4, 6]} intensity={30} color="#c4a6ff" />
@@ -187,7 +190,15 @@ export default function WorkScene({ items, reducedMotion }: { items: SceneItem[]
         <Suspense fallback={null}>
           <Screens items={items} reducedMotion={reducedMotion} />
         </Suspense>
-        <Sparkles count={120} scale={[26, 12, 14]} position={[0, 0, -6]} size={2.2} speed={reducedMotion ? 0 : 0.25} color="#c4b5ff" opacity={0.7} />
+        <Sparkles
+          count={120}
+          scale={[26, 12, 14]}
+          position={[0, 0, -6]}
+          size={2.2}
+          speed={reducedMotion ? 0 : 0.25}
+          color="#c4b5ff"
+          opacity={0.7}
+        />
       </Rig>
     </Canvas>
   )

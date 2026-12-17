@@ -1,6 +1,11 @@
+import { PACKAGES, STARTING_PRICE } from './packages'
+
 /** The welcome screen. */
 export const INTRO = {
   question: 'Want a professional website?',
-  answer: 'You’re at the right place.',
-  skip: 'Skip intro',
+  answer: 'You’re at the',
+  /** The end of the answer, coloured and underlined. */
+  highlight: 'right place.',
+  points: [`Websites from ${STARTING_PRICE}`, `Ready from ${PACKAGES[0].days} days`, 'Free hosting'],
+  enter: 'Enter site',
 }

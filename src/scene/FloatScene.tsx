@@ -3,6 +3,7 @@ import { Canvas, type ThreeEvent, useFrame, useThree } from '@react-three/fiber'
 import { type ReactNode, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { MODELS, type ModelKey } from './models'
+import { useOnScreen } from './useOnScreen'
 
 export interface FloatItem {
   id: string
@@ -104,13 +105,15 @@ export default function FloatScene({
   onPick: (id: string) => void
   reducedMotion: boolean
 }) {
+  const [watch, onScreen] = useOnScreen()
   return (
     <Canvas
+      ref={watch}
       className="work-scene"
       camera={{ position: [0, 0, 9], fov: 45 }}
       dpr={[1, 1.6]}
       gl={{ antialias: true, alpha: true }}
-      frameloop={reducedMotion ? 'demand' : 'always'}
+      frameloop={!onScreen ? 'never' : reducedMotion ? 'demand' : 'always'}
     >
       <ambientLight intensity={0.45} />
       <directionalLight position={[3, 5, 6]} intensity={1.4} />
@@ -125,7 +128,15 @@ export default function FloatScene({
         {items.map((item, i) => (
           <Model key={item.id} item={item} index={i} onPick={onPick} reducedMotion={reducedMotion} />
         ))}
-        <Sparkles count={110} scale={[24, 12, 10]} position={[0, 0, -5]} size={2.2} speed={reducedMotion ? 0 : 0.25} color="#c4b5ff" opacity={0.7} />
+        <Sparkles
+          count={110}
+          scale={[24, 12, 10]}
+          position={[0, 0, -5]}
+          size={2.2}
+          speed={reducedMotion ? 0 : 0.25}
+          color="#c4b5ff"
+          opacity={0.7}
+        />
       </Rig>
     </Canvas>
   )

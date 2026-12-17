@@ -1,5 +1,6 @@
 import { type CSSProperties, forwardRef, lazy, type RefObject, Suspense, useEffect, useRef, useState } from 'react'
 import { Link } from 'wouter'
+import { useIntroDone } from '../introDone'
 import { useTheme } from '../theme'
 
 const NeedScene = lazy(() => import('../need/NeedScene'))
@@ -64,6 +65,7 @@ export const NeedStatement = forwardRef<HTMLElement, { index: number; onPick: (i
   const { near, visible } = useNearAndVisible(sectionRef)
   const [webgl] = useState(hasWebGL)
   const [theme] = useTheme()
+  const introDone = useIntroDone()
   const reducedMotion = useMedia('(prefers-reduced-motion: reduce)')
   const compact = useMedia('(max-width: 600px)')
 
@@ -78,7 +80,7 @@ export const NeedStatement = forwardRef<HTMLElement, { index: number; onPick: (i
       className={`need is-w${index} tone-${current.tone}`}
       aria-label="How I can help"
     >
-      {webgl && near && (
+      {webgl && near && introDone && (
         <Suspense fallback={null}>
           <NeedScene tone={current.tone} theme={theme} reducedMotion={reducedMotion} running={visible} compact={compact} />
         </Suspense>

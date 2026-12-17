@@ -5046,6 +5046,7 @@ html.intro-pending body::before {
     visibility: hidden;
   }
 }
+/* Lifts away like a curtain when it is done. */
 .crowd-intro {
   position: fixed;
   inset: 0;
@@ -5056,64 +5057,201 @@ html.intro-pending body::before {
   margin: 0;
   padding: 0;
   border: 0;
+  outline: none;
   overflow: hidden;
   background: #fff;
   color: #15112f;
   text-align: center;
-  transition: opacity 0.45s ease;
+  transition:
+    transform 0.8s cubic-bezier(0.76, 0, 0.24, 1),
+    border-radius 0.8s ease;
 }
 .crowd-intro.is-leaving {
-  opacity: 0;
+  transform: translateY(-101%);
+  border-radius: 0 0 50% 50% / 0 0 12% 12%;
 }
+.crowd-intro::before {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(circle at 25% 30%, #6d5dfc33, transparent 32%), radial-gradient(circle at 78% 28%, #ec489929, transparent 30%),
+    radial-gradient(circle at 55% 62%, #f59e0b26, transparent 30%);
+  animation: intro-drift 7s ease-in-out infinite alternate;
+}
+@keyframes intro-drift {
+  to {
+    transform: translate3d(4%, -3%, 0) scale(1.08);
+  }
+}
+.crowd-intro-copy {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: clamp(0.8rem, 2.6vh, 1.8rem);
+  margin-top: clamp(3.5rem, 9vh, 8rem);
+  padding: 0 var(--gutter);
+}
+.crowd-intro p,
+.crowd-intro ul {
+  margin: 0;
+}
+.crowd-intro-question {
+  padding: 0.5em 1.2em;
+  border: 1px solid #15112f1f;
+  border-radius: 999px;
+  background: #ffffffb3;
+  box-shadow: 0 14px 40px -18px #6d5dfc80;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, min(2.6vw, 4.2vh), 2.6rem);
+  color: #3b3560;
+  animation: intro-pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.crowd-intro-title {
+  max-width: 14em;
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, min(8.6vw, 15vh), 9rem);
+  font-weight: 600;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.crowd-intro-word {
+  display: inline-block;
+  animation: intro-rise 0.8s cubic-bezier(0.2, 0.9, 0.2, 1.2) calc(0.25s + var(--n) * 0.11s) both;
+}
+.crowd-intro-mark {
+  position: relative;
+  display: inline-block;
+}
+.crowd-intro-mark .crowd-intro-word {
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+  background: linear-gradient(100deg, #5b46f0, #c026d3, #ea580c, #5b46f0);
+  background-size: 300% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation:
+    intro-rise 0.8s cubic-bezier(0.2, 0.9, 0.2, 1.2) calc(0.25s + var(--n) * 0.11s) both,
+    intro-shine 4s linear infinite;
+}
+@keyframes intro-shine {
+  to {
+    background-position: -300% 0;
+  }
+}
+.crowd-intro-mark svg {
+  position: absolute;
+  left: 0;
+  bottom: -0.14em;
+  width: 100%;
+  height: 0.24em;
+  overflow: visible;
+}
+.crowd-intro-mark path {
+  fill: none;
+  stroke: #f59e0b;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: intro-draw 0.7s ease 1.2s forwards;
+}
+@keyframes intro-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.crowd-intro-points {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.7rem;
+  padding: 0;
+  list-style: none;
+}
+.crowd-intro-points li {
+  padding: 0.55em 1.1em;
+  border-radius: 999px;
+  background: #15112f;
+  color: #fff;
+  font-size: clamp(0.9rem, 1.3vw, 1.15rem);
+  font-weight: 600;
+  animation: intro-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) calc(1.1s + var(--n) * 0.18s) both;
+}
+/* The button fills while the intro counts down. */
+.crowd-intro-enter {
+  position: relative;
+  overflow: hidden;
+  padding: 0.95rem 2.6rem;
+  border: 2px solid #15112f;
+  border-radius: 999px;
+  background: #fff;
+  font: inherit;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #15112f;
+  cursor: pointer;
+  animation: intro-pop 0.6s ease 1.6s both;
+}
+.crowd-intro-enter::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #c7bfff, #f5c2ea, #ffd9a8);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.crowd-intro.is-ready .crowd-intro-enter::before {
+  animation: intro-fill var(--show) linear forwards;
+}
+.crowd-intro-enter span {
+  position: relative;
+}
+.crowd-intro-enter:hover {
+  box-shadow: 0 16px 36px -16px #15112f99;
+}
+.crowd-intro-enter:focus-visible {
+  outline: 3px solid #6d5dfc;
+  outline-offset: 3px;
+}
+@keyframes intro-fill {
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes intro-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6) translateY(16px);
+  }
+}
+@keyframes intro-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.7em) rotate(6deg);
+  }
+}
+/* The crowd walks up into view. */
 .crowd-intro canvas {
   position: absolute;
   left: 0;
   bottom: 0;
   width: 100%;
-  height: 65%;
+  height: 62%;
+  pointer-events: none;
+  transform: translateY(100%);
+  transition: transform 1.2s cubic-bezier(0.2, 0.9, 0.2, 1);
 }
-.crowd-intro-title {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  gap: 0.6rem;
-  margin: 14vh auto 0;
-  padding: 0 var(--gutter);
-  font-family: var(--font-display);
-  line-height: 1.15;
-}
-.crowd-intro-title span {
-  font-size: clamp(1.3rem, 2.6vw, 2rem);
-  color: #4a4468;
-}
-.crowd-intro-title strong {
-  font-size: clamp(2.2rem, 6vw, 4.6rem);
-}
-.crowd-intro-skip {
-  position: absolute;
-  z-index: 1;
-  top: 1.2rem;
-  right: 1.2rem;
-  padding: 0.6rem 1.1rem;
-  border: 1px solid #15112f33;
-  border-radius: 999px;
-  background: #fff;
-  font: inherit;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: inherit;
-  cursor: pointer;
-}
-.crowd-intro-skip:focus-visible {
-  outline: 2px solid #6d5dfc;
-  outline-offset: 2px;
+.crowd-intro.is-ready canvas {
+  transform: none;
 }
 .crowd-intro-credit {
   position: absolute;
   z-index: 1;
   right: 0.6rem;
   bottom: 0.4rem;
-  margin: 0;
   padding: 0.15rem 0.5rem;
   border-radius: 6px;
   background: #fffd;
@@ -5124,11 +5262,8 @@ html.intro-pending body::before {
   color: inherit;
   text-decoration: underline;
 }
-.crowd-intro-title strong {
-  text-wrap: balance;
-}
 @media (max-width: 759px) {
-  .crowd-intro-title {
-    margin-top: 22vh;
+  .crowd-intro-copy {
+    margin-top: 11vh;
   }
 }
