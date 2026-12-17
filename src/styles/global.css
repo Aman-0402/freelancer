@@ -5513,7 +5513,19 @@ html.intro-pending body::before {
   font-size: 0.95rem;
   color: var(--ink-soft);
 }
-.videos-empty,
+.videos-soon {
+  display: grid;
+  justify-items: center;
+  gap: 0.8rem;
+  max-width: 34rem;
+  margin: 0 auto 2rem;
+  padding: 2.2rem 1.5rem;
+  text-align: center;
+}
+.videos-soon h2,
+.videos-soon p {
+  margin: 0;
+}
 .videos-plans {
   text-align: center;
 }

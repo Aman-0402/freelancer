@@ -34,7 +34,20 @@ export default function Videos() {
       </header>
 
       <section className="section">
-        {VIDEOS.length === 0 && <p className="videos-empty">Videos are coming soon.</p>}
+        {VIDEOS.length === 0 && (
+          <div className="card videos-soon">
+            <h2>Coming soon</h2>
+            <p>Short videos for shops, clinics, restaurants and more are on the way.</p>
+            <a
+              className="btn btn-primary btn-lg"
+              href={enquiry(`Hi ${PROFILE.name}, tell me how a website can help my business.`)}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Ask me on WhatsApp →
+            </a>
+          </div>
+        )}
         <div className="videos-grid">
           {VIDEOS.map((v) => (
             <article key={v.src} className="video-card">

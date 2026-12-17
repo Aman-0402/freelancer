@@ -1,14 +1,12 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'wouter'
-import { VIDEOS } from '../content/video'
 import { useTheme } from '../theme'
 
 export const NAV_LINKS = [
   { href: '/work', label: 'Work' },
   { href: '/services', label: 'Services' },
   { href: '/training', label: 'Training' },
-  // No link to an empty page: it appears with the first video (and always on the dev server).
-  ...(VIDEOS.length || import.meta.env?.DEV ? [{ href: '/videos', label: 'Videos' }] : []),
+  { href: '/videos', label: 'Videos' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
 ]

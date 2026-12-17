@@ -36,7 +36,7 @@ Map of Aman Raj's (Aman-0402) freelance portfolio: what exists, where it lives a
 | `/services` | `pages/Services.tsx` | `FloatHero` + `TabExplorer` + `WhyWebsite` (our `VideoPlayer`; one video per client type from `content/video.ts` `VIDEOS`; hidden while empty) + `Packages` + `Extras` (price plans and add-on services, `content/packages.ts`) + `ProcessTimeline` + `CtaPanel`, data from `content/services.ts` |
 | `/training` | `pages/Training.tsx` | Same pieces plus stats and a "trained at" marquee, data from `content/training.ts` |
 | `/about` | `pages/About.tsx` | Portrait hero (no 3D, image never cropped), stat cards (`CountUp`), `Journey` (experience), skill cards, education and certifications, `CtaPanel` |
-| `/videos` | `pages/Videos.tsx` | A card per entry in `content/video.ts` `VIDEOS`; nav link and SEO entry appear only when there is at least one |
+| `/videos` | `pages/Videos.tsx` | A card per entry in `content/video.ts` `VIDEOS`; "Coming soon" card while the list is empty |
 | `/contact` | `pages/Contact.tsx` | `PlaneScene` (paper plane chasing the cursor), live IST clock (`localTime.ts`), `EnquiryForm` (questions per service from `content/enquiry.ts`, message built in `enquiry.ts`, sent by WhatsApp, `mailto.ts` or copy) |
 | other | `pages/NotFound.tsx` | |
 

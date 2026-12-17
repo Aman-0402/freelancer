@@ -2,8 +2,8 @@
 // To publish one: put the file in public/videos/ and add an entry to VIDEOS, for example
 //   { label: 'Clinics', src: asset('/videos/clinic.mp4'), poster: asset('/videos/clinic.webp') },
 // with `import { asset } from '../asset'` at the top. With one entry there are no buttons;
-// with more, visitors pick their kind of business. While the list is empty, visitors don't
-// see the section (the dev server shows a placeholder).
+// with more, visitors pick their kind of business. While the list is empty, /videos says
+// "Coming soon" and the section on /services is hidden (the dev server shows a placeholder).
 
 export interface Video {
   /** The kind of client it speaks to, shown on its button. */
