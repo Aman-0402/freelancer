@@ -5030,3 +5030,105 @@ a {
     radial-gradient(35% 30% at 80% 70%, color-mix(in oklab, var(--a2), transparent 65%), transparent),
     radial-gradient(30% 30% at 60% 15%, rgba(255, 200, 150, 0.35), transparent);
 }
+
+/* ---------- First-visit intro: white screen with a walking crowd ---------- */
+/* public/intro.js adds the class before first paint. The fade-out is a safety net if the app never loads. */
+html.intro-pending body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: #fff;
+  animation: intro-giveup 0s 9s forwards;
+}
+@keyframes intro-giveup {
+  to {
+    visibility: hidden;
+  }
+}
+.crowd-intro {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: #fff;
+  color: #15112f;
+  text-align: center;
+  transition: opacity 0.45s ease;
+}
+.crowd-intro.is-leaving {
+  opacity: 0;
+}
+.crowd-intro canvas {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 65%;
+}
+.crowd-intro-title {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 0.6rem;
+  margin: 14vh auto 0;
+  padding: 0 var(--gutter);
+  font-family: var(--font-display);
+  line-height: 1.15;
+}
+.crowd-intro-title span {
+  font-size: clamp(1.3rem, 2.6vw, 2rem);
+  color: #4a4468;
+}
+.crowd-intro-title strong {
+  font-size: clamp(2.2rem, 6vw, 4.6rem);
+}
+.crowd-intro-skip {
+  position: absolute;
+  z-index: 1;
+  top: 1.2rem;
+  right: 1.2rem;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid #15112f33;
+  border-radius: 999px;
+  background: #fff;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: inherit;
+  cursor: pointer;
+}
+.crowd-intro-skip:focus-visible {
+  outline: 2px solid #6d5dfc;
+  outline-offset: 2px;
+}
+.crowd-intro-credit {
+  position: absolute;
+  z-index: 1;
+  right: 0.6rem;
+  bottom: 0.4rem;
+  margin: 0;
+  padding: 0.15rem 0.5rem;
+  border-radius: 6px;
+  background: #fffd;
+  font-size: 0.7rem;
+  color: #4a4468;
+}
+.crowd-intro-credit a {
+  color: inherit;
+  text-decoration: underline;
+}
+.crowd-intro-title strong {
+  text-wrap: balance;
+}
+@media (max-width: 759px) {
+  .crowd-intro-title {
+    margin-top: 22vh;
+  }
+}

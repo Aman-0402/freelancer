@@ -57,6 +57,7 @@ Every page except Home is `React.lazy` in `App.tsx`. Once the first page loads, 
 - `PlaneScene`: the contact page's 3D paper plane.
 
 **`src/components/`**
+- `CrowdIntro`: white first-visit screen on Home with a walking crowd (`intro/walk.ts`, `public/images/intro/peeps.png`, text in `content/intro.ts`). `public/intro.js` decides before first paint; localStorage `intro-seen`; skipped with reduced motion. Delete that key to see it again. The Skiper UI credit must stay.
 - `SplitTitle`: a letter-split gradient `h1` with a sheen. Visible at once; letters bounce on hover.
 - `WorkCard` and `ProjectThumb` (in `ProjectCard.tsx`): show a small poster (`public/images/work/posters/<slug>.webp`). On a hover-capable screen the full-page capture loads on first hover, then scrolls.
 - `Journey`: the experience section. A sticky left panel shows the current role (counter, period, org, clickable rail); role cards on the right light up in their own colours when centred.

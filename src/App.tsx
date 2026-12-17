@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react'
 import { Route, Switch, useLocation } from 'wouter'
+import { CrowdIntro } from './components/CrowdIntro'
 import { Footer } from './components/Footer'
 import { Nav } from './components/Nav'
 import Home from './pages/Home'
@@ -61,6 +62,7 @@ export default function App() {
       <a className="skip-link" href="#content">
         Skip to content
       </a>
+      <CrowdIntro />
       <Nav />
       <main id="content" className={isHome ? undefined : 'page'}>
         <Suspense fallback={<div className="page-loading" aria-hidden />}>

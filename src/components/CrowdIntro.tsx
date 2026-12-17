@@ -1,0 +1,154 @@
+import { useEffect, useRef, useState } from 'react'
+import { asset } from '../asset'
+import { INTRO } from '../content/intro'
+import { crowdSize, newWalker, type Walker, walkerAt } from '../intro/walk'
+
+// Sprite sheet: Open Peeps (openpeeps.com), 15 people across and 7 down.
+const COLS = 15
+const ROWS = 7
+/** How long the crowd stays once it is on screen. */
+const SHOW_MS = 3500
+
+/**
+ * A white welcome screen with a walking crowd, shown once on the first visit to Home.
+ * public/intro.js decides before first paint and sets `intro-pending` on <html>.
+ */
+export function CrowdIntro() {
+  const [open, setOpen] = useState(() => document.documentElement.classList.contains('intro-pending'))
+  const [leaving, setLeaving] = useState(false)
+  const dialog = useRef<HTMLDialogElement>(null)
+  const canvas = useRef<HTMLCanvasElement>(null)
+
+  useEffect(() => {
+    const box = dialog.current
+    const cv = canvas.current
+    const ctx = cv?.getContext('2d')
+    if (!open || !box || !cv || !ctx) return
+    try {
+      localStorage.setItem('intro-seen', '1')
+    } catch {
+      // Storage blocked: intro.js skips the intro in that case anyway.
+    }
+    // A modal dialog keeps focus inside and the page behind inactive.
+    if (!box.open) box.showModal()
+    // Keep scrolling and arrow keys from moving the slides underneath.
+    const hold = (e: Event) => {
+      e.preventDefault()
+      e.stopPropagation()
+    }
+    const keys = (e: KeyboardEvent) => e.stopPropagation()
+    box.addEventListener('wheel', hold, { passive: false })
+    box.addEventListener('touchmove', hold, { passive: false })
+    box.addEventListener('keydown', keys)
+
+    let crowd: Walker[] = []
+    let waiting: number[] = []
+    let width = 0
+    let height = 0
+    let scale = 1
+    let frame = 0
+    let last = 0
+    let timer = window.setTimeout(() => setLeaving(true), 8000)
+    const sheet = new Image()
+
+    const take = () => waiting.splice(Math.floor(Math.random() * waiting.length), 1)[0]
+    const resize = () => {
+      width = cv.clientWidth
+      height = cv.clientHeight
+      scale = width < 760 ? 0.65 : 0.8
+      const ratio = Math.min(window.devicePixelRatio, 2)
+      cv.width = width * ratio
+      cv.height = height * ratio
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
+      waiting = Array.from({ length: COLS * ROWS }, (_, i) => i)
+      crowd = Array.from({ length: crowdSize(width) }, () => newWalker(take(), Math.random())).sort((a, b) => a.y - b.y)
+    }
+
+    const draw = (now: number) => {
+      const dt = last ? Math.min(now - last, 100) / 1000 : 0
+      last = now
+      const sw = sheet.naturalWidth / COLS
+      const sh = sheet.naturalHeight / ROWS
+      const w = sw * scale
+      const h = sh * scale
+      let changed = false
+      ctx.clearRect(0, 0, width, height)
+      crowd.forEach((walker, i) => {
+        walker.progress += dt / walker.duration
+        if (walker.progress >= 1) {
+          waiting.push(walker.sprite)
+          crowd[i] = walker = newWalker(take())
+          changed = true
+        }
+        const { x, bob } = walkerAt(walker, width, w)
+        ctx.save()
+        ctx.translate(x, height - h + walker.y * scale + bob)
+        ctx.scale(walker.dir, 1)
+        ctx.drawImage(sheet, (walker.sprite % COLS) * sw, Math.floor(walker.sprite / COLS) * sh, sw, sh, 0, 0, w, h)
+        ctx.restore()
+      })
+      // Nearer people are drawn last.
+      if (changed) crowd.sort((a, b) => a.y - b.y)
+      frame = requestAnimationFrame(draw)
+    }
+
+    sheet.onload = () => {
+      resize()
+      window.addEventListener('resize', resize)
+      frame = requestAnimationFrame(draw)
+      clearTimeout(timer)
+      timer = window.setTimeout(() => setLeaving(true), SHOW_MS)
+    }
+    sheet.src = asset('/images/intro/peeps.png')
+
+    return () => {
+      sheet.onload = null
+      clearTimeout(timer)
+      cancelAnimationFrame(frame)
+      window.removeEventListener('resize', resize)
+      box.removeEventListener('wheel', hold)
+      box.removeEventListener('touchmove', hold)
+      box.removeEventListener('keydown', keys)
+    }
+  }, [open])
+
+  // Fade out, then take the screen and the white cover away.
+  useEffect(() => {
+    if (!leaving) return
+    document.documentElement.classList.remove('intro-pending')
+    const id = window.setTimeout(() => {
+      dialog.current?.close()
+      setOpen(false)
+    }, 450)
+    return () => clearTimeout(id)
+  }, [leaving])
+
+  if (!open) return null
+  return (
+    <dialog
+      ref={dialog}
+      className={`crowd-intro${leaving ? ' is-leaving' : ''}`}
+      aria-labelledby="crowd-intro-title"
+      onCancel={(e) => {
+        e.preventDefault()
+        setLeaving(true)
+      }}
+    >
+      <p id="crowd-intro-title" className="crowd-intro-title">
+        <span>{INTRO.question}</span>
+        <strong>{INTRO.answer}</strong>
+      </p>
+      <button type="button" className="crowd-intro-skip" onClick={() => setLeaving(true)}>
+        {INTRO.skip} →
+      </button>
+      <canvas ref={canvas} aria-hidden />
+      <p className="crowd-intro-credit">
+        Crowd animation:{' '}
+        <a href="https://skiper-ui.com" target="_blank" rel="noopener noreferrer">
+          Skiper UI
+        </a>{' '}
+        · Art: Open Peeps
+      </p>
+    </dialog>
+  )
+}
