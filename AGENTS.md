@@ -36,7 +36,7 @@ Map of Aman Raj's (Aman-0402) freelance portfolio: what exists, where it lives a
 | `/services` | `pages/Services.tsx` | `FloatHero` + `TabExplorer` + `Packages` + `Extras` (price plans and add-on services, `content/packages.ts`) + `ProcessTimeline` + `CtaPanel`, data from `content/services.ts` |
 | `/training` | `pages/Training.tsx` | Same pieces plus stats and a "trained at" marquee, data from `content/training.ts` |
 | `/about` | `pages/About.tsx` | Portrait hero (no 3D, image never cropped), stat cards (`CountUp`), `Journey` (experience), skill cards, education and certifications, `CtaPanel` |
-| `/contact` | `pages/Contact.tsx` | `PlaneScene` (paper plane chasing the cursor), live IST clock (`localTime.ts`), reason cards, brief form that opens a mailto (`mailto.ts`) |
+| `/contact` | `pages/Contact.tsx` | `PlaneScene` (paper plane chasing the cursor), live IST clock (`localTime.ts`), `EnquiryForm` (questions per service from `content/enquiry.ts`, message built in `enquiry.ts`, sent by WhatsApp, `mailto.ts` or copy) |
 | other | `pages/NotFound.tsx` | |
 
 Every page except Home is `React.lazy` in `App.tsx`. Once the first page loads, `usePrefetchPages` fetches the others while the browser is idle.

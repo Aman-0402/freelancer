@@ -2204,7 +2204,7 @@ a {
     animation: none;
   }
 }
-/* Contact: brief form + direct email */
+/* Contact: enquiry questions + direct email */
 .contact-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
@@ -2305,8 +2305,34 @@ a {
   opacity: 0;
   pointer-events: none;
 }
-.brief .btn {
-  justify-self: start;
+.brief-preview {
+  padding: 1rem 1.1rem;
+  border-radius: 14px;
+  border: 1px dashed var(--card-border);
+  background: var(--glass);
+}
+.brief-preview p {
+  margin: 0 0 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.brief-preview pre {
+  margin: 0;
+  font: inherit;
+  font-size: 0.92rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.brief-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.brief-actions button {
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
 }
 .brief-note {
   margin: -0.4rem 0 0;
@@ -4612,87 +4638,8 @@ a {
 .contact-quick a {
   pointer-events: auto;
 }
-.reason-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.2rem;
-  margin-top: 1.8rem;
-}
-.card.reason-card {
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.5rem;
-  padding: 1.8rem;
-  font: inherit;
-  color: inherit;
-  text-align: left;
-  cursor: pointer;
-  transition-delay: calc(var(--n) * 0.07s);
-}
-.card.reason-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, color-mix(in oklab, var(--a1), transparent 82%), color-mix(in oklab, var(--a2), transparent 92%));
-  opacity: 0;
-  transition: opacity 0.35s ease;
-  pointer-events: none;
-}
-.card.reason-card:hover::before,
-.card.reason-card.is-on::before {
-  opacity: 1;
-}
-.card.reason-card.is-on {
-  border-color: color-mix(in oklab, var(--a1), transparent 30%);
-  box-shadow: 0 18px 50px -24px var(--a1);
-}
-.card.reason-card:focus-visible {
-  outline: 2px solid var(--a1);
-  outline-offset: 3px;
-}
-.reason-card > * {
-  position: relative;
-}
-.reason-icon {
-  display: grid;
-  place-items: center;
-  width: 3rem;
-  height: 3rem;
-  margin-bottom: 0.4rem;
-  border-radius: 16px;
-  color: #fff;
-  font-size: 1.3rem;
-  background: linear-gradient(135deg, var(--a1), var(--a2));
-  box-shadow: 0 12px 30px -12px var(--a1);
-  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-.reason-card:hover .reason-icon {
-  transform: rotate(-8deg) scale(1.1);
-}
-.reason-card h3 {
-  margin: 0;
-}
-.reason-card p {
-  margin: 0;
-  color: var(--ink-soft);
-}
-.reason-go {
-  margin-top: auto;
-  padding-top: 0.8rem;
-  font-weight: 700;
-  font-size: 0.9rem;
-  color: var(--a2);
-}
 #brief {
   scroll-margin-top: 6rem;
-}
-@media (max-width: 900px) {
-  .reason-grid {
-    grid-template-columns: 1fr;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .contact-status.is-awake .contact-dot {

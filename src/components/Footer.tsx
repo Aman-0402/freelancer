@@ -19,8 +19,6 @@ export function Footer() {
           </Link>
           <p>
             {PROFILE.title}.
-            <br />
-            {PROFILE.location}.
           </p>
           <a className="footer-mail" href={`mailto:${PROFILE.email}`}>
             {PROFILE.email}
@@ -67,7 +65,7 @@ export function Footer() {
           <a href={PROFILE.links.github} target="_blank" rel="noopener noreferrer" className="footer-handle">
             @Aman-0402
           </a>{' '}
-          · Freelance developer & AI trainer, Vadodara
+          · Freelance developer & AI trainer
         </span>
         <button type="button" className="footer-top" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
           Back to top ↑
