@@ -6,6 +6,7 @@ import { ScrollTour } from '../components/ScrollTour'
 import { SplitTitle } from '../components/SplitTitle'
 import { TechChips } from '../components/TechChips'
 import { findProject, PROJECTS } from '../content/projects'
+import { showcase } from '../workFilters'
 import { usePageMeta } from '../usePageMeta'
 import NotFound from './NotFound'
 
@@ -16,8 +17,11 @@ export default function ProjectDetail({ slug }: { slug: string }) {
   usePageMeta(project?.title, project?.blurb)
   if (!project) return <NotFound />
 
-  const i = PROJECTS.indexOf(project)
-  const next = PROJECTS[(i + 1) % PROJECTS.length]
+  // Step through what the work page lists; an unlisted (unfinished) project steps through everything.
+  const listed = showcase(PROJECTS)
+  const list = listed.includes(project) ? listed : PROJECTS
+  const i = list.indexOf(project)
+  const next = list[(i + 1) % list.length]
   const accent = { '--a1': project.accent[0], '--a2': project.accent[1] } as CSSProperties
 
   return (
@@ -32,7 +36,7 @@ export default function ProjectDetail({ slug }: { slug: string }) {
         <div className="case-hero-inner">
           <p className="case-kicker reveal">
             <span>
-              Project {pad(i + 1)} / {pad(PROJECTS.length)}
+              Project {pad(i + 1)} / {pad(list.length)}
             </span>
             <span className="case-kicker-dot" aria-hidden />
             <span>{project.tag}</span>

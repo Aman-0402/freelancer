@@ -54,7 +54,7 @@ export default function Home() {
           <div className="section-head">
             <h2 className="reveal">Products I’ve shipped</h2>
             <Link href="/work" className="text-link reveal">
-              All {PROJECTS.length} projects →
+              All {PROJECTS.filter((p) => p.live).length} projects →
             </Link>
           </div>
           <div className="cards home-products">

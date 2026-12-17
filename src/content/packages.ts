@@ -113,6 +113,9 @@ export const rupees = (n: number) => `₹${n.toLocaleString('en-IN')}`
 
 export const STARTING_PRICE = rupees(Math.min(...PACKAGES.map((p) => p.price)))
 
+/** Shown under the name on the home page's first screen (also in vite.config.ts). */
+export const HERO_OFFER = `Business websites from ${STARTING_PRICE}`
+
 export interface Extra {
   name: string
   /** Starting price in rupees. */

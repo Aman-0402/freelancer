@@ -29,7 +29,16 @@ export default function Services() {
 
   return (
     <div className="work-page">
-      <FloatHero title="How I can" accent="help" sub="Build your product, level up your team, or both." items={HERO} onPick={pick} />
+      <FloatHero
+        title="How I can"
+        accent="help"
+        sub={`Business websites from ${STARTING_PRICE}, SaaS products and training.`}
+        items={HERO}
+        onPick={pick}
+      />
+      <WhyWebsite />
+      <Packages />
+      <Extras />
       <TabExplorer
         items={TABS}
         active={active}
@@ -42,9 +51,6 @@ export default function Services() {
           cta: (s) => `Talk about ${s.short.toLowerCase()} →`,
         }}
       />
-      <WhyWebsite />
-      <Packages />
-      <Extras />
       <ProcessTimeline steps={STEPS} />
       <CtaPanel
         eyebrow="Not sure yet?"

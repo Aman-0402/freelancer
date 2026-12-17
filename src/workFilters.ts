@@ -11,7 +11,6 @@ const tagHas = (p: Project, re: RegExp) => re.test(p.tag)
 
 export const WORK_FILTERS: WorkFilter[] = [
   { id: 'all', label: 'All', match: () => true },
-  { id: 'live', label: 'Live', match: (p) => Boolean(p.live) },
   { id: 'platforms', label: 'SaaS & platforms', match: (p) => tagHas(p, /SaaS|Marketplace|platform/i) },
   { id: 'client', label: 'Client sites', match: (p) => !tagHas(p, /Demo/i) && tagHas(p, /Business website|E-commerce|Restaurant/i) },
   { id: 'demos', label: 'Demo sites', match: (p) => tagHas(p, /Demo/i) },
@@ -22,6 +21,12 @@ export const WORK_FILTERS: WorkFilter[] = [
 export function filterProjects(projects: Project[], id: string): Project[] {
   const f = WORK_FILTERS.find((x) => x.id === id) ?? WORK_FILTERS[0]
   return projects.filter(f.match)
+}
+
+/** What the work page lists: live sites only, client sites first, then demos, then the rest. */
+export function showcase(projects: Project[]): Project[] {
+  const rank = (p: Project) => (filterProjects([p], 'client').length ? 0 : filterProjects([p], 'demos').length ? 1 : 2)
+  return projects.filter((p) => p.live).sort((a, b) => rank(a) - rank(b))
 }
 
 /** Headline numbers for the work page. */

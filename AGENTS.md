@@ -30,10 +30,10 @@ Map of Aman Raj's (Aman-0402) freelance portfolio: what exists, where it lives a
 
 | Route | Page | Built from |
 |---|---|---|
-| `/` | `pages/Home.tsx` | Menu shows from the first screen. `Hero` (3D garden, name/role/scroll caption, duplicated in `vite.config.ts`) → `NeedStatement` ("Need a Website?/Trainer?/Developer?" particle slide with a button and dots per word) → deck of `Intro` (HoloCard ID card), `HomeServices`, 4 live `ProjectCard`s, `CtaPanel` |
-| `/work` | `pages/Work.tsx` | `WorkHero` (3D floating screens, `work/WorkScene.tsx`), filters (`workFilters.ts`), `WorkCard` grid. The first card is featured. |
+| `/` | `pages/Home.tsx` | Menu shows from the first screen. `Hero` (3D garden, name/role/offer/scroll caption, duplicated in `vite.config.ts`) → `NeedStatement` ("Need a Website?/Trainer?/Developer?" particle slide with a button and dots per word) → deck of `Intro` (HoloCard ID card), `HomeServices`, 4 live `ProjectCard`s, `CtaPanel` |
+| `/work` | `pages/Work.tsx` | `WorkHero` (3D floating screens, `work/WorkScene.tsx`), filters (`workFilters.ts`), `WorkCard` grid. Lists live projects only (`showcase`: client sites, then demos, then the rest), 6 at a time with Show more. The first card is featured. |
 | `/work/:slug` | `pages/ProjectDetail.tsx` | Case study: `ScrollTour` (pinned scroll through the full-page capture, `tour.ts`), `RealView` (desktop/mobile switch), `TechChips` |
-| `/services` | `pages/Services.tsx` | `FloatHero` + `TabExplorer` + `WhyWebsite` (our `VideoPlayer`; one video per client type from `content/video.ts` `VIDEOS`; hidden while empty) + `Packages` + `Extras` (price plans and add-on services, `content/packages.ts`) + `ProcessTimeline` + `CtaPanel`, data from `content/services.ts` |
+| `/services` | `pages/Services.tsx` | `FloatHero` + `WhyWebsite` (our `VideoPlayer`; one video per client type from `content/video.ts` `VIDEOS`; hidden while empty) + `Packages` + `Extras` (price plans and add-on services, `content/packages.ts`; plans come first on purpose) + `TabExplorer` + `ProcessTimeline` + `CtaPanel`, data from `content/services.ts` |
 | `/training` | `pages/Training.tsx` | Same pieces plus stats and a "trained at" marquee, data from `content/training.ts` |
 | `/about` | `pages/About.tsx` | Portrait hero (no 3D, image never cropped), stat cards (`CountUp`), `Journey` (experience), skill cards, education and certifications, `CtaPanel` |
 | `/videos` | `pages/Videos.tsx` | A card per entry in `content/video.ts` `VIDEOS`; "Coming soon" card while the list is empty |

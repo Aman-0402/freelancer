@@ -1,5 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
+import { Link } from 'wouter'
 import { asset } from '../asset'
+import { HERO_OFFER } from '../content/packages'
 import { PROFILE } from '../content/profile'
 import { useIntroDone } from '../introDone'
 import { useTheme } from '../theme'
@@ -55,6 +57,9 @@ export function Hero() {
       <div className="hero-caption">
         <p className="hero-name">{PROFILE.name}</p>
         <p className="hero-role">{PROFILE.title}</p>
+        <Link className="hero-offer" href="/services#packages">
+          {HERO_OFFER} →
+        </Link>
         <a className="hero-scroll" href="#help">
           Scroll to explore
         </a>

@@ -381,6 +381,19 @@ a {
   font-size: clamp(0.95rem, 1.4vw, 1.15rem);
   font-weight: 500;
 }
+.hero-offer {
+  margin-top: 0.5rem;
+  padding: 0.6rem 1.3rem;
+  border-radius: 999px;
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+  font-size: clamp(0.9rem, 1.2vw, 1.05rem);
+  font-weight: 700;
+  text-decoration: none;
+  text-shadow: none;
+  box-shadow: 0 10px 30px -10px #000a;
+  pointer-events: auto;
+}
 .hero-scroll {
   display: flex;
   flex-direction: column;
@@ -5527,5 +5540,9 @@ html.intro-pending body::before {
   margin: 0;
 }
 .videos-plans {
+  text-align: center;
+}
+.work-more {
+  margin-top: 2rem;
   text-align: center;
 }

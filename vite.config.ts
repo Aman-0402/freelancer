@@ -1,6 +1,7 @@
 import { defineConfig, type Plugin } from 'vitest/config'
 import type { Rollup } from 'vite'
 import react from '@vitejs/plugin-react'
+import { HERO_OFFER } from './src/content/packages'
 import { PROFILE } from './src/content/profile'
 import { headTags, llmsTxt, noscriptHtml, pageMeta, PAGES, ROBOTS, sitemap, type PageMeta } from './src/seo'
 
@@ -110,6 +111,7 @@ function seoPages(): Plugin {
         `<source media="(max-aspect-ratio: 3/4)" srcset="${still('dark', 'tall')}" />` +
         `<img src="${still('dark', 'wide')}" alt="" decoding="async" fetchpriority="high" /></picture>` +
         `<div class="hero-caption"><p class="hero-name">${PROFILE.name}</p><p class="hero-role">${PROFILE.title.replace('&', '&amp;')}</p>` +
+        `<a class="hero-offer" href="${base}services/#packages">${HERO_OFFER} →</a>` +
         `<a class="hero-scroll" href="#help">Scroll to explore</a></div></section></div>`
       index.source = withPreloads(html, '/').replace('<div id="root"></div>', homeHero)
       for (const page of PAGES) {

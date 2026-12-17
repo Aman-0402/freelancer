@@ -45,7 +45,7 @@ export const PAGES: PageMeta[] = [
   { path: '/', title: HOME_TITLE, description: HOME_DESCRIPTION },
   {
     path: '/work',
-    title: `Work — ${PROJECTS.length} products by Aman Raj (Aman-0402)`,
+    title: `Work — ${PROJECTS.filter((p) => p.live).length} products by Aman Raj (Aman-0402)`,
     description:
       'Live SaaS platforms, e-commerce stores, EdTech portals and client websites built by freelance developer Aman Raj (Aman-0402): Django, React, three.js and AI.',
   },
