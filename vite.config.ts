@@ -39,6 +39,7 @@ const ROUTE_MODULE = (path: string) =>
           '/work': '/pages/Work.tsx',
           '/services': '/pages/Services.tsx',
           '/training': '/pages/Training.tsx',
+          '/videos': '/pages/Videos.tsx',
           '/contact': '/pages/Contact.tsx',
         } as Record<string, string>
       )[path]

@@ -3,6 +3,7 @@
 // browser (tags kept in step while navigating).
 import { PROFILE } from './content/profile'
 import { PROJECTS } from './content/projects'
+import { VIDEOS } from './content/video'
 
 export const SITE_URL = 'https://aman-0402.github.io/freelancer'
 export const SITE_NAME = 'Aman Raj (Aman-0402)'
@@ -61,6 +62,16 @@ export const PAGES: PageMeta[] = [
     description:
       'Hands-on programs in full stack, Generative AI, Python & ML and cloud by Aman Raj (Aman-0402): 2500+ students trained, 4.8/5 average rating, for universities and teams.',
   },
+  // Listed for search only once there is something to watch.
+  ...(VIDEOS.length
+    ? [
+        {
+          path: '/videos',
+          title: 'Why your business needs a website — videos | Aman Raj',
+          description: 'Short videos showing shops, clinics and other businesses what a website does for them, by Aman Raj (Aman-0402).',
+        },
+      ]
+    : []),
   {
     path: '/about',
     title: 'About Aman Raj (Aman-0402) — Full-Stack Developer & AI Trainer',
@@ -102,7 +113,17 @@ const PERSON = {
   telephone: PROFILE.phone.tel,
   address: ADDRESS,
   sameAs: [PROFILE.links.github, PROFILE.links.linkedin, PROFILE.links.leetcode].filter(Boolean),
-  knowsAbout: ['Django', 'React', 'SaaS development', 'Generative AI', 'LLM integration', 'Python', 'Machine learning', 'AWS', 'Technical training'],
+  knowsAbout: [
+    'Django',
+    'React',
+    'SaaS development',
+    'Generative AI',
+    'LLM integration',
+    'Python',
+    'Machine learning',
+    'AWS',
+    'Technical training',
+  ],
 }
 
 const BUSINESS = {
@@ -213,7 +234,9 @@ Sitemap: ${SITE_URL}/sitemap.xml
 
 /** A plain-text summary for AI assistants and answer engines (llms.txt). */
 export function llmsTxt(): string {
-  const projects = PROJECTS.map((p) => `- [${p.title}](${canonical(`/work/${p.slug}`)}): ${p.tag}. ${p.blurb}${p.live ? ` Live: ${p.live}` : ''}`)
+  const projects = PROJECTS.map(
+    (p) => `- [${p.title}](${canonical(`/work/${p.slug}`)}): ${p.tag}. ${p.blurb}${p.live ? ` Live: ${p.live}` : ''}`,
+  )
   return `# Aman Raj (Aman-0402)
 
 > ${HOME_DESCRIPTION}

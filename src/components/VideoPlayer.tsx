@@ -46,12 +46,16 @@ export function VideoPlayer({ src, poster, title }: { src: string; poster?: stri
         ref={video}
         src={src}
         poster={poster || undefined}
-        preload={poster ? 'none' : 'metadata'}
+        preload="none"
         playsInline
         muted={muted}
         aria-label={title}
         onClick={toggle}
-        onPlay={() => setPlaying(true)}
+        onPlay={(e) => {
+          setPlaying(true)
+          // One voice at a time.
+          document.querySelectorAll('video').forEach((v) => v !== e.currentTarget && v.pause())
+        }}
         onPause={() => setPlaying(false)}
         onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
         onDurationChange={(e) => setLength(e.currentTarget.duration)}

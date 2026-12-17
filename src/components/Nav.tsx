@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'wouter'
+import { VIDEOS } from '../content/video'
 import { useTheme } from '../theme'
 
 export const NAV_LINKS = [
   { href: '/work', label: 'Work' },
   { href: '/services', label: 'Services' },
   { href: '/training', label: 'Training' },
+  // No link to an empty page: it appears with the first video (and always on the dev server).
+  ...(VIDEOS.length || import.meta.env?.DEV ? [{ href: '/videos', label: 'Videos' }] : []),
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
 ]
@@ -23,13 +26,7 @@ export function Nav() {
         AR
       </Link>
       <div className="nav-right">
-        <button
-          type="button"
-          className="menu-toggle"
-          aria-expanded={open}
-          aria-controls="main-menu"
-          onClick={() => setOpen((o) => !o)}
-        >
+        <button type="button" className="menu-toggle" aria-expanded={open} aria-controls="main-menu" onClick={() => setOpen((o) => !o)}>
           <span className="sr-only">{open ? 'Close menu' : 'Open menu'}</span>
           <span className="menu-bars" aria-hidden />
         </button>

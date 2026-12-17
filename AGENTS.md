@@ -33,9 +33,10 @@ Map of Aman Raj's (Aman-0402) freelance portfolio: what exists, where it lives a
 | `/` | `pages/Home.tsx` | Menu shows from the first screen. `Hero` (3D garden, name/role/scroll caption, duplicated in `vite.config.ts`) → `NeedStatement` ("Need a Website?/Trainer?/Developer?" particle slide with a button and dots per word) → deck of `Intro` (HoloCard ID card), `HomeServices`, 4 live `ProjectCard`s, `CtaPanel` |
 | `/work` | `pages/Work.tsx` | `WorkHero` (3D floating screens, `work/WorkScene.tsx`), filters (`workFilters.ts`), `WorkCard` grid. The first card is featured. |
 | `/work/:slug` | `pages/ProjectDetail.tsx` | Case study: `ScrollTour` (pinned scroll through the full-page capture, `tour.ts`), `RealView` (desktop/mobile switch), `TechChips` |
-| `/services` | `pages/Services.tsx` | `FloatHero` + `TabExplorer` + `WhyWebsite` (our `VideoPlayer`; hidden until `content/video.ts` has a `src`) + `Packages` + `Extras` (price plans and add-on services, `content/packages.ts`) + `ProcessTimeline` + `CtaPanel`, data from `content/services.ts` |
+| `/services` | `pages/Services.tsx` | `FloatHero` + `TabExplorer` + `WhyWebsite` (our `VideoPlayer`; one video per client type from `content/video.ts` `VIDEOS`; hidden while empty) + `Packages` + `Extras` (price plans and add-on services, `content/packages.ts`) + `ProcessTimeline` + `CtaPanel`, data from `content/services.ts` |
 | `/training` | `pages/Training.tsx` | Same pieces plus stats and a "trained at" marquee, data from `content/training.ts` |
 | `/about` | `pages/About.tsx` | Portrait hero (no 3D, image never cropped), stat cards (`CountUp`), `Journey` (experience), skill cards, education and certifications, `CtaPanel` |
+| `/videos` | `pages/Videos.tsx` | A card per entry in `content/video.ts` `VIDEOS`; nav link and SEO entry appear only when there is at least one |
 | `/contact` | `pages/Contact.tsx` | `PlaneScene` (paper plane chasing the cursor), live IST clock (`localTime.ts`), `EnquiryForm` (questions per service from `content/enquiry.ts`, message built in `enquiry.ts`, sent by WhatsApp, `mailto.ts` or copy) |
 | other | `pages/NotFound.tsx` | |
 

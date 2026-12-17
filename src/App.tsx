@@ -12,6 +12,7 @@ const PAGES = {
   ProjectDetail: () => import('./pages/ProjectDetail'),
   Services: () => import('./pages/Services'),
   Training: () => import('./pages/Training'),
+  Videos: () => import('./pages/Videos'),
   Work: () => import('./pages/Work'),
 }
 const About = lazy(PAGES.About)
@@ -20,6 +21,7 @@ const NotFound = lazy(() => import('./pages/NotFound'))
 const ProjectDetail = lazy(PAGES.ProjectDetail)
 const Services = lazy(PAGES.Services)
 const Training = lazy(PAGES.Training)
+const Videos = lazy(PAGES.Videos)
 const Work = lazy(PAGES.Work)
 
 /** Once the first page has loaded and the browser is idle, fetch the other pages' code so links open instantly. Skipped on data saver. */
@@ -72,6 +74,7 @@ export default function App() {
             <Route path="/work/:slug">{(params) => <ProjectDetail slug={params.slug} />}</Route>
             <Route path="/services" component={Services} />
             <Route path="/training" component={Training} />
+            <Route path="/videos" component={Videos} />
             <Route path="/about" component={About} />
             <Route path="/contact" component={Contact} />
             <Route component={NotFound} />

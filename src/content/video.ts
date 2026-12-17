@@ -1,19 +1,26 @@
-// The "why your business needs a website" video on /services.
-// To publish it: put the file in public/videos/ and set `src` below, for example
-// src: asset('/videos/why-website.mp4'), with `import { asset } from '../asset'`.
-// While `src` is empty, visitors don't see the section (the dev server shows a placeholder).
+// The "why your business needs a website" videos on /services, one per kind of client.
+// To publish one: put the file in public/videos/ and add an entry to VIDEOS, for example
+//   { label: 'Clinics', src: asset('/videos/clinic.mp4'), poster: asset('/videos/clinic.webp') },
+// with `import { asset } from '../asset'` at the top. With one entry there are no buttons;
+// with more, visitors pick their kind of business. While the list is empty, visitors don't
+// see the section (the dev server shows a placeholder).
 
 export interface Video {
+  /** The kind of client it speaks to, shown on its button. */
+  label: string
   src: string
   /** A still shown before playing (optional, but it saves loading the video). */
-  poster: string
+  poster?: string
+  /** Points beside this video; the general ones below are used if left out. */
+  points?: string[]
 }
 
-export const VIDEO: Video = { src: '', poster: '' }
+export const VIDEOS: Video[] = []
 
 export const WHY = {
   eyebrow: 'Watch first',
   heading: 'Why your business needs a website',
+  pick: 'What is your business?',
   points: [
     'Customers search on Google before they visit. Can they find you?',
     'A website shows your work, prices and location, day and night.',
