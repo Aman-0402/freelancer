@@ -8,7 +8,7 @@ import { crowdSize, newWalker, type Walker, walkerAt } from '../intro/walk'
 const COLS = 15
 const ROWS = 7
 /** It waits for the Enter button; after this long it enters by itself. */
-const SHOW_MS = 20_000
+const SHOW_MS = 10_000
 /** Sets the order in which things animate in. */
 const step = (n: number) => ({ '--n': n }) as CSSProperties
 
