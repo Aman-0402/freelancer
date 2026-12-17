@@ -7,8 +7,8 @@ import { crowdSize, newWalker, type Walker, walkerAt } from '../intro/walk'
 // Sprite sheet: Open Peeps (openpeeps.com), 15 people across and 7 down.
 const COLS = 15
 const ROWS = 7
-/** How long the crowd stays once it is on screen. */
-const SHOW_MS = 6000
+/** It waits for the Enter button; after this long it enters by itself. */
+const SHOW_MS = 20_000
 /** Sets the order in which things animate in. */
 const step = (n: number) => ({ '--n': n }) as CSSProperties
 
@@ -49,7 +49,7 @@ export function CrowdIntro() {
     let scale = 1
     let frame = 0
     let last = 0
-    let timer = window.setTimeout(() => setLeaving(true), 8000)
+    let timer = window.setTimeout(() => setLeaving(true), SHOW_MS)
     const sheet = new Image()
 
     const take = () => waiting.splice(Math.floor(Math.random() * waiting.length), 1)[0]
