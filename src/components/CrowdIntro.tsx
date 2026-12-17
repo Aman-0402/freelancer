@@ -10,7 +10,7 @@ const ROWS = 7
 const SHOW_MS = 3500
 
 /**
- * A white welcome screen with a walking crowd, shown once on the first visit to Home.
+ * A white welcome screen with a walking crowd, shown every time the site is opened on Home.
  * public/intro.js decides before first paint and sets `intro-pending` on <html>.
  */
 export function CrowdIntro() {
@@ -24,11 +24,6 @@ export function CrowdIntro() {
     const cv = canvas.current
     const ctx = cv?.getContext('2d')
     if (!open || !box || !cv || !ctx) return
-    try {
-      localStorage.setItem('intro-seen', '1')
-    } catch {
-      // Storage blocked: intro.js skips the intro in that case anyway.
-    }
     // A modal dialog keeps focus inside and the page behind inactive.
     if (!box.open) box.showModal()
     // Keep scrolling and arrow keys from moving the slides underneath.

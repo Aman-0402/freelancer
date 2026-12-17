@@ -5031,7 +5031,7 @@ a {
     radial-gradient(30% 30% at 60% 15%, rgba(255, 200, 150, 0.35), transparent);
 }
 
-/* ---------- First-visit intro: white screen with a walking crowd ---------- */
+/* ---------- Welcome intro: white screen with a walking crowd ---------- */
 /* public/intro.js adds the class before first paint. The fade-out is a safety net if the app never loads. */
 html.intro-pending body::before {
   content: '';
