@@ -7,7 +7,7 @@ import { crowdSize, newWalker, type Walker, walkerAt } from '../intro/walk'
 const COLS = 15
 const ROWS = 7
 /** How long the crowd stays once it is on screen. */
-const SHOW_MS = 3500
+const SHOW_MS = 6000
 
 /**
  * A white welcome screen with a walking crowd, shown every time the site is opened on Home.
