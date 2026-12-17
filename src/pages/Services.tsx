@@ -2,6 +2,7 @@ import { CtaPanel } from '../components/CtaPanel'
 import { Extras } from '../components/Extras'
 import { Packages } from '../components/Packages'
 import { STARTING_PRICE } from '../content/packages'
+import { WhyWebsite } from '../components/WhyWebsite'
 import { SERVICES } from '../content/services'
 import { FloatHero } from '../scene/FloatHero'
 import type { ModelKey } from '../scene/models'
@@ -41,6 +42,7 @@ export default function Services() {
           cta: (s) => `Talk about ${s.short.toLowerCase()} →`,
         }}
       />
+      <WhyWebsite />
       <Packages />
       <Extras />
       <ProcessTimeline steps={STEPS} />
