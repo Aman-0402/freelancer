@@ -55,7 +55,7 @@ export const EXPERIENCE: Role[] = [
   {
     title: 'Sr. IT Trainer',
     org: 'Ethnotech Academic Solutions',
-    place: 'Parul University, Vadodara',
+    place: 'Parul University',
     period: 'Jul 2025 – Jun 2026',
     points: [
       'Designed and delivered programs in HTML/CSS, JavaScript, Python, Django, Flask, Statistics, AWS and Cisco networking for 2000+ students.',
@@ -66,7 +66,7 @@ export const EXPERIENCE: Role[] = [
   {
     title: 'Technical Trainer',
     org: 'Anuratech Solutions',
-    place: 'Parul University, Vadodara',
+    place: 'Parul University',
     period: 'Apr 2025 – Jun 2025',
     points: [
       'Designed, deployed and maintained IT infrastructure for academic and training platforms.',

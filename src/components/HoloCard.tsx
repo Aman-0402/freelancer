@@ -56,7 +56,7 @@ export function HoloCard() {
               {photoFailed && <span className="holo-monogram">{PROFILE.initials}</span>}
               <span className="holo-top">
                 <span className="holo-chip" />
-                <span>Vadodara · IN</span>
+                <span>India</span>
               </span>
               <span className="holo-foil" />
               <span className="holo-glare" />
