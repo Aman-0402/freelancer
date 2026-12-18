@@ -3,6 +3,7 @@
 Map of Aman Raj's (Aman-0402) freelance portfolio: what exists, where it lives and the rules that keep it working. Read this file, then open only the files your task touches.
 
 - **Live:** https://aman-0402.github.io/freelancer/
+- **Readme:** `README.md` is public and short (pages, demo links, no build details). Keep it that way; build detail lives here.
 - **Branch:** `feat/garden-hero`. It is also the default branch. Every push builds and deploys through `.github/workflows/pages.yml` (`npm ci` → `vitest` → `build:pages`).
 - **Stack:** React 18, TypeScript, Vite 8, wouter (routing), three.js with @react-three/fiber, drei and postprocessing, simple-icons, vitest. No Tailwind and no CSS-in-JS: all styles live in one file, `src/styles/global.css`.
 
@@ -31,7 +32,7 @@ Map of Aman Raj's (Aman-0402) freelance portfolio: what exists, where it lives a
 | Route | Page | Built from |
 |---|---|---|
 | `/` | `pages/Home.tsx` | Menu shows from the first screen. `Hero` (3D garden, name/role/offer/scroll caption, duplicated in `vite.config.ts`) → `NeedStatement` ("Need a Website?/Trainer?/Developer?" particle slide with a button and dots per word) → deck of `Intro` (HoloCard ID card), `HomeServices`, 4 live `ProjectCard`s, `CtaPanel` |
-| `/work` | `pages/Work.tsx` | `WorkHero` (3D floating screens, `work/WorkScene.tsx`), filters (`workFilters.ts`), `WorkCard` grid. Lists live projects only (`showcase`: client sites, then demos, then the rest), 6 at a time with Show more. The first card is featured. |
+| `/work` | `pages/Work.tsx` | `WorkHero` (3D floating screens, `work/WorkScene.tsx`), filters (`workFilters.ts`), `WorkCard` grid. Lists live projects only (`showcase`: client sites, then the eleven demos, then the rest), 6 at a time with Show more. The first card is featured. |
 | `/work/:slug` | `pages/ProjectDetail.tsx` | Case study: `ScrollTour` (pinned scroll through the full-page capture, `tour.ts`), `RealView` (desktop/mobile switch), `TechChips` |
 | `/services` | `pages/Services.tsx` | `FloatHero` + `WhyWebsite` (our `VideoPlayer`; one video per client type from `content/video.ts` `VIDEOS`; hidden while empty) + `Packages` + `Extras` (price plans and add-on services, `content/packages.ts`; plans come first on purpose) + `TabExplorer` + `ProcessTimeline` + `CtaPanel`, data from `content/services.ts` |
 | `/training` | `pages/Training.tsx` | Same pieces plus stats and a "trained at" marquee, data from `content/training.ts` |
@@ -79,6 +80,29 @@ Every page except Home is `React.lazy` in `App.tsx`. Once the first page loads, 
 - `quality.ts` picks a device quality tier, and `dayCycle.ts` handles the light/dark palettes.
 - `store.ts` holds per-frame shared state.
 
+## Demo websites (separate repos)
+
+Eleven sample sites, each its own repo under `Aman-0402`, live at `https://aman-0402.github.io/<Name>/`, deployed by Pages on push to `main`. Each has `README.md` (public: what it is, live link, pages), `Agent.md` (rules, map, progress) and `CLAUDE.md`.
+
+| Demo | Business | Main page |
+|---|---|---|
+| Nikhaar | Salon | `services` |
+| FitAkhada | Gym | `membership` |
+| SafarSathi | Taxi | `rides` |
+| Aashiyana | Real estate | `properties` |
+| Rangrez | Boutique | `shop` |
+| SwaadGhar | Restaurant | `menu` |
+| PadhaiPoint | Coaching | `batches` |
+| AanganUtsav | Event decoration (hash routing) | halls, rooms, menu, plan |
+| CareUHere | Clinic (English and Hindi, no 3D) | services, doctors |
+| Chhapai | Print shop | `products` |
+| Kshan | Photo studio | `packages` |
+
+- **Stack (nine shared-layout sites):** React 19, TypeScript, Vite 8, Tailwind 4, Lenis, lazy three.js hero (desktop only). Pages: Home, main, About, Gallery, Contact, each its own HTML file.
+- **Work page entries:** `src/content/projects.ts` (`slug`, `preview.desktop`). Images: `public/images/work/<slug>-desktop.webp` and posters in `public/images/work/posters/<slug>.webp`. AanganUtsav poster is `aangan-utsav.webp`; its full-page image is `aanganutsav-desktop.webp`.
+- **Refreshing screenshots:** capture from the live URLs with Puppeteer (scripts in the scratch folder), then commit only when asked.
+- **Rules for every demo:** keep `noindex`; no real business names, prices or photos; no invented reviews; no online payment; CC0 or public-domain photos only (credits in `PHOTOS.md`); content width at most 1550px; no sideways scroll 320 to 2560px; commit and push after every change, no co-author.
+
 ## SEO and performance (`vite.config.ts` plus `src/seo.ts`)
 
 The `seoPages` plugin does the following at build time:
@@ -120,6 +144,7 @@ The `seoPages` plugin does the following at build time:
 
 ## History (newest first)
 
+- **Demo sites:** now eleven (added Chhapai print shop and Kshan photo studio); design polish pass on all; screenshots refreshed; READMEs added.
 - **Light theme:** calmer header wash; deeper gradients for accent words, stats, the experience counter and the footer name.
 - **Header 3D models:** rebuilt as animated glass-and-glow objects.
 - **Speed:**
