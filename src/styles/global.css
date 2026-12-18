@@ -2915,15 +2915,6 @@ a {
   text-transform: uppercase;
   color: var(--ink-soft);
 }
-.tour-percent {
-  min-width: 3.4em;
-  padding: 0.2rem 0.6rem;
-  border-radius: 999px;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink);
-  background: linear-gradient(135deg, color-mix(in oklab, var(--a1), transparent 60%), color-mix(in oklab, var(--a2), transparent 60%));
-}
 .tour-stage {
   width: min(1100px, 100%);
   perspective: 1600px;
@@ -2953,24 +2944,6 @@ a {
   width: 100%;
   height: auto;
   will-change: transform;
-}
-/* Progress rail along the right edge of the frame. */
-.tour-rail {
-  position: absolute;
-  top: 3.2rem;
-  bottom: 0.8rem;
-  right: -1.6rem;
-  width: 3px;
-  border-radius: 3px;
-  background: var(--card-border);
-  overflow: hidden;
-}
-.tour-rail > span {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, var(--a1), var(--a2));
-  transform: scaleY(0);
-  transform-origin: top;
 }
 /* Phone in front of the frame, scrolling with it. */
 .tour-phone {
@@ -3068,9 +3041,6 @@ a {
   .tour-phone {
     right: 0.5rem;
   }
-  .tour-rail {
-    right: -0.9rem;
-  }
 }
 @media (max-width: 760px) {
   .tour-sticky {
@@ -3079,8 +3049,7 @@ a {
   .tour-view {
     height: 56vh;
   }
-  .tour-phone,
-  .tour-rail {
+  .tour-phone {
     display: none;
   }
   /* One callout at a time, docked under the frame. */

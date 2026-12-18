@@ -21,8 +21,6 @@ export function ScrollTour({ project }: { project: Project }) {
   const shot = useRef<HTMLImageElement>(null)
   const phoneView = useRef<HTMLDivElement>(null)
   const phoneShot = useRef<HTMLImageElement>(null)
-  const rail = useRef<HTMLSpanElement>(null)
-  const percent = useRef<HTMLSpanElement>(null)
   const [active, setActive] = useState(-1)
   const [screens, setScreens] = useState(3)
   const [reduced] = useState(prefersReducedMotion)
@@ -59,8 +57,6 @@ export function ScrollTour({ project }: { project: Project }) {
       }
       glide(view.current, shot.current)
       glide(phoneView.current, phoneShot.current)
-      if (rail.current) rail.current.style.transform = `scaleY(${scroll})`
-      if (percent.current) percent.current.textContent = `${Math.round(scroll * 100)}%`
 
       const a = activeCallout(scroll, highlights.length)
       if (a !== last) {
@@ -105,9 +101,6 @@ export function ScrollTour({ project }: { project: Project }) {
       <div className="tour-sticky">
         <p className="tour-label">
           <span>Full-page tour · {project.live ? domainOf(project.live) : project.title}</span>
-          <span className="tour-percent" ref={percent} aria-hidden>
-            0%
-          </span>
         </p>
 
         <div className="tour-stage">
@@ -117,10 +110,6 @@ export function ScrollTour({ project }: { project: Project }) {
                 <img ref={shot} src={desktop} alt={`${project.title} home page, top to bottom`} onLoad={measure} decoding="async" />
               </div>
             </BrowserFrame>
-
-            <span className="tour-rail" aria-hidden>
-              <span ref={rail} />
-            </span>
 
             {mobile && (
               <div className="tour-phone" aria-hidden>
