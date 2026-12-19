@@ -94,7 +94,7 @@ Eleven sample sites, each its own repo under `Aman-0402`, live at `https://aman-
 | SwaadGhar (named "The Family Table") | Restaurant | `menu` |
 | PadhaiPoint | Coaching | `batches` |
 | AanganUtsav | Event decoration (hash routing) | halls, rooms, menu, plan |
-| CareUHere | Clinic (English and Hindi, no 3D) | services, doctors |
+| CareUHere | Clinic (English and Hindi, 3D clinic model) | services, doctors |
 | Chhapai | Print shop | `products` |
 | Kshan | Photo studio | `packages` |
 
@@ -144,6 +144,7 @@ The `seoPages` plugin does the following at build time:
 
 ## History (newest first)
 
+- **Demo upgrade (2026-12-20):** all eleven demos improved (3D scenes and intros that fit each business, the cursor glow removed, clean outline text); screenshots and blurbs refreshed. SafarSathi's pinned scroll story is flattened for the full-page capture, or it leaves a blank stretch.
 - **Demo sites:** now eleven (added Chhapai print shop and Kshan photo studio); design polish pass on all; screenshots refreshed; READMEs added.
 - **Light theme:** calmer header wash; deeper gradients for accent words, stats, the experience counter and the footer name.
 - **Header 3D models:** rebuilt as animated glass-and-glow objects.
