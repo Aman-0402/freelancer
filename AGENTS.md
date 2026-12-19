@@ -91,7 +91,7 @@ Eleven sample sites, each its own repo under `Aman-0402`, live at `https://aman-
 | SafarSathi | Taxi | `rides` |
 | Aashiyana | Real estate | `properties` |
 | Rangrez | Boutique | `shop` |
-| SwaadGhar | Restaurant | `menu` |
+| SwaadGhar (named "The Family Table") | Restaurant | `menu` |
 | PadhaiPoint | Coaching | `batches` |
 | AanganUtsav | Event decoration (hash routing) | halls, rooms, menu, plan |
 | CareUHere | Clinic (English and Hindi, no 3D) | services, doctors |
