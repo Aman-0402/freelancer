@@ -32,7 +32,7 @@ Map of Aman Raj's (Aman-0402) freelance portfolio: what exists, where it lives a
 | Route | Page | Built from |
 |---|---|---|
 | `/` | `pages/Home.tsx` | Menu shows from the first screen. `Hero` (3D garden, name/role/offer/scroll caption, duplicated in `vite.config.ts`) → `NeedStatement` ("Need a Website?/Trainer?/Developer?" particle slide with a button and dots per word) → deck of `Intro` (HoloCard ID card), `HomeServices`, 4 live `ProjectCard`s, `CtaPanel` |
-| `/work` | `pages/Work.tsx` | `WorkHero` (3D floating screens, `work/WorkScene.tsx`), filters (`workFilters.ts`), `WorkCard` grid. Lists live projects only (`showcase`: client sites, then the eleven demos, then the rest), 6 at a time with Show more. The first card is featured. |
+| `/work` | `pages/Work.tsx` | `WorkHero` (3D floating screens, `work/WorkScene.tsx`), filters (`workFilters.ts`), `WorkCard` grid. Lists live projects only (`showcase`: client sites, then the twelve demos, then the rest), 6 at a time with Show more. The first card is featured. |
 | `/work/:slug` | `pages/ProjectDetail.tsx` | Case study: `ScrollTour` (pinned scroll through the full-page capture, `tour.ts`), `RealView` (desktop/mobile switch), `TechChips` |
 | `/services` | `pages/Services.tsx` | `FloatHero` + `WhyWebsite` (our `VideoPlayer`; one video per client type from `content/video.ts` `VIDEOS`; hidden while empty) + `Packages` + `Extras` (price plans and add-on services, `content/packages.ts`; plans come first on purpose) + `TabExplorer` + `ProcessTimeline` + `CtaPanel`, data from `content/services.ts` |
 | `/training` | `pages/Training.tsx` | Same pieces plus stats and a "trained at" marquee, data from `content/training.ts` |
@@ -82,7 +82,7 @@ Every page except Home is `React.lazy` in `App.tsx`. Once the first page loads, 
 
 ## Demo websites (separate repos)
 
-Eleven sample sites, each its own repo under `Aman-0402`, live at `https://aman-0402.github.io/<Name>/`, deployed by Pages on push to `main`. Each has `README.md` (public: what it is, live link, pages), `Agent.md` (rules, map, progress) and `CLAUDE.md`.
+Twelve sample sites, each its own repo under `Aman-0402`, live at `https://aman-0402.github.io/<Name>/`, deployed by Pages on push to `main`. Each has `README.md` (public: what it is, live link, pages), `Agent.md` (rules, map, progress) and `CLAUDE.md`.
 
 | Demo | Business | Main page |
 |---|---|---|
@@ -97,6 +97,7 @@ Eleven sample sites, each its own repo under `Aman-0402`, live at `https://aman-
 | CareUHere | Clinic (English and Hindi, 3D clinic model) | services, doctors |
 | Chhapai | Print shop | `products` |
 | Kshan | Photo studio | `packages` |
+| SaatPhere | Wedding planner | `plan` |
 
 - **Stack (nine shared-layout sites):** React 19, TypeScript, Vite 8, Tailwind 4, Lenis, lazy three.js hero (desktop only). Pages: Home, main, About, Gallery, Contact, each its own HTML file.
 - **Work page entries:** `src/content/projects.ts` (`slug`, `preview.desktop`). Images: `public/images/work/<slug>-desktop.webp` and posters in `public/images/work/posters/<slug>.webp`. AanganUtsav poster is `aangan-utsav.webp`; its full-page image is `aanganutsav-desktop.webp`.
@@ -144,6 +145,7 @@ The `seoPages` plugin does the following at build time:
 
 ## History (newest first)
 
+- **SaatPhere (2026-12-20):** twelfth demo, a wedding planner: five functions in 3D, budget and day planner, garland intro. Its pictures are rendered from its own scenes.
 - **Demo upgrade (2026-12-20):** all eleven demos improved (3D scenes and intros that fit each business, the cursor glow removed, clean outline text); screenshots and blurbs refreshed. SafarSathi's pinned scroll story is flattened for the full-page capture, or it leaves a blank stretch.
 - **Demo sites:** now eleven (added Chhapai print shop and Kshan photo studio); design polish pass on all; screenshots refreshed; READMEs added.
 - **Light theme:** calmer header wash; deeper gradients for accent words, stats, the experience counter and the footer name.

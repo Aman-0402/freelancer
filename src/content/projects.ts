@@ -384,6 +384,25 @@ export const PROJECTS: Project[] = [
     preview: { desktop: asset('/images/work/kshan-desktop.webp') },
   },
   {
+    slug: 'saatphere',
+    title: 'SaatPhere',
+    tag: 'Wedding planner website · Demo',
+    blurb:
+      'Demo website for a wedding planner: see mehendi to reception in 3D, plan the budget and days, and send the plan on WhatsApp.',
+    live: 'https://aman-0402.github.io/SaatPhere/',
+    github: 'https://github.com/Aman-0402/SaatPhere',
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Three.js', 'Vite', 'GitHub Pages'],
+    highlights: [
+      'Five wedding functions built in 3D: change the colour theme and drag to turn each one.',
+      'Pick functions, guests and style and see the budget, the day-by-day plan and a date for each job.',
+      'A garland intro, and the whole plan sent to the planner in one WhatsApp message.',
+      'Sample prices. No payments and nothing stored.',
+    ],
+    accent: ['#591230', '#f2c66d'],
+    embed: true,
+    preview: { desktop: asset('/images/work/saatphere-desktop.webp') },
+  },
+  {
     slug: 'ai-world',
     title: 'AI in Business',
     tag: 'EdTech · Learning portal',
