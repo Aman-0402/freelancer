@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { PROJECTS } from './content/projects'
-import { filterProjects, posterOf, showcase, WORK_FILTERS, workStats } from './workFilters'
+import { filterProjects, FIRST_PAGE, isWideCard, MORE_PAGE, posterOf, readReturn, showcase, WORK_FILTERS, workStats } from './workFilters'
 
 describe('filterProjects', () => {
   it('keeps demo sites out of client sites', () => {
@@ -56,5 +56,25 @@ describe('posterOf', () => {
       const poster = posterOf(p)
       if (poster) expect(POSTERS, poster).toContain(`/public${poster}`)
     }
+  })
+})
+
+describe('work grid', () => {
+  it('shows an odd number of cards at each step', () => {
+    for (let step = 0; step < 4; step++) expect((FIRST_PAGE + step * MORE_PAGE) % 2).toBe(1)
+  })
+
+  it('never leaves a card alone in a two-column row', () => {
+    for (let count = 1; count <= 40; count++) {
+      const cells = Array.from({ length: count }, (_, i) => (isWideCard(i, count) ? 2 : 1))
+      expect(cells.reduce((a, b) => a + b, 0) % 2, `${count} cards`).toBe(0)
+    }
+  })
+})
+
+describe('readReturn', () => {
+  it('reads a saved view and ignores anything else', () => {
+    expect(readReturn('{"filter":"demos","limit":13,"y":900}')).toEqual({ filter: 'demos', limit: 13, y: 900 })
+    for (const bad of [null, '', 'x', '{}', '{"filter":"nope","limit":7,"y":0}']) expect(readReturn(bad)).toBeNull()
   })
 })

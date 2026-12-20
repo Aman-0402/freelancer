@@ -42,3 +42,26 @@ export function workStats(projects: Project[]) {
 export function posterOf(p: Project): string | null {
   return p.preview ? asset(`/images/work/posters/${p.slug}.webp`) : null
 }
+
+/** Cards shown before "Show more", and added by each press. An odd first page fills the two-column grid under the big card. */
+export const FIRST_PAGE = 7
+export const MORE_PAGE = 6
+
+/** Which cards span both columns: the first, and the last when it would otherwise sit alone in its row. */
+export function isWideCard(index: number, count: number): boolean {
+  return count !== 2 && (index === 0 || (index === count - 1 && count % 2 === 0))
+}
+
+/** What the visitor was looking at when they opened a project, so coming back returns them there. */
+export const RETURN_KEY = 'work-return'
+export type WorkReturn = { filter: string; limit: number; y: number }
+
+export function readReturn(saved: string | null): WorkReturn | null {
+  try {
+    const v = JSON.parse(saved ?? 'null')
+    const ok = WORK_FILTERS.some((f) => f.id === v?.filter) && Number.isFinite(v.limit) && Number.isFinite(v.y)
+    return ok ? v : null
+  } catch {
+    return null
+  }
+}

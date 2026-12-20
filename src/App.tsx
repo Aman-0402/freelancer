@@ -4,6 +4,7 @@ import { CrowdIntro } from './components/CrowdIntro'
 import { Footer } from './components/Footer'
 import { Nav } from './components/Nav'
 import Home from './pages/Home'
+import { RETURN_KEY } from './workFilters'
 
 // Home ships in the main bundle; every other page loads when first visited.
 const PAGES = {
@@ -57,6 +58,8 @@ export default function App() {
 
   useEffect(() => {
     window.scrollTo(0, 0)
+    // Leaving the work pages forgets the chosen filter.
+    if (!location.startsWith('/work')) sessionStorage.removeItem(RETURN_KEY)
   }, [location])
 
   return (
