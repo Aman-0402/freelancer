@@ -47,8 +47,9 @@ export function ScrollTour({ project }: { project: Project }) {
         tilt.current.style.transform =
           `translateY(${(1 - enter) * 14}vh) rotateX(${(1 - enter) * 34}deg) ` +
           `rotateY(${sway * -7}deg) scale(${0.7 + 0.3 * enter})`
-        tilt.current.style.opacity = String(0.35 + 0.65 * enter)
       }
+      // Only the page inside fades in, so the address bar's text stays readable.
+      if (view.current) view.current.style.opacity = String(0.35 + 0.65 * enter)
       // Glide each capture by the part of it that does not fit in its window.
       const glide = (win: HTMLElement | null, img: HTMLImageElement | null) => {
         if (!win || !img) return

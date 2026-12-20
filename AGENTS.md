@@ -13,7 +13,7 @@ Map of Aman Raj's (Aman-0402) freelance portfolio: what exists, where it lives a
 2. **Content lives in `src/content/*.ts`.** Pages read from there. To change text or numbers, edit content, not components.
 3. **Never write the email address literally.** Use `PROFILE.email`, because a privacy hook blocks the literal address.
 4. **Paths for public files go through `asset('/images/…')`** (`src/asset.ts`). The site is served from `/freelancer/` on GitHub Pages.
-5. **Phones get no 3D canvases.** `use3D()` (`src/scene/use3D.ts`) is true only at ≥760px with WebGL. Respect `prefers-reduced-motion` everywhere.
+5. **Phones get no 3D canvases.** `use3D()` (`src/scene/use3D.ts`) is true only at ≥760px with WebGL. Respect `prefers-reduced-motion` everywhere. Home's garden and word slide are the exception: on phones they start at the first touch or scroll (`useEngaged.ts`), with the garden still shown until then. Header canvases compile shaders first (`scene/Precompile.tsx`) before drawing.
 6. **Format** with `npx prettier --no-semi --single-quote --print-width 140`.
 7. **Above-the-fold titles render visible from the first paint.** Don't add `.reveal` or entrance animations to page `h1`s, because that hurts LCP.
 
@@ -145,6 +145,7 @@ The `seoPages` plugin does the following at build time:
 
 ## History (newest first)
 
+- **Speed (2026-12-20):** phones load Home's 3D only on first touch; Services, Training and Contact compile shaders in the background; the case-study address bar no longer fades (contrast).
 - **SaatPhere (2026-12-20):** twelfth demo, a wedding planner: five functions in 3D, budget and day planner, garland intro. Its pictures are rendered from its own scenes.
 - **Demo upgrade (2026-12-20):** all eleven demos improved (3D scenes and intros that fit each business, the cursor glow removed, clean outline text); screenshots and blurbs refreshed. SafarSathi's pinned scroll story is flattened for the full-page capture, or it leaves a blank stretch.
 - **Demo sites:** now eleven (added Chhapai print shop and Kshan photo studio); design polish pass on all; screenshots refreshed; READMEs added.

@@ -5,6 +5,7 @@ import { HERO_OFFER } from '../content/packages'
 import { PROFILE } from '../content/profile'
 import { useIntroDone } from '../introDone'
 import { useTheme } from '../theme'
+import { useEngaged } from '../useEngaged'
 
 const GardenCanvas = lazy(() => import('../garden/GardenCanvas'))
 
@@ -38,6 +39,7 @@ export function Hero() {
   const reducedMotion = useReducedMotion()
   const [theme] = useTheme()
   const introDone = useIntroDone()
+  const engaged = useEngaged()
 
   return (
     // The garden fills the first screen; the caption says whose site it is and that there is more below.
@@ -47,7 +49,7 @@ export function Hero() {
         <source media={GARDEN_TALL_QUERY} srcSet={asset(`/images/garden/${theme}-tall.webp`)} />
         <img src={asset(`/images/garden/${theme}-wide.webp`)} alt="" decoding="async" {...{ fetchpriority: 'high' }} />
       </picture>
-      {webgl && el && introDone && (
+      {webgl && el && introDone && engaged && (
         <div className={`hero-scene${ready ? ' is-ready' : ''}`}>
           <Suspense fallback={null}>
             <GardenCanvas eventSource={el} reducedMotion={reducedMotion} theme={theme} onReady={() => setReady(true)} />

@@ -68,7 +68,8 @@ function preloadTags(bundle: Rollup.OutputBundle, base: string, path: string): s
   const chunk = mod && Object.values(bundle).find((c) => c.type === 'chunk' && c.facadeModuleId?.replaceAll('\\', '/').endsWith(mod))
   if (chunk && chunk.type === 'chunk') {
     // Home's 3D is big: fetch it early, but after the garden still and the main code.
-    const priority = path === '/' ? ' fetchpriority="low"' : ''
+    // Phones load it on first touch instead (useEngaged).
+    const priority = path === '/' ? ' fetchpriority="low" media="(min-width: 760px)"' : ''
     for (const f of [chunk.fileName, ...chunk.imports]) tags.push(`<link rel="modulepreload" href="${base}${f}"${priority} />`)
   }
   return tags.join('\n    ')

@@ -3,6 +3,7 @@ import { Canvas, type ThreeEvent, useFrame, useThree } from '@react-three/fiber'
 import { type ReactNode, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { MODELS, type ModelKey } from './models'
+import { Precompile } from './Precompile'
 import { useOnScreen } from './useOnScreen'
 
 export interface FloatItem {
@@ -106,6 +107,7 @@ export default function FloatScene({
   reducedMotion: boolean
 }) {
   const [watch, onScreen] = useOnScreen()
+  const [ready, setReady] = useState(false)
   return (
     <Canvas
       ref={watch}
@@ -113,8 +115,9 @@ export default function FloatScene({
       camera={{ position: [0, 0, 9], fov: 45 }}
       dpr={[1, 1.6]}
       gl={{ antialias: true, alpha: true }}
-      frameloop={!onScreen ? 'never' : reducedMotion ? 'demand' : 'always'}
+      frameloop={!ready || !onScreen ? 'never' : reducedMotion ? 'demand' : 'always'}
     >
+      <Precompile onReady={() => setReady(true)} />
       <ambientLight intensity={0.45} />
       <directionalLight position={[3, 5, 6]} intensity={1.4} />
       {/* Soft studio lights for the glass to reflect; built in place, nothing downloaded. */}

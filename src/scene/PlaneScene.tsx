@@ -1,7 +1,8 @@
 import { Sparkles, Trail } from '@react-three/drei'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { useMemo, useRef } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
+import { Precompile } from './Precompile'
 import { useOnScreen } from './useOnScreen'
 
 /** A folded paper plane: two wings and a keel, flat-shaded. */
@@ -128,6 +129,7 @@ function Letters({ reducedMotion }: { reducedMotion: boolean }) {
 
 export default function PlaneScene({ reducedMotion }: { reducedMotion: boolean }) {
   const [watch, onScreen] = useOnScreen()
+  const [ready, setReady] = useState(false)
   return (
     <Canvas
       ref={watch}
@@ -135,8 +137,9 @@ export default function PlaneScene({ reducedMotion }: { reducedMotion: boolean }
       camera={{ position: [0, 0, 9], fov: 45 }}
       dpr={[1, 1.6]}
       gl={{ antialias: true, alpha: true }}
-      frameloop={!onScreen ? 'never' : reducedMotion ? 'demand' : 'always'}
+      frameloop={!ready || !onScreen ? 'never' : reducedMotion ? 'demand' : 'always'}
     >
+      <Precompile onReady={() => setReady(true)} />
       <ambientLight intensity={0.7} />
       <directionalLight position={[3, 5, 6]} intensity={1.6} />
       <Flyer reducedMotion={reducedMotion} />
