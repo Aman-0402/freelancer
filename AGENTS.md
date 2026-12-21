@@ -148,6 +148,7 @@ The `seoPages` plugin does the following at build time:
 
 ## History (newest first)
 
+- **Demo phone headers (2026-12-21):** every demo now opens its pages from one menu button on phones (the nine shared-layout sites use `src/PhoneMenu.tsx` + `src/menu.css`). Two tables that ran off the screen now fit. AanganUtsav also has a second contributor (`pallavi15x`) with a `server/` API that GitHub Pages does not run: pull before editing it, and keep its forms opening WhatsApp first.
 - **Speed (2026-12-20):** phones load Home's 3D only on first touch; Services, Training and Contact compile shaders in the background; the case-study address bar no longer fades (contrast).
 - **Mithaas (2026-12-21):** fourteenth demo, a bakery in a chocolate theme: 3D cake designer with a slice that shows the layers, counter menu with a basket. Mithaas and Naksha got a phone menu panel and a price bar; new demos use 1450px content width.
 - **Naksha (2026-12-21):** thirteenth demo, an interior design studio: three rooms restyled in 3D, before/after slider, price and timeline estimate. Plain CSS (no Tailwind).
