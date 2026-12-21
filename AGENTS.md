@@ -32,7 +32,7 @@ Map of Aman Raj's (Aman-0402) freelance portfolio: what exists, where it lives a
 | Route | Page | Built from |
 |---|---|---|
 | `/` | `pages/Home.tsx` | Menu shows from the first screen. `Hero` (3D garden, name/role/offer/scroll caption, duplicated in `vite.config.ts`) → `NeedStatement` ("Need a Website?/Trainer?/Developer?" particle slide with a button and dots per word) → deck of `Intro` (HoloCard ID card), `HomeServices`, 4 live `ProjectCard`s, `CtaPanel` |
-| `/work` | `pages/Work.tsx` | `WorkHero` (3D floating screens, `work/WorkScene.tsx`), filters (`workFilters.ts`), `WorkCard` grid. Lists live projects only (`showcase`: client sites, then the sixteen demos, then the rest), 7 first, then 6 more per Show more (`isWideCard` keeps rows full). Filter, count and scroll return after opening a project (`sessionStorage` `work-return`). |
+| `/work` | `pages/Work.tsx` | `WorkHero` (3D floating screens, `work/WorkScene.tsx`), filters (`workFilters.ts`), `WorkCard` grid. Lists live projects only (`showcase`: client sites, then the seventeen demos, then the rest), 7 first, then 6 more per Show more (`isWideCard` keeps rows full). Filter, count and scroll return after opening a project (`sessionStorage` `work-return`). |
 | `/work/:slug` | `pages/ProjectDetail.tsx` | Case study: `ScrollTour` (pinned scroll through the full-page capture, `tour.ts`), `RealView` (desktop/mobile switch), `TechChips` |
 | `/services` | `pages/Services.tsx` | `FloatHero` + `WhyWebsite` (our `VideoPlayer`; one video per client type from `content/video.ts` `VIDEOS`; hidden while empty) + `Packages` + `Extras` (price plans and add-on services, `content/packages.ts`; plans come first on purpose) + `TabExplorer` + `ProcessTimeline` + `CtaPanel`, data from `content/services.ts` |
 | `/training` | `pages/Training.tsx` | Same pieces plus stats and a "trained at" marquee, data from `content/training.ts` |
@@ -82,7 +82,7 @@ Every page except Home is `React.lazy` in `App.tsx`. Once the first page loads, 
 
 ## Demo websites (separate repos)
 
-Sixteen sample sites, each its own repo under `Aman-0402`, live at `https://aman-0402.github.io/<Name>/`, deployed by Pages on push to `main`. Each has `README.md` (public: what it is, live link, pages), `Agent.md` (rules, map, progress) and `CLAUDE.md`.
+Seventeen sample sites, each its own repo under `Aman-0402`, live at `https://aman-0402.github.io/<Name>/`, deployed by Pages on push to `main`. Each has `README.md` (public: what it is, live link, pages), `Agent.md` (rules, map, progress) and `CLAUDE.md`.
 
 | Demo | Business | Main page |
 |---|---|---|
@@ -102,11 +102,12 @@ Sixteen sample sites, each its own repo under `Aman-0402`, live at `https://aman
 | Mithaas | Bakery | `cake` |
 | Nagina | Jewellery (ray-traced stones, `src/jewel/`) | `design` |
 | YumPizza | Pizza shop (3D builder, `src/pizza/`) | `pizza` |
+| Ustaad | Car and bike service (3D lift and X-ray, `src/car/`) | `book` |
 
 - **Stack (nine shared-layout sites):** React 19, TypeScript, Vite 8, Tailwind 4, Lenis, lazy three.js hero (desktop only). Pages: Home, main, About, Gallery, Contact, each its own HTML file.
 - **Work page entries:** `src/content/projects.ts` (`slug`, `preview.desktop`). Images: `public/images/work/<slug>-desktop.webp` and posters in `public/images/work/posters/<slug>.webp`. AanganUtsav poster is `aangan-utsav.webp`; its full-page image is `aanganutsav-desktop.webp`.
 - **Refreshing screenshots:** capture from the live URLs with Puppeteer (scripts in the scratch folder), then commit only when asked.
-- **Next demos (names picked by the owner, none built):** Vishram (hotel / homestay), Ustaad (car and bike service), Kilkari (playschool), Drishti (opticals), Lamha (watch shop). Ask the owner for name choices before naming any other new repo.
+- **Next demos (names picked by the owner, none built):** Vishram (hotel / homestay), Kilkari (playschool), Drishti (opticals), Lamha (watch shop). Ask the owner for name choices before naming any other new repo.
 - **Rules for every demo:** keep `noindex`; no real business names, prices or photos; no invented reviews; no online payment; CC0 or public-domain photos only (credits in `PHOTOS.md`); content width at most 1550px (1450px for Mithaas, Naksha, Nagina, YumPizza and new demos); very good at 390px with a menu button, not wrapping links; no sideways scroll 320 to 2560px; commit and push after every change, no co-author.
 - **Test demos as a client opens them:** on a phone first, in Playwright WebKit (iPhone Safari's engine) and at 2x or 3x density, scrolling screen by screen (full-page captures leave scroll-reveals blank). Faults that Chrome at 1x never showed: a canvas sized without CSS size draws zoomed and off-centre; a card flip relying on `backface-visibility` shows mirrored text (also hide the face that is away); native dropdowns on dark themes need `color-scheme: dark`.
 
@@ -151,6 +152,7 @@ The `seoPages` plugin does the following at build time:
 
 ## History (newest first)
 
+- **Ustaad (2026-12-22):** seventeenth demo, a car and bike garage in graphite and safety yellow: 3D lift with X-ray that lights the parts a service touches, booking with slots, pickup and a ready time, a service reminder, dashboard-light guide and an opening film of a car driving onto the lift. Its pictures are drawn from its own models.
 - **Yum Pizza (2026-12-22):** sixteenth demo, a pizza shop in tomato red and dough cream: 3D builder with half and half toppings, a slice with cheese pull, basket sent on WhatsApp, party planner and an opening film ending in a wood oven. Its pictures are drawn from its own models.
 - **Nagina (2026-12-21):** fifteenth demo, a jewellery shop in plum velvet: 3D ring designer with ray-traced stones, a price split like a jeweller's estimate, ring size finder, old gold exchange and a shortlist sent on WhatsApp. Its pictures are drawn from its own models.
 - **Demo phone headers (2026-12-21):** every demo now opens its pages from one menu button on phones (the nine shared-layout sites use `src/PhoneMenu.tsx` + `src/menu.css`). Two tables that ran off the screen now fit. AanganUtsav also has a second contributor (`pallavi15x`) with a `server/` API that GitHub Pages does not run: pull before editing it, and keep its forms opening WhatsApp first.
