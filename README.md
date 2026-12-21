@@ -9,7 +9,7 @@ Websites, SaaS products and training, by Aman Raj (Aman-0402).
 | Page | What it shows |
 |---|---|
 | Home | 3D garden, what I do, four shipped products |
-| Work | Client sites, fifteen demo websites and other projects, each with a case study |
+| Work | Client sites, sixteen demo websites and other projects, each with a case study |
 | Services | Website plans, add-on services and how a project runs |
 | Training | Courses, results and where I have trained |
 | About | Experience, skills and certifications |
@@ -37,6 +37,7 @@ Sample sites for local businesses, shown to owners to sell them a website.
 | Naksha | Interior design | https://aman-0402.github.io/Naksha/ |
 | Mithaas | Bakery | https://aman-0402.github.io/Mithaas/ |
 | Nagina | Jewellery shop | https://aman-0402.github.io/Nagina/ |
+| Yum Pizza | Pizza shop | https://aman-0402.github.io/YumPizza/ |
 
 ## Contact
 
