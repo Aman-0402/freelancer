@@ -107,6 +107,7 @@ Fifteen sample sites, each its own repo under `Aman-0402`, live at `https://aman
 - **Refreshing screenshots:** capture from the live URLs with Puppeteer (scripts in the scratch folder), then commit only when asked.
 - **Next demos (names picked by the owner, none built):** Vishram (hotel / homestay), Ustaad (car and bike service), Kilkari (playschool), Drishti (opticals), Lamha (watch shop). Ask the owner for name choices before naming any other new repo.
 - **Rules for every demo:** keep `noindex`; no real business names, prices or photos; no invented reviews; no online payment; CC0 or public-domain photos only (credits in `PHOTOS.md`); content width at most 1550px (1450px for Mithaas, Naksha, Nagina and new demos); very good at 390px with a menu button, not wrapping links; no sideways scroll 320 to 2560px; commit and push after every change, no co-author.
+- **Test demos as a client opens them:** on a phone first, in Playwright WebKit (iPhone Safari's engine) and at 2x or 3x density, scrolling screen by screen (full-page captures leave scroll-reveals blank). Faults that Chrome at 1x never showed: a canvas sized without CSS size draws zoomed and off-centre; a card flip relying on `backface-visibility` shows mirrored text (also hide the face that is away); native dropdowns on dark themes need `color-scheme: dark`.
 
 ## SEO and performance (`vite.config.ts` plus `src/seo.ts`)
 
