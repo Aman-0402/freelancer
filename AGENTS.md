@@ -32,7 +32,7 @@ Map of Aman Raj's (Aman-0402) freelance portfolio: what exists, where it lives a
 | Route | Page | Built from |
 |---|---|---|
 | `/` | `pages/Home.tsx` | Menu shows from the first screen. `Hero` (3D garden, name/role/offer/scroll caption, duplicated in `vite.config.ts`) → `NeedStatement` ("Need a Website?/Trainer?/Developer?" particle slide with a button and dots per word) → deck of `Intro` (HoloCard ID card), `HomeServices`, 4 live `ProjectCard`s, `CtaPanel` |
-| `/work` | `pages/Work.tsx` | `WorkHero` (3D floating screens, `work/WorkScene.tsx`), filters (`workFilters.ts`), `WorkCard` grid. Lists live projects only (`showcase`: client sites, then the thirteen demos, then the rest), 7 first, then 6 more per Show more (`isWideCard` keeps rows full). Filter, count and scroll return after opening a project (`sessionStorage` `work-return`). |
+| `/work` | `pages/Work.tsx` | `WorkHero` (3D floating screens, `work/WorkScene.tsx`), filters (`workFilters.ts`), `WorkCard` grid. Lists live projects only (`showcase`: client sites, then the fourteen demos, then the rest), 7 first, then 6 more per Show more (`isWideCard` keeps rows full). Filter, count and scroll return after opening a project (`sessionStorage` `work-return`). |
 | `/work/:slug` | `pages/ProjectDetail.tsx` | Case study: `ScrollTour` (pinned scroll through the full-page capture, `tour.ts`), `RealView` (desktop/mobile switch), `TechChips` |
 | `/services` | `pages/Services.tsx` | `FloatHero` + `WhyWebsite` (our `VideoPlayer`; one video per client type from `content/video.ts` `VIDEOS`; hidden while empty) + `Packages` + `Extras` (price plans and add-on services, `content/packages.ts`; plans come first on purpose) + `TabExplorer` + `ProcessTimeline` + `CtaPanel`, data from `content/services.ts` |
 | `/training` | `pages/Training.tsx` | Same pieces plus stats and a "trained at" marquee, data from `content/training.ts` |
@@ -82,7 +82,7 @@ Every page except Home is `React.lazy` in `App.tsx`. Once the first page loads, 
 
 ## Demo websites (separate repos)
 
-Thirteen sample sites, each its own repo under `Aman-0402`, live at `https://aman-0402.github.io/<Name>/`, deployed by Pages on push to `main`. Each has `README.md` (public: what it is, live link, pages), `Agent.md` (rules, map, progress) and `CLAUDE.md`.
+Fourteen sample sites, each its own repo under `Aman-0402`, live at `https://aman-0402.github.io/<Name>/`, deployed by Pages on push to `main`. Each has `README.md` (public: what it is, live link, pages), `Agent.md` (rules, map, progress) and `CLAUDE.md`.
 
 | Demo | Business | Main page |
 |---|---|---|
@@ -99,12 +99,13 @@ Thirteen sample sites, each its own repo under `Aman-0402`, live at `https://ama
 | Kshan | Photo studio | `packages` |
 | SaatPhere | Wedding planner | `plan` |
 | Naksha | Interior design | `design` |
+| Mithaas | Bakery | `cake` |
 
 - **Stack (nine shared-layout sites):** React 19, TypeScript, Vite 8, Tailwind 4, Lenis, lazy three.js hero (desktop only). Pages: Home, main, About, Gallery, Contact, each its own HTML file.
 - **Work page entries:** `src/content/projects.ts` (`slug`, `preview.desktop`). Images: `public/images/work/<slug>-desktop.webp` and posters in `public/images/work/posters/<slug>.webp`. AanganUtsav poster is `aangan-utsav.webp`; its full-page image is `aanganutsav-desktop.webp`.
 - **Refreshing screenshots:** capture from the live URLs with Puppeteer (scripts in the scratch folder), then commit only when asked.
-- **Next demos (names picked by the owner, none built):** Mithaas (bakery), Nagina (jewellery), Vishram (hotel / homestay), Ustaad (car and bike service), Kilkari (playschool), Drishti (opticals), Lamha (watch shop). Ask the owner for name choices before naming any other new repo.
-- **Rules for every demo:** keep `noindex`; no real business names, prices or photos; no invented reviews; no online payment; CC0 or public-domain photos only (credits in `PHOTOS.md`); content width at most 1550px; no sideways scroll 320 to 2560px; commit and push after every change, no co-author.
+- **Next demos (names picked by the owner, none built):** Nagina (jewellery), Vishram (hotel / homestay), Ustaad (car and bike service), Kilkari (playschool), Drishti (opticals), Lamha (watch shop). Ask the owner for name choices before naming any other new repo.
+- **Rules for every demo:** keep `noindex`; no real business names, prices or photos; no invented reviews; no online payment; CC0 or public-domain photos only (credits in `PHOTOS.md`); content width at most 1550px (1450px for Mithaas, Naksha and new demos); very good at 390px with a menu button, not wrapping links; no sideways scroll 320 to 2560px; commit and push after every change, no co-author.
 
 ## SEO and performance (`vite.config.ts` plus `src/seo.ts`)
 
@@ -148,6 +149,7 @@ The `seoPages` plugin does the following at build time:
 ## History (newest first)
 
 - **Speed (2026-12-20):** phones load Home's 3D only on first touch; Services, Training and Contact compile shaders in the background; the case-study address bar no longer fades (contrast).
+- **Mithaas (2026-12-21):** fourteenth demo, a bakery in a chocolate theme: 3D cake designer with a slice that shows the layers, counter menu with a basket. Mithaas and Naksha got a phone menu panel and a price bar; new demos use 1450px content width.
 - **Naksha (2026-12-21):** thirteenth demo, an interior design studio: three rooms restyled in 3D, before/after slider, price and timeline estimate. Plain CSS (no Tailwind).
 - **SaatPhere (2026-12-20):** twelfth demo, a wedding planner: five functions in 3D, budget and day planner, garland intro. Its pictures are rendered from its own scenes.
 - **Demo upgrade (2026-12-20):** all eleven demos improved (3D scenes and intros that fit each business, the cursor glow removed, clean outline text); screenshots and blurbs refreshed. SafarSathi's pinned scroll story is flattened for the full-page capture, or it leaves a blank stretch.

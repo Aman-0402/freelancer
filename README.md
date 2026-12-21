@@ -9,7 +9,7 @@ Websites, SaaS products and training, by Aman Raj (Aman-0402).
 | Page | What it shows |
 |---|---|
 | Home | 3D garden, what I do, four shipped products |
-| Work | Client sites, thirteen demo websites and other projects, each with a case study |
+| Work | Client sites, fourteen demo websites and other projects, each with a case study |
 | Services | Website plans, add-on services and how a project runs |
 | Training | Courses, results and where I have trained |
 | About | Experience, skills and certifications |
@@ -35,6 +35,7 @@ Sample sites for local businesses, shown to owners to sell them a website.
 | Kshan | Photo studio | https://aman-0402.github.io/Kshan/ |
 | SaatPhere | Wedding planner | https://aman-0402.github.io/SaatPhere/ |
 | Naksha | Interior design | https://aman-0402.github.io/Naksha/ |
+| Mithaas | Bakery | https://aman-0402.github.io/Mithaas/ |
 
 ## Contact
 
