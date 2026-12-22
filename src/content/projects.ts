@@ -461,14 +461,14 @@ export const PROJECTS: Project[] = [
     title: 'Yum Pizza',
     tag: 'Pizza shop website · Demo',
     blurb:
-      'Demo website for a pizza shop: build a pizza in 3D with different toppings on each half, pull a cheesy slice, and order on WhatsApp.',
+      'Demo website for a pizza shop: a 28-dish menu you can search and open to see every ingredient, a pizza builder in 3D with different toppings on each half, and orders on WhatsApp.',
     live: 'https://aman-0402.github.io/YumPizza/',
     github: 'https://github.com/Aman-0402/YumPizza',
     stack: ['React', 'TypeScript', 'Three.js', 'Vite', 'GitHub Pages'],
     highlights: [
       'Choose size, crust, sauce, cheese and toppings, half and half, with a live price.',
       'Pull a slice in 3D and watch the cheese stretch.',
-      'A menu with a veg only switch, a basket sent on WhatsApp and a party order planner.',
+      'A menu of pizzas, starters, pasta, desserts and drinks: search by dish or ingredient, tap a dish to see what is in it, with allergens and spice, then a basket sent on WhatsApp and a party order planner.',
       'An opening film of the pizza tossed, topped and baked. Sample prices and no online payment.',
     ],
     accent: ['#c92a1d', '#ffc53d'],
