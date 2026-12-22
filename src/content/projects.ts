@@ -430,7 +430,7 @@ export const PROJECTS: Project[] = [
     highlights: [
       'Choose size, shape, flavour, icing, toppings, candles and the name on top, and see the cake in 3D.',
       'Cut a slice and it slides out to show the layers of that flavour.',
-      'A counter menu with a basket, today’s oven timings, and orders sent on WhatsApp.',
+      'A thirty-item counter menu: search by dish or ingredient, tap one to see what is in it and what it contains, then send a basket on WhatsApp.',
       'Sample prices. No payments and nothing stored.',
     ],
     accent: ['#43200f', '#f0ab45'],
