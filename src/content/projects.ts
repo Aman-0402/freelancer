@@ -542,7 +542,7 @@ export const PROJECTS: Project[] = [
     title: 'Drishti',
     tag: 'Opticians website · Demo',
     blurb:
-      'Demo website for an opticians: a 3D pair of glasses to turn, fold and recolour, goggles and contact lenses, a builder with a live price, a prescription reader and eye test booking on WhatsApp.',
+      'Demo website for an opticians: a 3D pair of glasses with a control bar to turn, zoom and recolour, goggles and contact lenses, a builder with a live price, a prescription reader, an eye rest timer and eye test booking on WhatsApp.',
     live: 'https://aman-0402.github.io/Drishti/',
     github: 'https://github.com/Aman-0402/Drishti',
     stack: ['React', 'TypeScript', 'Three.js', 'Vite', 'GitHub Pages'],
@@ -551,6 +551,7 @@ export const PROJECTS: Project[] = [
       'A builder that prices frame, lenses, thickness and coatings line by line and shows the day the pair is ready.',
       'A prescription reader that explains the numbers, suggests a lens index and draws how thick each lens would be.',
       'An eye test booking with a sample diary and an eye-chart loading page that sharpens into focus. Sample prices, no online payment.',
+      'A 20 second eye rest timer, a guide to how often to test by age, and two made-up team badges on the About page.',
     ],
     accent: ['#0b7a85', '#0d2236'],
     embed: true,
