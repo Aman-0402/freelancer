@@ -23,6 +23,16 @@ export function mulberry32(seed: number) {
   }
 }
 
+/** A random few of the items, so the scene stays calm and shows something different each visit. */
+export function pickScreens<T>(items: T[], count: number, rand: () => number = Math.random): T[] {
+  const pool = items.slice()
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1))
+    ;[pool[i], pool[j]] = [pool[j], pool[i]]
+  }
+  return pool.slice(0, count)
+}
+
 /** Lanes (height, depth) the screens drift along; the middle band stays clear for the title. */
 const LANES: [number, number][] = [
   [3.7, -4],

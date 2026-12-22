@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { mulberry32, screenLayout, wrapX } from './layout'
+import { mulberry32, pickScreens, screenLayout, wrapX } from './layout'
 
 describe('screenLayout', () => {
   it('places every screen, the same way each time', () => {
@@ -39,5 +39,20 @@ describe('mulberry32', () => {
       expect(v).toBeGreaterThanOrEqual(0)
       expect(v).toBeLessThan(1)
     }
+  })
+})
+
+describe('pickScreens', () => {
+  const all = Array.from({ length: 20 }, (_, i) => i)
+  it('returns only the count asked for, with no repeats', () => {
+    const few = pickScreens(all, 9)
+    expect(few).toHaveLength(9)
+    expect(new Set(few).size).toBe(9)
+  })
+  it('is random: different seeds pick different screens', () => {
+    expect(pickScreens(all, 9, mulberry32(1))).not.toEqual(pickScreens(all, 9, mulberry32(2)))
+  })
+  it('keeps everything when there are fewer than asked', () => {
+    expect(pickScreens([1, 2], 9)).toHaveLength(2)
   })
 })

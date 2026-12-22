@@ -3,6 +3,7 @@ import { PROJECTS } from '../content/projects'
 import { posterOf } from '../workFilters'
 import { SplitTitle } from './SplitTitle'
 import { reducedMotionNow, use3D } from '../scene/use3D'
+import { pickScreens } from '../work/layout'
 
 const WorkScene = lazy(() => import('../work/WorkScene'))
 
@@ -19,7 +20,8 @@ export function WorkHero() {
       const poster = posterOf(p)
       return poster ? [{ slug: p.slug, title: p.title, poster, accent: p.accent[0] }] : []
     })
-    return compact ? all.slice(0, 8) : all
+    // Only a few at a time: all of them at once is a mess. The grid below has the rest.
+    return pickScreens(all, compact ? 5 : 9)
   }, [])
 
   return (

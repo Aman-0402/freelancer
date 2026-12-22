@@ -9,7 +9,7 @@ Websites, SaaS products and training, by Aman Raj (Aman-0402).
 | Page | What it shows |
 |---|---|
 | Home | 3D garden, what I do, four shipped products |
-| Work | Client sites, nineteen demo websites and other projects, each with a case study |
+| Work | Client sites, twenty demo websites and other projects, each with a case study |
 | Services | Website plans, add-on services and how a project runs |
 | Training | Courses, results and where I have trained |
 | About | Experience, skills and certifications |
@@ -41,6 +41,7 @@ Sample sites for local businesses, shown to owners to sell them a website.
 | Ustaad | Car and bike service | https://aman-0402.github.io/Ustaad/ |
 | Vishram | Hill homestay | https://aman-0402.github.io/Vishram/ |
 | Kilkari | Preschool | https://aman-0402.github.io/Kilkari/ |
+| Drishti | Opticians | https://aman-0402.github.io/Drishti/ |
 
 ## Contact
 
