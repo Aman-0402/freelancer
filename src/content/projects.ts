@@ -280,7 +280,7 @@ export const PROJECTS: Project[] = [
     slug: 'fitakhada',
     title: 'FitAkhada',
     tag: 'Gym website · Demo',
-    blurb: 'Demo website for a gym: membership fee calculator, batch timings and free trial request on WhatsApp.',
+    blurb: 'Demo website for a gym: a 3D lifter doing hammer curls in the hero, a membership fee calculator, batch timings and a free trial request on WhatsApp.',
     live: 'https://aman-0402.github.io/FitAkhada/',
     github: 'https://github.com/Aman-0402/FitAkhada',
     stack: ['React', 'TypeScript', 'Tailwind CSS', 'three.js', 'Vite', 'GitHub Pages'],
@@ -542,7 +542,7 @@ export const PROJECTS: Project[] = [
     title: 'Drishti',
     tag: 'Opticians website · Demo',
     blurb:
-      'Demo website for an opticians: a 3D pair of glasses with a control bar to turn, zoom and recolour, goggles and contact lenses, a builder with a live price, a prescription reader, an eye rest timer and eye test booking on WhatsApp.',
+      'Demo website for an opticians: a see-through lilac 3D pair of glasses with a control bar to turn, zoom and recolour, goggles and contact lenses, a builder with a live price, a prescription reader, an eye rest timer and eye test booking on WhatsApp.',
     live: 'https://aman-0402.github.io/Drishti/',
     github: 'https://github.com/Aman-0402/Drishti',
     stack: ['React', 'TypeScript', 'Three.js', 'Vite', 'GitHub Pages'],
@@ -581,7 +581,7 @@ export const PROJECTS: Project[] = [
     title: 'Muskaan',
     tag: 'Dental clinic website · Demo',
     blurb:
-      'Demo website for a dental clinic: a pain finder that points from "where it hurts" to a likely cause and the next step, a 3D jaw that shows a cavity, filling, crown, braces and implant, sample prices and booking on WhatsApp, in English and Hindi.',
+      'Demo website for a dental clinic: a pain finder that points from "where it hurts" to a likely cause and the next step, a realistic 3D jaw that shows a cavity, filling, crown, braces and implant, sample prices and booking on WhatsApp, in English and Hindi.',
     live: 'https://aman-0402.github.io/Muskaan/',
     github: 'https://github.com/Aman-0402/Muskaan',
     stack: ['React', 'TypeScript', 'Tailwind CSS', 'Three.js', 'Vite', 'GitHub Pages'],
