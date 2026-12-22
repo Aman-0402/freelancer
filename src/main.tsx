@@ -9,8 +9,10 @@ import './styles/global.css'
 import { Router } from 'wouter'
 import App from './App'
 import { ROUTER_BASE } from './asset'
+import { reloadWhenChunksAreStale } from './staleChunks'
 import { initTheme } from './theme'
 
+reloadWhenChunksAreStale()
 initTheme()
 
 createRoot(document.getElementById('root')!).render(

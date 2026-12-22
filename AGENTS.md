@@ -157,6 +157,7 @@ The `seoPages` plugin does the following at build time:
 
 ## History (newest first)
 
+- **Stale chunk reload (2026-12-22):** after a deploy, a browser holding the old HTML asked for page chunks that no longer existed (404) and the page stayed blank until a manual reload. `src/staleChunks.ts` (called in `main.tsx`) now reloads once, at most once a minute, on `vite:preloadError` or a failed dynamic import.
 - **Mithaas menu redesign (2026-12-22):** 30 items with search by dish or ingredient, kind chips, an eggless filter and a dialog per dish (ingredients, allergens, photo or 3D picture, "goes well with"); eclair, cheesecake, banana bread and two drinks added with CC0 stand-in photos; all in the chocolate theme.
 - **Yum Pizza menu upgrade (2026-12-22):** 28 dishes with search by dish or ingredient, kind filters, and a dialog per dish listing ingredients, allergens and spice; eight more house pizzas drawn in 3D; CC0 stand-in photos; its work screenshot and poster retaken.
 - **Demo collection upgrade (2026-12-22):** Drishti got goggles, a sport shield, contact lenses, smart glasses and six new frame shapes, a Collection page and an eye-chart loading page. Lamha got diver, chronograph, digital and smart watches, a curb-chain strap, a Collection page and a watch-dial loading page. Both replaced Gallery and the opening film; their work screenshots and posters were retaken from the live sites.
