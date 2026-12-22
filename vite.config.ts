@@ -1,6 +1,7 @@
 import { defineConfig, type Plugin } from 'vitest/config'
 import type { Rollup } from 'vite'
 import react from '@vitejs/plugin-react'
+import { recover } from './recover'
 import { HERO_OFFER } from './src/content/packages'
 import { PROFILE } from './src/content/profile'
 import { headTags, llmsTxt, noscriptHtml, pageMeta, PAGES, ROBOTS, sitemap, type PageMeta } from './src/seo'
@@ -135,7 +136,7 @@ function seoPages(): Plugin {
 // `vite build --mode pages` builds for GitHub Pages, served from /freelancer/.
 export default defineConfig(({ mode }) => ({
   base: mode === 'pages' ? '/freelancer/' : '/',
-  plugins: [react(), seoPages()],
+  plugins: [recover(), react(), seoPages()],
   build: {
     // The lazy 3D chunk (three + R3F + postprocessing) is ~1 MB raw / ~260 KB gzip, within budget.
     chunkSizeWarningLimit: 1100,
