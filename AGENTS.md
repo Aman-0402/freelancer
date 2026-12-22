@@ -157,6 +157,7 @@ The `seoPages` plugin does the following at build time:
 
 ## History (newest first)
 
+- **Naksha redesign (2026-12-22):** an opening animation of a room being planned, built, painted and furnished (live SVG, replaces the video), bigger type and pill buttons, a facts strip, and a grid of CC0 stand-in room photos on Home, Gallery and About, with room cards led by a photo. Its work screenshot and poster were retaken.
 - **Stale chunk reload (2026-12-22):** after a deploy, a browser holding the old HTML asked for page chunks that no longer existed (404) and the page stayed blank until a manual reload. `src/staleChunks.ts` (called in `main.tsx`) now reloads once, at most once a minute, on `vite:preloadError` or a failed dynamic import.
 - **Mithaas menu redesign (2026-12-22):** 30 items with search by dish or ingredient, kind chips, an eggless filter and a dialog per dish (ingredients, allergens, photo or 3D picture, "goes well with"); eclair, cheesecake, banana bread and two drinks added with CC0 stand-in photos; all in the chocolate theme.
 - **Yum Pizza menu upgrade (2026-12-22):** 28 dishes with search by dish or ingredient, kind filters, and a dialog per dish listing ingredients, allergens and spice; eight more house pizzas drawn in 3D; CC0 stand-in photos; its work screenshot and poster retaken.

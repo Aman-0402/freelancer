@@ -411,6 +411,7 @@ export const PROJECTS: Project[] = [
     stack: ['React', 'TypeScript', 'Three.js', 'Vite', 'GitHub Pages'],
     highlights: [
       'A living room, bedroom and kitchen in 3D: change walls, floor and furniture, then drag to turn.',
+      'Opens with a small room that is planned, built, painted and furnished on screen, then a grid of real room photos for ideas.',
       'Slide between the bare room and the finished one.',
       'Pick size and finish for a rough price and timeline, shared by link or WhatsApp.',
       'Sample prices. No payments and nothing stored.',
