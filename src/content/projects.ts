@@ -241,7 +241,7 @@ export const PROJECTS: Project[] = [
     title: 'PadhaiPoint',
     tag: 'Coaching website · Demo',
     blurb:
-      'Demo website for a coaching centre: a live 3D chalkboard, practice tests, the week of batches and admission enquiry on WhatsApp.',
+      'Demo website for a coaching centre: an instant chalk opening, a live 3D chalkboard, practice tests, the week of batches and admission enquiry on WhatsApp.',
     live: 'https://aman-0402.github.io/PadhaiPoint/',
     github: 'https://github.com/Aman-0402/PadhaiPoint',
     stack: ['React', 'TypeScript', 'Tailwind CSS', 'three.js', 'Vite', 'GitHub Pages'],
@@ -249,6 +249,7 @@ export const PROJECTS: Project[] = [
       'A 3D chalkboard with a live model for maths, physics, chemistry, biology and computer.',
       'A five question practice test per subject; the score can be sent on WhatsApp.',
       'A week-at-a-glance timetable, and an enquiry with the chosen batch filled in.',
+      'A facts strip for parents and a photo story of instruments, labs and study halls.',
       'Names, batches and address are placeholders for the owner to replace.',
     ],
     accent: ['#1d4ed8', '#facc15'],
