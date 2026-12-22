@@ -32,7 +32,7 @@ Map of Aman Raj's (Aman-0402) freelance portfolio: what exists, where it lives a
 | Route | Page | Built from |
 |---|---|---|
 | `/` | `pages/Home.tsx` | Menu shows from the first screen. `Hero` (3D garden, name/role/offer/scroll caption, duplicated in `vite.config.ts`) → `NeedStatement` ("Need a Website?/Trainer?/Developer?" particle slide with a button and dots per word) → deck of `Intro` (HoloCard ID card), `HomeServices`, 4 live `ProjectCard`s, `CtaPanel` |
-| `/work` | `pages/Work.tsx` | `WorkHero` (3D floating screens, `work/WorkScene.tsx`), filters (`workFilters.ts`), `WorkCard` grid. Lists live projects only (`showcase`: client sites, then the twenty-one demos, then the rest), 7 first, then 6 more per Show more (`isWideCard` keeps rows full). Filter, count and scroll return after opening a project (`sessionStorage` `work-return`). |
+| `/work` | `pages/Work.tsx` | `WorkHero` (3D floating screens, `work/WorkScene.tsx`), filters (`workFilters.ts`), `WorkCard` grid. Lists live projects only (`showcase`: client sites, then the twenty-two demos, then the rest), 7 first, then 6 more per Show more (`isWideCard` keeps rows full). Filter, count and scroll return after opening a project (`sessionStorage` `work-return`). |
 | `/work/:slug` | `pages/ProjectDetail.tsx` | Case study: `ScrollTour` (pinned scroll through the full-page capture, `tour.ts`), `RealView` (desktop/mobile switch), `TechChips` |
 | `/services` | `pages/Services.tsx` | `FloatHero` + `WhyWebsite` (our `VideoPlayer`; one video per client type from `content/video.ts` `VIDEOS`; hidden while empty) + `Packages` + `Extras` (price plans and add-on services, `content/packages.ts`; plans come first on purpose) + `TabExplorer` + `ProcessTimeline` + `CtaPanel`, data from `content/services.ts` |
 | `/training` | `pages/Training.tsx` | Same pieces plus stats and a "trained at" marquee, data from `content/training.ts` |
@@ -82,7 +82,7 @@ Every page except Home is `React.lazy` in `App.tsx`. Once the first page loads, 
 
 ## Demo websites (separate repos)
 
-Twenty-one sample sites, each its own repo under `Aman-0402`, live at `https://aman-0402.github.io/<Name>/`, deployed by Pages on push to `main`. Each has `README.md` (public: what it is, live link, pages), `Agent.md` (rules, map, progress) and `CLAUDE.md`.
+Twenty-two sample sites, each its own repo under `Aman-0402`, live at `https://aman-0402.github.io/<Name>/`, deployed by Pages on push to `main`. Each has `README.md` (public: what it is, live link, pages), `Agent.md` (rules, map, progress) and `CLAUDE.md`.
 
 | Demo | Business | Main page |
 |---|---|---|
@@ -107,6 +107,7 @@ Twenty-one sample sites, each its own repo under `Aman-0402`, live at `https://a
 | Kilkari | Preschool (3D toy blocks, classrooms and a day here, `src/home3d/`) | `classes` |
 | Drishti | Opticians (3D glasses built from curves, prescription reader, `src/home3d/`) | `frames` |
 | Lamha | Watch shop (3D watch with real-time hands, moment and engraved back, wrist fit, `src/home3d/`) | `watches` |
+| Muskaan | Dental clinic (English and Hindi, tooth pain finder, 3D jaw with treatment views, `src/three/jaw.ts`) | `treatments`, `book` |
 
 - **Stack (nine shared-layout sites):** React 19, TypeScript, Vite 8, Tailwind 4, Lenis, lazy three.js hero (desktop only). Pages: Home, main, About, Gallery, Contact, each its own HTML file.
 - **Work page hero:** shows nine random screens per visit (`pickScreens` in `work/layout.ts`), so it stays calm; the grid below lists them all.
@@ -157,6 +158,7 @@ The `seoPages` plugin does the following at build time:
 
 ## History (newest first)
 
+- **Muskaan (2026-12-23):** twenty-second demo, a dental clinic in white and coral, English and Hindi: a pain finder (tap the place and the feeling, get a likely cause, the next step and a WhatsApp message), a 3D jaw with cavity, filling, crown, braces and implant views, eleven treatments with sample prices, booking and a question form on WhatsApp, a first-visit guide and two sample dentists. Pictures are drawn, with no photos. A sister demo for orthopedic and physiotherapy care (Rahat) is next: the owner wants one site per specialty, with CareUHere staying the multi-specialty one.
 - **PadhaiPoint upgrade (2026-12-22):** an instant chalk opening (books and cap drawn, chalk sums, the name; replaces the 3D intro), a facts strip, a "Where the learning happens" photo bento on Home and six public-domain study stand-in photos (instruments tin, lab cupboard, library, school grounds, smart classroom, old reading room). Its work screenshot, poster and blurb were retaken.
 - **Rangrez upgrade (2026-12-22):** an instant drawn opening (a lehenga on a hanger dyed three times, zari lines and dots; replaces the 3D dyeing intro), bigger type, a "Cloth with a story" photo bento on Home and six Indian craft stand-in photos (looms, bandhani, woven borders). Its work screenshot, poster and blurb were retaken.
 - **Aashiyana redesign (2026-12-22):** an instant drawn opening (a block, a house and a plot are drawn and their windows lit; replaces the 3D house intro), public-domain photos of homes and plots in India in place of European and American ones (two show open land in Bokaro Steel City), a facts strip and a kinds-of-home photo bento on Home. Its work screenshot, poster and blurb were retaken.
@@ -164,7 +166,7 @@ The `seoPages` plugin does the following at build time:
 - **SaatPhere redesign (2026-12-22):** an instant CSS opening (a marigold garland round an arch, curtains parting on a couple, five diyas lit for the five functions; replaces the 3D garland intro), a facts strip under the hero, a photo bento on Home and Gallery and eight public-domain stand-in photos. Its work screenshot, poster and blurb were retaken.
 - **Kshan redesign (2026-12-22):** an instant camera-shutter opening in CSS (focus pull on a wedding photo, flash, polaroid print with the name; replaces the 3D gimbal intro), a facts strip, a "Frames we love" photo bento, a polaroid fan in the hero on phones and three new CC0 wedding photos. Its work screenshot, poster and blurb were retaken.
 - **Nikhaar, Ustaad and Yum Pizza upgrades (2026-12-22):** Nikhaar got an instant SVG opening (a woman made ready in four steps), a facts strip, a photo bento with six new stand-in photos and bigger type. Ustaad got fifteen vehicle shapes (Indian-market body types, generic drawings), nine colours, a black-roof switch and bigger SUVs. Yum Pizza's menu now has filters in a left panel and dishes on the right. Work screenshots, posters and blurbs for all three were retaken.
-- **Stale entry reload (2026-12-22):** `recover.ts` (a build plugin) adds `recover.js` first on every page. If the entry script or a stylesheet of the site 404s after a deploy (old cached HTML), the page reloads once by itself. All 21 demos got the same plugin.
+- **Stale entry reload (2026-12-22):** `recover.ts` (a build plugin) adds `recover.js` first on every page. If the entry script or a stylesheet of the site 404s after a deploy (old cached HTML), the page reloads once by itself. All 21 demos got the same plugin (Muskaan has it from the start).
 - **Naksha redesign (2026-12-22):** an opening animation of a room being planned, built, painted and furnished (live SVG, replaces the video), bigger type and pill buttons, a facts strip, and a grid of CC0 stand-in room photos on Home, Gallery and About, with room cards led by a photo. Its work screenshot and poster were retaken.
 - **Stale chunk reload (2026-12-22):** after a deploy, a browser holding the old HTML asked for page chunks that no longer existed (404) and the page stayed blank until a manual reload. `src/staleChunks.ts` (called in `main.tsx`) now reloads once, at most once a minute, on `vite:preloadError` or a failed dynamic import.
 - **Mithaas menu redesign (2026-12-22):** 30 items with search by dish or ingredient, kind chips, an eggless filter and a dialog per dish (ingredients, allergens, photo or 3D picture, "goes well with"); eclair, cheesecake, banana bread and two drinks added with CC0 stand-in photos; all in the chocolate theme.

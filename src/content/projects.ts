@@ -576,6 +576,25 @@ export const PROJECTS: Project[] = [
     preview: { desktop: asset('/images/work/lamha-desktop.webp') },
   },
   {
+    slug: 'muskaan',
+    title: 'Muskaan',
+    tag: 'Dental clinic website · Demo',
+    blurb:
+      'Demo website for a dental clinic: a pain finder that points from "where it hurts" to a likely cause and the next step, a 3D jaw that shows a cavity, filling, crown, braces and implant, sample prices and booking on WhatsApp, in English and Hindi.',
+    live: 'https://aman-0402.github.io/Muskaan/',
+    github: 'https://github.com/Aman-0402/Muskaan',
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Three.js', 'Vite', 'GitHub Pages'],
+    highlights: [
+      'A pain finder: tap the place on a drawn mouth, say how it feels, and get a likely cause, what to do until seen, the treatment and a ready WhatsApp message. It always shows the emergency line.',
+      'A 3D jaw to turn and tap: each tooth type explains what it does and what goes wrong, and five views show a cavity, filling, crown, braces and an implant.',
+      'Eleven treatments with sample prices and what to expect, a booking with dentist, treatment and slot, and a short question form, all sent on WhatsApp.',
+      'English and Hindi, a first-visit guide for nervous patients, and a drawn opening. A fictional clinic: no photos of people, no invented reviews.',
+    ],
+    accent: ['#c42f22', '#ffc857'],
+    embed: true,
+    preview: { desktop: asset('/images/work/muskaan-desktop.webp') },
+  },
+  {
     slug: 'ai-world',
     title: 'AI in Business',
     tag: 'EdTech · Learning portal',
