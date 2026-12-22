@@ -259,12 +259,14 @@ export const PROJECTS: Project[] = [
     slug: 'nikhaar',
     title: 'Nikhaar',
     tag: 'Salon website · Demo',
-    blurb: 'Demo website for a beauty salon: price list, running total and appointment booking on WhatsApp.',
+    blurb:
+      'Demo website for a beauty salon: a short opening where a woman is made ready on screen, a price list with running total and time, bridal packages and appointment booking on WhatsApp.',
     live: 'https://aman-0402.github.io/Nikhaar/',
     github: 'https://github.com/Aman-0402/Nikhaar',
     stack: ['React', 'TypeScript', 'Tailwind CSS', 'three.js', 'Vite', 'GitHub Pages'],
     highlights: [
-      'A turning 3D mirror greets visitors on wide screens.',
+      'An opening that starts at once: a woman is cleansed, styled, coloured and made to glow, all drawn in code. A turning 3D mirror in the hero on wide screens.',
+      'A photo gallery of looks, from hair and skin to mehendi and bridal hands, with public-domain stand-in photos.',
       'Pick services, see the total price and time, and send the request on WhatsApp.',
       'Bridal packages with a one-tap enquiry for each.',
       'Sample name and prices. No payments and nothing stored.',
@@ -462,14 +464,14 @@ export const PROJECTS: Project[] = [
     title: 'Yum Pizza',
     tag: 'Pizza shop website · Demo',
     blurb:
-      'Demo website for a pizza shop: a 28-dish menu you can search and open to see every ingredient, a pizza builder in 3D with different toppings on each half, and orders on WhatsApp.',
+      'Demo website for a pizza shop: a 28-dish menu with filters on the left and dishes on the right, search and a dialog per dish with every ingredient, a pizza builder in 3D with different toppings on each half, and orders on WhatsApp.',
     live: 'https://aman-0402.github.io/YumPizza/',
     github: 'https://github.com/Aman-0402/YumPizza',
     stack: ['React', 'TypeScript', 'Three.js', 'Vite', 'GitHub Pages'],
     highlights: [
       'Choose size, crust, sauce, cheese and toppings, half and half, with a live price.',
       'Pull a slice in 3D and watch the cheese stretch.',
-      'A menu of pizzas, starters, pasta, desserts and drinks: search by dish or ingredient, tap a dish to see what is in it, with allergens and spice, then a basket sent on WhatsApp and a party order planner.',
+      'A menu of pizzas, starters, pasta, desserts and drinks: filters in a left panel, search by dish or ingredient, tap a dish to see what is in it, with allergens and spice, then a basket sent on WhatsApp and a party order planner.',
       'An opening film of the pizza tossed, topped and baked. Sample prices and no online payment.',
     ],
     accent: ['#c92a1d', '#ffc53d'],
@@ -486,7 +488,7 @@ export const PROJECTS: Project[] = [
     github: 'https://github.com/Aman-0402/Ustaad',
     stack: ['React', 'TypeScript', 'Three.js', 'Vite', 'GitHub Pages'],
     highlights: [
-      'A bike, scooter, hatchback or SUV on a 3D lift: tap a part and it lights up with its price.',
+      'Fifteen shapes on a 3D lift, from a commuter bike to a big SUV, in nine colours: tap a part and it lights up with its price.',
       'Booking with a live total, time of work, ready time, day and hour slots and optional pickup.',
       'A service reminder that says when the next one is due, and what each dashboard light means.',
       'An opening film of a car driving onto the lift. Sample prices, no online payment.',
