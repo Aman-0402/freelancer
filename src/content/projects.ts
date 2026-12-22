@@ -371,13 +371,13 @@ export const PROJECTS: Project[] = [
     title: 'Kshan',
     tag: 'Photo studio website · Demo',
     blurb:
-      'Demo website for a photo studio: a shoot planner with live guide prices, add-ons and a lens aperture, and bookings sent on WhatsApp.',
+      'Demo website for a photo studio: a camera-shutter opening, a shoot planner with live guide prices and a lens aperture, a photo gallery, and bookings sent on WhatsApp.',
     live: 'https://aman-0402.github.io/Kshan/',
     github: 'https://github.com/Aman-0402/Kshan',
     stack: ['React', 'TypeScript', 'Tailwind CSS', 'Three.js', 'Vite', 'GitHub Pages'],
     highlights: [
       'Pick a shoot, set the hours and add-ons and see the guide price and photo count.',
-      'A 3D scene on every page, and a lens aperture that opens as the shoot gets longer.',
+      'Opens like a camera: focus pull, flash and the shot prints as a polaroid. A 3D scene on desktop, a lens aperture that opens with the hours.',
       'Choose a preferred date and time of day and send the booking on WhatsApp.',
       'Sample prices. No payments and nothing stored.',
     ],

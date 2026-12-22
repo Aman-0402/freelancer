@@ -157,6 +157,7 @@ The `seoPages` plugin does the following at build time:
 
 ## History (newest first)
 
+- **Kshan redesign (2026-12-22):** an instant camera-shutter opening in CSS (focus pull on a wedding photo, flash, polaroid print with the name; replaces the 3D gimbal intro), a facts strip, a "Frames we love" photo bento, a polaroid fan in the hero on phones and three new CC0 wedding photos. Its work screenshot, poster and blurb were retaken.
 - **Nikhaar, Ustaad and Yum Pizza upgrades (2026-12-22):** Nikhaar got an instant SVG opening (a woman made ready in four steps), a facts strip, a photo bento with six new stand-in photos and bigger type. Ustaad got fifteen vehicle shapes (Indian-market body types, generic drawings), nine colours, a black-roof switch and bigger SUVs. Yum Pizza's menu now has filters in a left panel and dishes on the right. Work screenshots, posters and blurbs for all three were retaken.
 - **Stale entry reload (2026-12-22):** `recover.ts` (a build plugin) adds `recover.js` first on every page. If the entry script or a stylesheet of the site 404s after a deploy (old cached HTML), the page reloads once by itself. All 21 demos got the same plugin.
 - **Naksha redesign (2026-12-22):** an opening animation of a room being planned, built, painted and furnished (live SVG, replaces the video), bigger type and pill buttons, a facts strip, and a grid of CC0 stand-in room photos on Home, Gallery and About, with room cards led by a photo. Its work screenshot and poster were retaken.
