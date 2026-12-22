@@ -595,6 +595,25 @@ export const PROJECTS: Project[] = [
     preview: { desktop: asset('/images/work/muskaan-desktop.webp') },
   },
   {
+    slug: 'rahat',
+    title: 'Rahat',
+    tag: 'Bone, joint and back clinic website · Demo',
+    blurb:
+      'Demo website for an orthopedic and physiotherapy clinic: a body pain finder that points from "where it hurts" to a likely cause, who to see and the next step, a 3D spine that shows a slipped disc, sciatica, poor posture and weak bones, sample prices and booking on WhatsApp, in English and Hindi.',
+    live: 'https://aman-0402.github.io/Rahat/',
+    github: 'https://github.com/Aman-0402/Rahat',
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Three.js', 'Vite', 'GitHub Pages'],
+    highlights: [
+      'A body pain finder: tap the place on a drawn back view, say how it feels, and get a likely cause, who to see, what to do until seen and a ready WhatsApp message. It always shows the emergency line.',
+      'A 3D spine to turn and tap: 24 bones with discs and the nerve cord, and four views that show a slipped disc, the sciatic nerve down the leg, a slouching back and weak, squashed bones.',
+      'Eleven kinds of care from back pain and fractures to physiotherapy and joint replacement, with sample prices, a booking with doctor, care and slot, and a short question form, all sent on WhatsApp.',
+      'English and Hindi, a first-visit guide, and a drawn opening where a bent spine stands up straight. A fictional clinic: no photos of people, no invented reviews.',
+    ],
+    accent: ['#2f3b9b', '#e9b44c'],
+    embed: true,
+    preview: { desktop: asset('/images/work/rahat-desktop.webp') },
+  },
+  {
     slug: 'ai-world',
     title: 'AI in Business',
     tag: 'EdTech · Learning portal',
