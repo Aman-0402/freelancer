@@ -447,12 +447,13 @@ export const PROJECTS: Project[] = [
     title: 'Nagina',
     tag: 'Jewellery website · Demo',
     blurb:
-      'Demo website for a jewellery shop: design a ring in 3D with stones that sparkle, see every part of the price, and send it on WhatsApp.',
+      'Demo website for a jewellery shop: design a ring in 3D with stones that sparkle, view it in shop, day or diya light, get three suggestions for an occasion and budget, see every part of the price, and send it on WhatsApp.',
     live: 'https://aman-0402.github.io/Nagina/',
     github: 'https://github.com/Aman-0402/Nagina',
     stack: ['React', 'TypeScript', 'Three.js', 'Vite', 'GitHub Pages'],
     highlights: [
-      'Choose setting, stone, shape, carats, gold and size, and turn the ring in 3D.',
+      'Choose setting, stone, shape, carats, gold and size, turn the ring in 3D and see it in shop, day or diya light.',
+      'A finder suggests three pieces from an occasion, a look and a budget.',
       'The price is split the way a jeweller writes it: gold by weight, making, stones and GST.',
       'A ring size finder that uses a bank card on the phone screen, and an old gold exchange estimate.',
       'Sample rates and prices. No payments and nothing stored on a server.',
