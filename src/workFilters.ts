@@ -15,7 +15,7 @@ export const WORK_FILTERS: WorkFilter[] = [
   { id: 'client', label: 'Client sites', match: (p) => !tagHas(p, /Demo/i) && tagHas(p, /Business website|E-commerce|Restaurant/i) },
   { id: 'demos', label: 'Demo sites', match: (p) => tagHas(p, /Demo/i) },
   { id: 'edtech', label: 'EdTech', match: (p) => tagHas(p, /EdTech/i) },
-  { id: 'personal', label: 'Personal', match: (p) => tagHas(p, /Personal site/i) },
+  { id: 'personal', label: 'Personal', match: (p) => tagHas(p, /Personal (site|app)/i) },
 ]
 
 export function filterProjects(projects: Project[], id: string): Project[] {

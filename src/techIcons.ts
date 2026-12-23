@@ -42,6 +42,7 @@ import {
   siThreedotjs,
   siTypescript,
   siVite,
+  siPwa,
 } from 'simple-icons'
 
 /** What each tech does in the project, shown under its name. */
@@ -96,6 +97,7 @@ const KINDS: Record<string, string> = {
   linux: 'Servers',
   cisco: 'Networking',
   docker: 'Containers',
+  pwa: 'Installable app',
 }
 
 export function techKind(name: string): string {
@@ -123,6 +125,7 @@ const ICONS: Record<string, SimpleIcon> = {
   i18next: siI18next,
   pyodide: siPython,
   vite: siVite,
+  pwa: siPwa,
   // The Pages mark is a tiny wordmark; the GitHub mark reads at chip size.
   'github pages': siGithub,
   razorpay: siRazorpay,
