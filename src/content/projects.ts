@@ -562,13 +562,14 @@ export const PROJECTS: Project[] = [
     title: 'Lamha',
     tag: 'Watch shop website · Demo',
     blurb:
-      'Demo website for a watch shop: a 3D watch that keeps the real time, nine styles from dress to smart, a chain strap, a builder with a live price, a moment to set on the dial and the back, and a wrist fit guide.',
+      'Demo website for a watch shop: a 3D watch that keeps the real time and a Lights off button that makes its lume glow, a finder that picks a watch from your wrist and budget, nine styles from dress to smart, a builder with a live price, a moment to set on the dial and the back, and a wrist fit guide.',
     live: 'https://aman-0402.github.io/Lamha/',
     github: 'https://github.com/Aman-0402/Lamha',
     stack: ['React', 'TypeScript', 'Three.js', 'Vite', 'GitHub Pages'],
     highlights: [
       'A watch built from curves in 3D: nine styles (dress, diver, chronograph, digital LCD and smart), four metals, five dials and six straps including a curb chain, with hands that keep the real time.',
       'A Collection page that opens each style in 3D, a builder that prices case, movement, glass and water rating line by line, and a watch-dial loading page.',
+      'Switch the lights off on any 3D watch and the lume on the dial and hands glows. A finder on Home picks a watch from what you do in it, your budget, your look and your wrist.',
       'Set the minute the hands stop at and write two lines for the back, then turn the watch over to see the engraving.',
       'A wrist fit guide that draws the watch on your wrist to scale, plus water rating and service date guides. Sample prices, no online payment.',
     ],
