@@ -279,10 +279,32 @@ ${projects.join('\n')}
 `
 }
 
+/**
+ * For a demo's start page: the live demo link and every feature, by group, so a crawler or an AI assistant that does not run
+ * JavaScript can read what the page offers. Empty for any other page.
+ */
+function startPageDetail(path: string): string {
+  const slug = /^\/work\/([^/]+)\/start$/.exec(path)?.[1]
+  const needs = slug ? NEEDS[slug] : undefined
+  const project = PROJECTS.find((p) => p.slug === slug)
+  if (!needs || !project) return ''
+  const list = (title: string, items: readonly (readonly [string, string, true?])[]) =>
+    `<h2>${title}</h2><ul>${items.map(([tier, text, quote]) => `<li>${esc(text)} (${tier} plan${quote ? ', priced separately' : ''})</li>`).join('')}</ul>`
+  const demo = project.live ? `<p>Live demo of the site: <a href="${project.live}">${esc(project.title)}</a></p>` : ''
+  return (
+    demo +
+    list('Frontend: what visitors see', needs.frontend) +
+    list('Backend and database', needs.backend) +
+    list('Admin dashboard', needs.admin) +
+    list('Integrations', needs.integrations) +
+    `<h2>What we need from you</h2><ul>${needs.provide.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`
+  )
+}
+
 /** Plain HTML summary of a page for crawlers that don't run JavaScript. */
 export function noscriptHtml(meta: PageMeta): string {
   const links = PAGES.filter((p) => !p.path.startsWith('/work/'))
     .map((p) => `<a href="${canonical(p.path)}">${esc(p.title.split(' — ')[0])}</a>`)
     .join(' · ')
-  return `<noscript><h1>${esc(meta.title)}</h1><p>${esc(meta.description)}</p><p>Aman Raj (Aman-0402) · Freelance full-stack developer & AI trainer · Vadodara, Gujarat, India · ${esc(PROFILE.phone.display)}</p><nav>${links}</nav></noscript>`
+  return `<noscript><h1>${esc(meta.title)}</h1><p>${esc(meta.description)}</p><p>Aman Raj (Aman-0402) · Freelance full-stack developer & AI trainer · Vadodara, Gujarat, India · ${esc(PROFILE.phone.display)}</p>${startPageDetail(meta.path)}<nav>${links}</nav></noscript>`
 }

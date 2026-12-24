@@ -23,7 +23,18 @@ import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { HINDI, LANGUAGES, seconds, textOf, VIDEO_SCRIPTS, WORDS_PER_SECOND, wordCount } from '../src/content/videoScripts.ts'
+import {
+  AI_NOTE,
+  AI_NOTE_HI,
+  HINDI,
+  LANGUAGES,
+  scriptLinks,
+  seconds,
+  textOf,
+  VIDEO_SCRIPTS,
+  WORDS_PER_SECOND,
+  wordCount,
+} from '../src/content/videoScripts.ts'
 
 const CHROME = process.env.CHROME ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe'
 const OUT = fileURLToPath(new URL('../pdf/', import.meta.url))
@@ -32,21 +43,25 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, 
 const secs = (text) => Math.round(text.trim().split(/\s+/).length / WORDS_PER_SECOND)
 
 const CSS = `
-@page { size: A4; margin: 12mm 16mm }
+@page { size: A4; margin: 9mm 14mm }
 * { box-sizing: border-box }
-body { margin: 0; color: #1c1530; font: 11pt/1.5 "Segoe UI", "Nirmala UI", Arial, sans-serif }
-h1 { margin: 0 0 1.5mm; font: 600 22pt/1.1 Georgia, serif }
+body { margin: 0; color: #1c1530; font: 10pt/1.42 "Segoe UI", "Nirmala UI", Arial, sans-serif }
+h1 { margin: 0 0 1mm; font: 600 19pt/1.1 Georgia, serif }
 html[lang='hi'] h1 { line-height: 1.35 }
-.meta { margin: 0 0 5mm; color: #5d5675; font-size: 10pt }
-.lang { margin: 0 0 4mm; padding: 3.5mm 5mm 2.5mm; border: 1px solid #d9d3ea; border-radius: 3mm; break-inside: avoid }
-.lang h2 { margin: 0 0 3mm; font: 700 12pt/1.2 "Segoe UI", Arial, sans-serif; color: #5b2fb3 }
+.meta { margin: 0 0 3mm; color: #5d5675; font-size: 10pt }
+.lang { margin: 0 0 2.5mm; padding: 2.5mm 4.5mm 1.5mm; border: 1px solid #d9d3ea; border-radius: 3mm; break-inside: avoid }
+.lang h2 { margin: 0 0 2mm; font: 700 12pt/1.2 "Segoe UI", Arial, sans-serif; color: #5b2fb3 }
 .lang h2 span { margin-left: 2mm; font-weight: 400; color: #5d5675; font-size: 9.5pt }
-.part { margin: 0 0 3mm }
+.part { margin: 0 0 2mm }
 .part b { display: block; margin-bottom: 0.6mm; font-size: 9.5pt; color: #5d5675; font-weight: 600 }
 .part p { margin: 0 }
-.notes { margin: 0; padding: 3.5mm 5mm; border-radius: 3mm; background: #f3f0fa; font-size: 9.5pt; color: #3b3358 }
+.links { margin: 0 0 2.5mm; padding: 2mm 4.5mm; border: 1px solid #d9d3ea; border-radius: 3mm; font-size: 9.5pt; color: #3b3358; break-inside: avoid }
+.links ul { margin: 1mm 0 1.5mm; padding-left: 5mm }
+.links a { color: #5b2fb3; word-break: break-all }
+.links p { margin: 0; font-size: 9pt; color: #5d5675 }
+.notes { margin: 0; padding: 2.5mm 4.5mm; border-radius: 3mm; background: #f3f0fa; font-size: 9.5pt; color: #3b3358 }
 .notes ul { margin: 1mm 0 0; padding-left: 5mm }
-footer { margin-top: 4mm; color: #7a7490; font-size: 8pt }
+footer { margin-top: 2.5mm; color: #7a7490; font-size: 8pt }
 `
 
 function page(s) {
@@ -63,6 +78,9 @@ function page(s) {
 <h1>${esc(s.business)}${s.slug === 'general' ? ': one video for every business' : ''}</h1>
 <p class="meta">Video script · under 60 seconds · two parts · English and Hinglish${s.slug === 'general' ? '' : ` · demo: ${esc(s.slug)}`}</p>
 ${langs}
+<div class="links"><b>Hosted links</b><ul>${scriptLinks(s.slug)
+    .map((l) => `<li>${esc(l.label)}: <a href="${l.url}">${l.url}</a></li>`)
+    .join('')}</ul><p>${esc(AI_NOTE)}</p></div>
 <div class="notes"><b>Recording notes</b><ul>
 <li>Speak at a calm pace, about ${WORDS_PER_SECOND} words a second. Hinglish is the version most clients prefer.</li>
 <li>${s.slug === 'general' ? 'Show the start page while part 2 is read.' : 'Show the demo site while part 2 is read, in the order the features are named.'}</li>
@@ -84,6 +102,9 @@ function hindiPage(s) {
 <div class="part"><b>भाग 1: वेबसाइट क्यों ज़रूरी है (लगभग ${secs(t.why)} सेकंड)</b><p>${esc(t.why)}</p></div>
 <div class="part"><b>भाग 2: हम क्या बनाते हैं (लगभग ${secs(t.build)} सेकंड)</b><p>${esc(t.build)}</p></div>
 <div class="part"><b>समापन (लगभग ${secs(t.close)} सेकंड)</b><p>${esc(t.close)}</p></div></section>
+<div class="links"><b>होस्ट किए गए लिंक</b><ul>${scriptLinks(s.slug)
+    .map((l) => `<li>${esc(l.labelHi)}: <a href="${l.url}">${l.url}</a></li>`)
+    .join('')}</ul><p>${esc(AI_NOTE_HI)}</p></div>
 <div class="notes"><b>रिकॉर्डिंग के लिए सुझाव</b><ul>
 <li>शांत गति से बोलिए, लगभग ${WORDS_PER_SECOND} शब्द प्रति सेकंड।</li>
 <li>${general ? 'भाग 2 पढ़ते समय स्टार्ट पेज दिखाइए।' : 'भाग 2 पढ़ते समय डेमो साइट दिखाइए, उसी क्रम में जिसमें फ़ीचर बताए जा रहे हैं।'}</li>

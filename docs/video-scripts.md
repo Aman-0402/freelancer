@@ -4,6 +4,8 @@ One short video for each kind of business, shown on that business's "start a sit
 
 Every video is written three times: in English, in Hinglish (Hindi in English letters, mixed with English words) and in Hindi (Devanagari script, for Hindi-speaking clients). Record the Hinglish one for most clients.
 
+Every script lists the hosted links of its pages. For an AI assistant or video tool: open the links, read the pages, and use the live demo to show each feature named in part 2. Use only what the pages show. Do not add features, claims or prices that are not there, and do not talk about price in the video.
+
 Read at a calm pace, about 2.2 words a second. Show the demo site while part 2 is read, in the order the features are named. End every video with the closing line.
 
 This file is made from `src/content/videoScripts.ts`. Change the scripts there, then run `node --experimental-strip-types scripts/make-video-scripts.mjs`. The PDFs in `pdf/` are made by `scripts/make-video-pdfs.mjs`.
@@ -11,6 +13,11 @@ This file is made from `src/content/videoScripts.ts`. Change the scripts there, 
 ## Any business (one video for all)
 
 Demo: `general`.
+
+Hosted links:
+
+- Work page (open any demo, then its start page): https://aman-0402.github.io/freelancer/work/
+- Services page (plans and add-ons): https://aman-0402.github.io/freelancer/services/
 
 ### English, about 43 seconds, 94 words
 
@@ -58,6 +65,11 @@ Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein 
 
 Demo: `aangan-utsav`.
 
+Hosted links:
+
+- Start page (the page this video sits on, every feature listed): https://aman-0402.github.io/freelancer/work/aangan-utsav/start/
+- Live demo site (show it while part 2 is read): https://aman-0402.github.io/AanganUtsav/
+
 ### English, about 49 seconds, 107 words
 
 **Part 1, why a website matters (about 19 seconds)**
@@ -103,6 +115,11 @@ Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein 
 ## Clinic
 
 Demo: `careuhere`.
+
+Hosted links:
+
+- Start page (the page this video sits on, every feature listed): https://aman-0402.github.io/freelancer/work/careuhere/start/
+- Live demo site (show it while part 2 is read): https://aman-0402.github.io/CareUHere/
 
 ### English, about 45 seconds, 100 words
 
@@ -150,6 +167,11 @@ Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein 
 
 Demo: `swaadghar`.
 
+Hosted links:
+
+- Start page (the page this video sits on, every feature listed): https://aman-0402.github.io/freelancer/work/swaadghar/start/
+- Live demo site (show it while part 2 is read): https://aman-0402.github.io/SwaadGhar/
+
 ### English, about 48 seconds, 105 words
 
 **Part 1, why a website matters (about 15 seconds)**
@@ -195,6 +217,11 @@ Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein 
 ## Coaching centre
 
 Demo: `padhaipoint`.
+
+Hosted links:
+
+- Start page (the page this video sits on, every feature listed): https://aman-0402.github.io/freelancer/work/padhaipoint/start/
+- Live demo site (show it while part 2 is read): https://aman-0402.github.io/PadhaiPoint/
 
 ### English, about 46 seconds, 102 words
 
@@ -242,6 +269,11 @@ Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein 
 
 Demo: `nikhaar`.
 
+Hosted links:
+
+- Start page (the page this video sits on, every feature listed): https://aman-0402.github.io/freelancer/work/nikhaar/start/
+- Live demo site (show it while part 2 is read): https://aman-0402.github.io/Nikhaar/
+
 ### English, about 49 seconds, 108 words
 
 **Part 1, why a website matters (about 19 seconds)**
@@ -287,6 +319,11 @@ Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein 
 ## Gym
 
 Demo: `fitakhada`.
+
+Hosted links:
+
+- Start page (the page this video sits on, every feature listed): https://aman-0402.github.io/freelancer/work/fitakhada/start/
+- Live demo site (show it while part 2 is read): https://aman-0402.github.io/FitAkhada/
 
 ### English, about 46 seconds, 101 words
 
@@ -334,6 +371,11 @@ Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein 
 
 Demo: `safarsathi`.
 
+Hosted links:
+
+- Start page (the page this video sits on, every feature listed): https://aman-0402.github.io/freelancer/work/safarsathi/start/
+- Live demo site (show it while part 2 is read): https://aman-0402.github.io/SafarSathi/
+
 ### English, about 45 seconds, 99 words
 
 **Part 1, why a website matters (about 15 seconds)**
@@ -379,6 +421,11 @@ Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein 
 ## Real estate agency
 
 Demo: `aashiyana`.
+
+Hosted links:
+
+- Start page (the page this video sits on, every feature listed): https://aman-0402.github.io/freelancer/work/aashiyana/start/
+- Live demo site (show it while part 2 is read): https://aman-0402.github.io/Aashiyana/
 
 ### English, about 45 seconds, 99 words
 
@@ -426,6 +473,11 @@ Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein 
 
 Demo: `rangrez`.
 
+Hosted links:
+
+- Start page (the page this video sits on, every feature listed): https://aman-0402.github.io/freelancer/work/rangrez/start/
+- Live demo site (show it while part 2 is read): https://aman-0402.github.io/Rangrez/
+
 ### English, about 48 seconds, 105 words
 
 **Part 1, why a website matters (about 18 seconds)**
@@ -471,6 +523,11 @@ Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein 
 ## Print shop
 
 Demo: `chhapai`.
+
+Hosted links:
+
+- Start page (the page this video sits on, every feature listed): https://aman-0402.github.io/freelancer/work/chhapai/start/
+- Live demo site (show it while part 2 is read): https://aman-0402.github.io/Chhapai/
 
 ### English, about 45 seconds, 100 words
 
@@ -518,6 +575,11 @@ Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein 
 
 Demo: `kshan`.
 
+Hosted links:
+
+- Start page (the page this video sits on, every feature listed): https://aman-0402.github.io/freelancer/work/kshan/start/
+- Live demo site (show it while part 2 is read): https://aman-0402.github.io/Kshan/
+
 ### English, about 45 seconds, 99 words
 
 **Part 1, why a website matters (about 15 seconds)**
@@ -563,6 +625,11 @@ Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein 
 ## Wedding planner
 
 Demo: `saatphere`.
+
+Hosted links:
+
+- Start page (the page this video sits on, every feature listed): https://aman-0402.github.io/freelancer/work/saatphere/start/
+- Live demo site (show it while part 2 is read): https://aman-0402.github.io/SaatPhere/
 
 ### English, about 45 seconds, 98 words
 
@@ -610,6 +677,11 @@ Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein 
 
 Demo: `naksha`.
 
+Hosted links:
+
+- Start page (the page this video sits on, every feature listed): https://aman-0402.github.io/freelancer/work/naksha/start/
+- Live demo site (show it while part 2 is read): https://aman-0402.github.io/Naksha/
+
 ### English, about 44 seconds, 96 words
 
 **Part 1, why a website matters (about 14 seconds)**
@@ -655,6 +727,11 @@ Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein 
 ## Bakery and sweet shop
 
 Demo: `mithaas`.
+
+Hosted links:
+
+- Start page (the page this video sits on, every feature listed): https://aman-0402.github.io/freelancer/work/mithaas/start/
+- Live demo site (show it while part 2 is read): https://aman-0402.github.io/Mithaas/
 
 ### English, about 44 seconds, 96 words
 
@@ -702,6 +779,11 @@ Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein 
 
 Demo: `nagina`.
 
+Hosted links:
+
+- Start page (the page this video sits on, every feature listed): https://aman-0402.github.io/freelancer/work/nagina/start/
+- Live demo site (show it while part 2 is read): https://aman-0402.github.io/Nagina/
+
 ### English, about 41 seconds, 91 words
 
 **Part 1, why a website matters (about 14 seconds)**
@@ -747,6 +829,11 @@ Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein 
 ## Pizza shop
 
 Demo: `yum-pizza`.
+
+Hosted links:
+
+- Start page (the page this video sits on, every feature listed): https://aman-0402.github.io/freelancer/work/yum-pizza/start/
+- Live demo site (show it while part 2 is read): https://aman-0402.github.io/YumPizza/
 
 ### English, about 45 seconds, 99 words
 
@@ -794,6 +881,11 @@ Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein 
 
 Demo: `ustaad`.
 
+Hosted links:
+
+- Start page (the page this video sits on, every feature listed): https://aman-0402.github.io/freelancer/work/ustaad/start/
+- Live demo site (show it while part 2 is read): https://aman-0402.github.io/Ustaad/
+
 ### English, about 45 seconds, 99 words
 
 **Part 1, why a website matters (about 16 seconds)**
@@ -839,6 +931,11 @@ Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein 
 ## Homestay
 
 Demo: `vishram`.
+
+Hosted links:
+
+- Start page (the page this video sits on, every feature listed): https://aman-0402.github.io/freelancer/work/vishram/start/
+- Live demo site (show it while part 2 is read): https://aman-0402.github.io/Vishram/
 
 ### English, about 44 seconds, 97 words
 
@@ -886,6 +983,11 @@ Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein 
 
 Demo: `kilkari`.
 
+Hosted links:
+
+- Start page (the page this video sits on, every feature listed): https://aman-0402.github.io/freelancer/work/kilkari/start/
+- Live demo site (show it while part 2 is read): https://aman-0402.github.io/Kilkari/
+
 ### English, about 44 seconds, 96 words
 
 **Part 1, why a website matters (about 15 seconds)**
@@ -931,6 +1033,11 @@ Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein 
 ## Opticians
 
 Demo: `drishti`.
+
+Hosted links:
+
+- Start page (the page this video sits on, every feature listed): https://aman-0402.github.io/freelancer/work/drishti/start/
+- Live demo site (show it while part 2 is read): https://aman-0402.github.io/Drishti/
 
 ### English, about 44 seconds, 97 words
 
@@ -978,6 +1085,11 @@ Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein 
 
 Demo: `lamha`.
 
+Hosted links:
+
+- Start page (the page this video sits on, every feature listed): https://aman-0402.github.io/freelancer/work/lamha/start/
+- Live demo site (show it while part 2 is read): https://aman-0402.github.io/Lamha/
+
 ### English, about 43 seconds, 94 words
 
 **Part 1, why a website matters (about 15 seconds)**
@@ -1024,6 +1136,11 @@ Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein 
 
 Demo: `muskaan`.
 
+Hosted links:
+
+- Start page (the page this video sits on, every feature listed): https://aman-0402.github.io/freelancer/work/muskaan/start/
+- Live demo site (show it while part 2 is read): https://aman-0402.github.io/Muskaan/
+
 ### English, about 43 seconds, 94 words
 
 **Part 1, why a website matters (about 15 seconds)**
@@ -1069,6 +1186,11 @@ Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein 
 ## Bone, joint and back clinic
 
 Demo: `rahat`.
+
+Hosted links:
+
+- Start page (the page this video sits on, every feature listed): https://aman-0402.github.io/freelancer/work/rahat/start/
+- Live demo site (show it while part 2 is read): https://aman-0402.github.io/Rahat/
 
 ### English, about 44 seconds, 96 words
 

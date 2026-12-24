@@ -15,11 +15,15 @@
  * client and demo projects belong to their owners.
  */
 
+import { canonical, PAGES } from '../seo'
 import { describe, expect, it } from 'vitest'
 import docs from '../../docs/video-scripts.md?raw'
 import { NEEDS } from './needs'
 import { PROJECTS } from './projects'
 import {
+  AI_NOTE,
+  AI_NOTE_HI,
+  DEMO_REPO,
   HINDI,
   HINGLISH,
   LANGUAGES,
@@ -27,6 +31,8 @@ import {
   SCRIPT_CLOSE,
   SCRIPT_CLOSE_HI,
   SCRIPT_CLOSE_HINDI,
+  scriptLinks,
+  SITE,
   scriptsMarkdown,
   seconds,
   textOf,
@@ -124,5 +130,44 @@ describe('Hindi scripts (Devanagari)', () => {
   it('never talks price', () => {
     const all = VIDEO_SCRIPTS.map((s) => Object.values(HINDI[s.slug]).join(' ')).join(' ') + SCRIPT_CLOSE_HINDI
     expect(all).not.toMatch(/₹|रुपय|रुपए|कीमत|दाम|मूल्य|मुफ़्त|मुफ्त|फ़्री|फ्री|सस्ता|सस्ती|ख़र्च|खर्च|छूट|डिस्काउंट|प्राइस|कॉस्ट|स्टार्टर|बेसिक|प्रीमियम/)
+  })
+})
+
+describe('Hosted links', () => {
+  it('points each demo script at its real start page and live demo', () => {
+    for (const s of VIDEO_SCRIPTS.filter((x) => x.slug !== 'general')) {
+      const project = PROJECTS.find((p) => p.slug === s.slug)
+      expect(project?.live, s.slug).toBeTruthy()
+      const [start, demo] = scriptLinks(s.slug)
+      expect(demo.url, s.slug).toBe(project?.live)
+      expect(start.url, s.slug).toBe(canonical(`/work/${s.slug}/start`))
+      expect(
+        PAGES.some((p) => p.path === `/work/${s.slug}/start`),
+        s.slug,
+      ).toBe(true)
+    }
+    expect(Object.keys(DEMO_REPO).sort()).toEqual(
+      VIDEO_SCRIPTS.filter((x) => x.slug !== 'general')
+        .map((x) => x.slug)
+        .sort(),
+    )
+  })
+  it('uses only public https links on the hosted site, never localhost', () => {
+    for (const s of VIDEO_SCRIPTS) {
+      const links = scriptLinks(s.slug)
+      expect(links.length, s.slug).toBeGreaterThanOrEqual(2)
+      for (const l of links) {
+        expect(l.url, s.slug).toMatch(new RegExp(`^${SITE.replace(/\./g, '\\.')}/[A-Za-z0-9._-]+/`))
+        expect(l.url, s.slug).not.toMatch(/localhost|127\.0\.0\.1/)
+        expect(l.label.length, s.slug).toBeGreaterThan(5)
+        expect(l.labelHi, s.slug).toMatch(/[\u0900-\u097F]/)
+      }
+    }
+  })
+  it('lists the links and the AI note in the document', () => {
+    const md = scriptsMarkdown()
+    expect(md).toContain(AI_NOTE)
+    for (const s of VIDEO_SCRIPTS) for (const l of scriptLinks(s.slug)) expect(md).toContain(l.url)
+    expect(AI_NOTE_HI).toMatch(/[\u0900-\u097F]/)
   })
 })

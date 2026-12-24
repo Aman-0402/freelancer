@@ -327,6 +327,78 @@ export const HINDI: Record<string, { business: string; why: string; build: strin
   },
 }
 
+/** Where the videos and pages are hosted. Public links only: an AI assistant or video tool can open them. */
+export const SITE = 'https://aman-0402.github.io'
+
+/** The repository (and so the address) of each demo's live site: `${SITE}/<repo>/`. A test checks these against projects.ts. */
+export const DEMO_REPO: Record<string, string> = {
+  'aangan-utsav': 'AanganUtsav',
+  careuhere: 'CareUHere',
+  swaadghar: 'SwaadGhar',
+  padhaipoint: 'PadhaiPoint',
+  nikhaar: 'Nikhaar',
+  fitakhada: 'FitAkhada',
+  safarsathi: 'SafarSathi',
+  aashiyana: 'Aashiyana',
+  rangrez: 'Rangrez',
+  chhapai: 'Chhapai',
+  kshan: 'Kshan',
+  saatphere: 'SaatPhere',
+  naksha: 'Naksha',
+  mithaas: 'Mithaas',
+  nagina: 'Nagina',
+  'yum-pizza': 'YumPizza',
+  ustaad: 'Ustaad',
+  vishram: 'Vishram',
+  kilkari: 'Kilkari',
+  drishti: 'Drishti',
+  lamha: 'Lamha',
+  muskaan: 'Muskaan',
+  rahat: 'Rahat',
+}
+
+export interface ScriptLink {
+  label: string
+  /** The same label in Hindi, for the Hindi PDF. */
+  labelHi: string
+  url: string
+}
+
+/**
+ * The hosted pages a script belongs with, so a person or an AI tool can open them and see what the video talks about:
+ * the demo's start page (the page the video sits on, with every feature in a list) and the live demo. The general video
+ * has the Work page (pick any demo) and the Services page (plans and add-ons).
+ */
+export function scriptLinks(slug: string): ScriptLink[] {
+  if (slug === 'general')
+    return [
+      {
+        label: 'Work page (open any demo, then its start page)',
+        labelHi: 'वर्क पेज (कोई भी डेमो खोलिए, फिर उसका स्टार्ट पेज)',
+        url: `${SITE}/freelancer/work/`,
+      },
+      { label: 'Services page (plans and add-ons)', labelHi: 'सर्विसेज़ पेज (प्लान और एड-ऑन)', url: `${SITE}/freelancer/services/` },
+    ]
+  return [
+    {
+      label: 'Start page (the page this video sits on, every feature listed)',
+      labelHi: 'स्टार्ट पेज (जिस पेज पर यह वीडियो लगेगा, हर फ़ीचर की सूची के साथ)',
+      url: `${SITE}/freelancer/work/${slug}/start/`,
+    },
+    {
+      label: 'Live demo site (show it while part 2 is read)',
+      labelHi: 'लाइव डेमो साइट (भाग 2 पढ़ते समय इसे दिखाइए)',
+      url: `${SITE}/${DEMO_REPO[slug]}/`,
+    },
+  ]
+}
+
+/** One line for an AI assistant or video tool that is given a script. */
+export const AI_NOTE =
+  'For an AI assistant or video tool: open the links, read the pages, and use the live demo to show each feature named in part 2. Use only what the pages show. Do not add features, claims or prices that are not there, and do not talk about price in the video.'
+export const AI_NOTE_HI =
+  'AI असिस्टेंट या वीडियो टूल के लिए: लिंक खोलिए, पेज पढ़िए, और भाग 2 में जो फ़ीचर बताए गए हैं उन्हें लाइव डेमो पर दिखाइए। सिर्फ़ वही इस्तेमाल कीजिए जो पेज पर है। कोई फ़ीचर, दावा या कीमत अपनी तरफ़ से मत जोड़िए, और वीडियो में कीमत की बात मत कीजिए।'
+
 export const LANGUAGES: { id: Language; name: string }[] = [
   { id: 'en', name: 'English' },
   { id: 'hinglish', name: 'Hinglish' },
@@ -532,6 +604,8 @@ export function scriptsMarkdown(list: VideoScript[] = VIDEO_SCRIPTS): string {
     '',
     'Every video is written three times: in English, in Hinglish (Hindi in English letters, mixed with English words) and in Hindi (Devanagari script, for Hindi-speaking clients). Record the Hinglish one for most clients.',
     '',
+    `Every script lists the hosted links of its pages. ${AI_NOTE}`,
+    '',
     `Read at a calm pace, about ${WORDS_PER_SECOND} words a second. Show the demo site while part 2 is read, in the order the features are named. End every video with the closing line.`,
     '',
     'This file is made from `src/content/videoScripts.ts`. Change the scripts there, then run `node --experimental-strip-types scripts/make-video-scripts.mjs`. The PDFs in `pdf/` are made by `scripts/make-video-pdfs.mjs`.',
@@ -539,6 +613,7 @@ export function scriptsMarkdown(list: VideoScript[] = VIDEO_SCRIPTS): string {
   ]
   for (const s of list) {
     out.push(`## ${s.business}${s.slug === 'general' ? ' (one video for all)' : ''}`, '', `Demo: \`${s.slug}\`.`, '')
+    out.push('Hosted links:', '', ...scriptLinks(s.slug).map((l) => `- ${l.label}: ${l.url}`), '')
     for (const { id, name } of LANGUAGES) {
       const t = textOf(s, id)
       out.push(
