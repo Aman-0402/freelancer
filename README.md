@@ -47,3 +47,7 @@ Sample sites for local businesses, shown to owners to sell them a website.
 ## Contact
 
 Use the enquiry form on the Contact page.
+
+## Copyright and license
+
+Copyright (c) 2026 Aman Raj (GitHub: Aman-0402). All rights reserved. You may view the live site, but the code, design and text may not be copied, reused or used to train or prompt AI tools without written permission. See [LICENSE](LICENSE). Libraries, fonts and images keep their own licenses, and client and demo names and screenshots belong to their owners.
