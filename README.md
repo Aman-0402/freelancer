@@ -18,31 +18,33 @@ Websites, SaaS products and training, by Aman Raj (Aman-0402).
 
 ## Demo websites
 
-Sample sites for local businesses, shown to owners to sell them a website.
+Sample sites for local businesses, shown to owners to sell them a website. Each one has a start page where a client sees the whole demo, ticks the features they need and sends them on WhatsApp.
 
-| Demo | Business | Link |
-|---|---|---|
-| Nikhaar | Salon | https://aman-0402.github.io/Nikhaar/ |
-| FitAkhada | Gym | https://aman-0402.github.io/FitAkhada/ |
-| SafarSathi | Taxi service | https://aman-0402.github.io/SafarSathi/ |
-| Aashiyana | Real estate | https://aman-0402.github.io/Aashiyana/ |
-| Rangrez | Clothing boutique | https://aman-0402.github.io/Rangrez/ |
-| SwaadGhar | Restaurant | https://aman-0402.github.io/SwaadGhar/ |
-| PadhaiPoint | Coaching centre | https://aman-0402.github.io/PadhaiPoint/ |
-| AanganUtsav | Event decoration | https://aman-0402.github.io/AanganUtsav/ |
-| CareUHere | Clinic | https://aman-0402.github.io/CareUHere/ |
-| Chhapai | Print shop | https://aman-0402.github.io/Chhapai/ |
-| Kshan | Photo studio | https://aman-0402.github.io/Kshan/ |
-| SaatPhere | Wedding planner | https://aman-0402.github.io/SaatPhere/ |
-| Naksha | Interior design | https://aman-0402.github.io/Naksha/ |
-| Mithaas | Bakery | https://aman-0402.github.io/Mithaas/ |
-| Nagina | Jewellery shop | https://aman-0402.github.io/Nagina/ |
-| Yum Pizza | Pizza shop | https://aman-0402.github.io/YumPizza/ |
-| Ustaad | Car and bike service | https://aman-0402.github.io/Ustaad/ |
-| Vishram | Hill homestay | https://aman-0402.github.io/Vishram/ |
-| Kilkari | Preschool | https://aman-0402.github.io/Kilkari/ |
-| Drishti | Opticians | https://aman-0402.github.io/Drishti/ |
-| Lamha | Watch shop | https://aman-0402.github.io/Lamha/ |
+| Demo | Business | Live demo | Start a site like this |
+|---|---|---|---|
+| Nikhaar | Salon | https://aman-0402.github.io/Nikhaar/ | https://aman-0402.github.io/freelancer/work/nikhaar/start/ |
+| FitAkhada | Gym | https://aman-0402.github.io/FitAkhada/ | https://aman-0402.github.io/freelancer/work/fitakhada/start/ |
+| SafarSathi | Taxi service | https://aman-0402.github.io/SafarSathi/ | https://aman-0402.github.io/freelancer/work/safarsathi/start/ |
+| Aashiyana | Real estate | https://aman-0402.github.io/Aashiyana/ | https://aman-0402.github.io/freelancer/work/aashiyana/start/ |
+| Rangrez | Clothing boutique | https://aman-0402.github.io/Rangrez/ | https://aman-0402.github.io/freelancer/work/rangrez/start/ |
+| SwaadGhar | Restaurant | https://aman-0402.github.io/SwaadGhar/ | https://aman-0402.github.io/freelancer/work/swaadghar/start/ |
+| PadhaiPoint | Coaching centre | https://aman-0402.github.io/PadhaiPoint/ | https://aman-0402.github.io/freelancer/work/padhaipoint/start/ |
+| AanganUtsav | Event decoration | https://aman-0402.github.io/AanganUtsav/ | https://aman-0402.github.io/freelancer/work/aangan-utsav/start/ |
+| CareUHere | Clinic | https://aman-0402.github.io/CareUHere/ | https://aman-0402.github.io/freelancer/work/careuhere/start/ |
+| Chhapai | Print shop | https://aman-0402.github.io/Chhapai/ | https://aman-0402.github.io/freelancer/work/chhapai/start/ |
+| Kshan | Photo studio | https://aman-0402.github.io/Kshan/ | https://aman-0402.github.io/freelancer/work/kshan/start/ |
+| SaatPhere | Wedding planner | https://aman-0402.github.io/SaatPhere/ | https://aman-0402.github.io/freelancer/work/saatphere/start/ |
+| Naksha | Interior design | https://aman-0402.github.io/Naksha/ | https://aman-0402.github.io/freelancer/work/naksha/start/ |
+| Mithaas | Bakery | https://aman-0402.github.io/Mithaas/ | https://aman-0402.github.io/freelancer/work/mithaas/start/ |
+| Nagina | Jewellery shop | https://aman-0402.github.io/Nagina/ | https://aman-0402.github.io/freelancer/work/nagina/start/ |
+| Yum Pizza | Pizza shop | https://aman-0402.github.io/YumPizza/ | https://aman-0402.github.io/freelancer/work/yum-pizza/start/ |
+| Ustaad | Car and bike service | https://aman-0402.github.io/Ustaad/ | https://aman-0402.github.io/freelancer/work/ustaad/start/ |
+| Vishram | Hill homestay | https://aman-0402.github.io/Vishram/ | https://aman-0402.github.io/freelancer/work/vishram/start/ |
+| Kilkari | Preschool | https://aman-0402.github.io/Kilkari/ | https://aman-0402.github.io/freelancer/work/kilkari/start/ |
+| Drishti | Opticians | https://aman-0402.github.io/Drishti/ | https://aman-0402.github.io/freelancer/work/drishti/start/ |
+| Lamha | Watch shop | https://aman-0402.github.io/Lamha/ | https://aman-0402.github.io/freelancer/work/lamha/start/ |
+| Muskaan | Dental clinic | https://aman-0402.github.io/Muskaan/ | https://aman-0402.github.io/freelancer/work/muskaan/start/ |
+| Rahat | Bone, joint and back clinic | https://aman-0402.github.io/Rahat/ | https://aman-0402.github.io/freelancer/work/rahat/start/ |
 
 ## Contact
 
