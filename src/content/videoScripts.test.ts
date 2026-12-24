@@ -19,7 +19,18 @@ import { describe, expect, it } from 'vitest'
 import docs from '../../docs/video-scripts.md?raw'
 import { NEEDS } from './needs'
 import { PROJECTS } from './projects'
-import { MAX_SECONDS, SCRIPT_CLOSE, scriptsMarkdown, seconds, VIDEO_SCRIPTS, words } from './videoScripts'
+import {
+  HINGLISH,
+  LANGUAGES,
+  MAX_SECONDS,
+  SCRIPT_CLOSE,
+  SCRIPT_CLOSE_HI,
+  scriptsMarkdown,
+  seconds,
+  textOf,
+  VIDEO_SCRIPTS,
+  words,
+} from './videoScripts'
 
 const demos = PROJECTS.filter((p) => p.tag.includes('Demo'))
 
@@ -53,5 +64,37 @@ describe('video scripts', () => {
   it('keeps docs/video-scripts.md in step with the scripts', () => {
     const file = docs.replace(/\r\n/g, '\n')
     expect(file).toBe(scriptsMarkdown())
+  })
+})
+
+describe('Hinglish scripts', () => {
+  it('has a Hinglish version of every script and nothing extra', () => {
+    expect(Object.keys(HINGLISH).sort()).toEqual(VIDEO_SCRIPTS.map((s) => s.slug).sort())
+    expect(LANGUAGES.map((l) => l.name)).toEqual(['English', 'Hinglish'])
+  })
+  it('runs under a minute, in English letters, in the same two parts', () => {
+    for (const s of VIDEO_SCRIPTS) {
+      expect(seconds(s, 'hi'), s.slug).toBeLessThanOrEqual(MAX_SECONDS)
+      const t = textOf(s, 'hi')
+      for (const part of [t.why, t.build, t.close]) expect(part, s.slug).not.toMatch(/[\u0900-\u097F]/)
+      expect(words(t.why), s.slug).toBeGreaterThan(20)
+      if (s.slug !== 'general') {
+        expect(t.build, s.slug).toMatch(/^Shuru mein, hum aap(ke|ki) /)
+        expect(t.build, s.slug).toContain('Baad mein hum')
+        expect(t.build, s.slug).toContain('WhatsApp')
+      }
+    }
+  })
+  it('never talks price', () => {
+    const all = VIDEO_SCRIPTS.map((s) => Object.values(HINGLISH[s.slug]).join(' ')).join(' ') + SCRIPT_CLOSE_HI
+    expect(all).not.toMatch(
+      /₹|rupay|rupee|\bprice|keemat|kimat|daam|kharcha|paise|sasta|sasti|\bcost|discount|\bfree\b|muft|\b(Starter|Basic|Premium)\b/i,
+    )
+  })
+  it('puts both languages in the document', () => {
+    const md = scriptsMarkdown()
+    expect(md.match(/### English/g)).toHaveLength(VIDEO_SCRIPTS.length)
+    expect(md.match(/### Hinglish/g)).toHaveLength(VIDEO_SCRIPTS.length)
+    expect(md).toContain(SCRIPT_CLOSE)
   })
 })
