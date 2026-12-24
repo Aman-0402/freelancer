@@ -20,17 +20,36 @@ import { Link } from 'wouter'
 import { enquiry } from '../components/Packages'
 import { RealView } from '../components/RealView'
 import { SplitTitle } from '../components/SplitTitle'
+import { VideoPlayer } from '../components/VideoPlayer'
 import { TIMELINES } from '../content/enquiry'
 import { NEEDS } from '../content/needs'
 import { findProject } from '../content/projects'
 import { PROFILE } from '../content/profile'
+import { budgets, CONTACT_TIMES, startFaq } from '../content/startpage'
+import { START_VIDEO, START_VIDEO_BY_SLUG, START_VIDEO_TEXT } from '../content/video'
 import { buildMailto } from '../mailto'
-import { COSTS, defaultTicked, groupsFor, nameProblem, packageFor, phoneProblem, planFit, PROVIDE, startMessage } from '../start'
+import {
+  COSTS,
+  defaultTicked,
+  groupsFor,
+  matchingPlan,
+  nameProblem,
+  packageFor,
+  phoneProblem,
+  planFit,
+  planViews,
+  PROVIDE,
+  startMessage,
+  tierRank,
+  ticksForPlan,
+} from '../start'
+import type { Tier } from '../content/needs'
 import { usePageMeta } from '../usePageMeta'
 import NotFound from './NotFound'
 
 const STEPS = [
   ['see', 'See the whole demo'],
+  ['plan', 'Your budget and plan'],
   ['pick', 'Pick your features'],
   ['need', 'What you give, what it costs'],
   ['send', 'Send it to me'],
@@ -57,9 +76,16 @@ function StartPage({ slug }: { slug: string }) {
   const [city, setCity] = useState('')
   const [timeline, setTimeline] = useState(TIMELINES[1])
   const [note, setNote] = useState('')
+  const [budgetId, setBudgetId] = useState('')
+  const [contactTime, setContactTime] = useState(CONTACT_TIMES[0])
   const [tried, setTried] = useState(false)
   const [copied, setCopied] = useState(false)
 
+  const views = useMemo(() => planViews(slug), [slug])
+  const budgetList = useMemo(() => budgets(), [])
+  const budget = budgetList.find((b) => b.id === budgetId)
+  const video = START_VIDEO_BY_SLUG[slug] ?? START_VIDEO
+  const chosen = matchingPlan(slug, ticked)
   const accent = { '--a1': project.accent[0], '--a2': project.accent[1] } as CSSProperties
   const fit = planFit(groups, ticked)
   const plan = packageFor(fit.tier)
@@ -69,9 +95,28 @@ function StartPage({ slug }: { slug: string }) {
   const demoUrl = project.live ?? ''
   const first = PROFILE.name.split(' ')[0]
   const message = startMessage(
-    { demoTitle: project.title, demoUrl, name, phone, business, city, timeline, note, fit, groups, ticked },
+    {
+      demoTitle: project.title,
+      demoUrl,
+      name,
+      phone,
+      business,
+      city,
+      timeline,
+      note,
+      fit,
+      groups,
+      ticked,
+      budget: budget?.label ?? '',
+      plan: chosen ?? '',
+      contactTime,
+    },
     first,
   )
+
+  // A plan ticks everything it includes in a site like this one; the client can still add or remove items after.
+  const choosePlan = (tier: Tier) => setTicked(new Set(ticksForPlan(slug, tier)))
+  const overBudget = budget?.tier && tierRank(budget.tier) < tierRank(fit.tier)
 
   const toggle = (id: string) =>
     setTicked((s) => {
@@ -96,7 +141,7 @@ function StartPage({ slug }: { slug: string }) {
     if (ready) return
     e.preventDefault()
     setTried(true)
-    document.getElementById(nameError ? 'start-name' : phoneError ? 'start-phone' : 'pick')?.focus()
+    document.getElementById(nameError ? 'start-name' : phoneError ? 'start-phone' : 'plan')?.focus()
   }
 
   const copy = () =>
@@ -143,6 +188,26 @@ function StartPage({ slug }: { slug: string }) {
         <p className="start-lede">
           Scroll every page, try the buttons and the 3D, and open the menu. Come back here when you know what you like.
         </p>
+        <div className="start-video">
+          <div className="start-video-frame">
+            {video ? (
+              <VideoPlayer key={video.src} src={video.src} poster={video.poster} title={START_VIDEO_TEXT.heading} />
+            ) : (
+              <div className="start-video-soon" role="img" aria-label="Video coming soon">
+                <span className="start-play" aria-hidden />
+                <p>{START_VIDEO_TEXT.soon}</p>
+              </div>
+            )}
+          </div>
+          <div className="start-video-copy">
+            <h3>{START_VIDEO_TEXT.heading}</h3>
+            <ul>
+              {(video?.points ?? START_VIDEO_TEXT.points).map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
         <RealView project={project} />
         <p className="start-after">
           <Link href={`/work/${slug}`} className="text-link">
@@ -151,13 +216,86 @@ function StartPage({ slug }: { slug: string }) {
         </p>
       </section>
 
-      <section id="pick" tabIndex={-1} className="section start-section" aria-labelledby="pick-h">
-        <h2 id="pick-h" className="start-h">
-          2. Pick your features
+      <section id="plan" tabIndex={-1} className="section start-section" aria-labelledby="plan-h">
+        <h2 id="plan-h" className="start-h">
+          2. Your budget and plan
         </h2>
         <p className="start-lede">
-          What this demo has starts ticked. Untick what you do not need, tick what you want to add. Each line shows the smallest plan that
-          includes it, and the price below follows your picks.
+          Tell me what you want to spend and I show the plan that fits. Choose a plan and everything in it is ticked for you in step 3. You
+          can still add or remove features after.
+        </p>
+        <fieldset className="start-budget">
+          <legend>What is your budget?</legend>
+          {budgetList.map((b) => (
+            <label key={b.id} className={budgetId === b.id ? 'is-on' : undefined}>
+              <input type="radio" name="budget" checked={budgetId === b.id} onChange={() => setBudgetId(b.id)} />
+              {b.label}
+            </label>
+          ))}
+        </fieldset>
+        {budget?.id === 'under' && (
+          <p className="start-budget-note">Under the smallest plan, tell me what you need and we see what is possible.</p>
+        )}
+        <div className="start-plans">
+          {views.map((v) => (
+            <article
+              key={v.tier}
+              className={`card start-plan${chosen === v.tier ? ' is-chosen' : ''}${budget?.tier === v.tier ? ' is-fit' : ''}`}
+              aria-label={`${v.tier} plan`}
+            >
+              <div className="start-plan-tags">
+                {budget?.tier === v.tier && <span>Fits your budget</span>}
+                {chosen === v.tier && <span>Your picks</span>}
+              </div>
+              <h3>{v.tier}</h3>
+              <p className="start-plan-price">{v.price}</p>
+              <p className="start-plan-for">{v.for}</p>
+              <p className="start-plan-facts">
+                Up to {v.pages} pages · about {v.days} days · {v.revisions} rounds of changes · {v.supportMonths} months free support
+              </p>
+              <p className="start-plan-demo">
+                In a site like {project.title}: <strong>{v.total} features</strong>
+              </p>
+              {v.tier === 'Premium' ? (
+                <p className="start-plan-all">Everything on this page is included. Online payment is priced separately.</p>
+              ) : null}
+              {v.added.length > 0 && (
+                <ul className="start-plan-added">
+                  {v.added.map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
+                  {v.addedCount > v.added.length && <li>and {v.addedCount - v.added.length} more</li>}
+                </ul>
+              )}
+              <details>
+                <summary>Everything in {v.tier}</summary>
+                <ul>
+                  {v.features.map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
+                </ul>
+              </details>
+              <button
+                type="button"
+                className={chosen === v.tier ? 'btn btn-primary' : 'btn btn-ghost'}
+                aria-pressed={chosen === v.tier}
+                onClick={() => choosePlan(v.tier)}
+              >
+                {chosen === v.tier ? `${v.tier} chosen ✓` : `Choose ${v.tier}`}
+              </button>
+            </article>
+          ))}
+        </div>
+        <p className="start-nego-note">The price is negotiable. If you want a discount, send your picks and we talk on WhatsApp.</p>
+      </section>
+
+      <section id="pick" tabIndex={-1} className="section start-section" aria-labelledby="pick-h">
+        <h2 id="pick-h" className="start-h">
+          3. Pick your features
+        </h2>
+        <p className="start-lede">
+          The plan you chose is ticked. Untick what you do not need, tick what you want to add. Each line shows the smallest plan that
+          includes it, and the price in step 5 follows your picks.
         </p>
         <div className="start-groups">
           {groups.map((g) => {
@@ -197,7 +335,7 @@ function StartPage({ slug }: { slug: string }) {
 
       <section id="need" className="section start-section" aria-labelledby="need-h">
         <h2 id="need-h" className="start-h">
-          3. What you give me, and what it costs to run
+          4. What you give me, and what it costs to run
         </h2>
         <div className="start-two">
           <div className="card start-card">
@@ -217,11 +355,20 @@ function StartPage({ slug }: { slug: string }) {
             </ul>
           </div>
         </div>
+        <div className="start-faq">
+          <h3>Questions clients ask</h3>
+          {startFaq().map(([q, a]) => (
+            <details key={q}>
+              <summary>{q}</summary>
+              <p>{a}</p>
+            </details>
+          ))}
+        </div>
       </section>
 
       <section id="send" className="section start-section start-send" aria-labelledby="send-h">
         <h2 id="send-h" className="start-h">
-          4. Send it to me
+          5. Send it to me
         </h2>
         <div className="start-send-grid">
           <form className="card brief" onSubmit={(e) => e.preventDefault()} noValidate>
@@ -276,14 +423,24 @@ function StartPage({ slug }: { slug: string }) {
                 <input value={city} autoComplete="address-level2" placeholder="Surat" onChange={(e) => setCity(e.target.value)} />
               </label>
             </div>
-            <label>
-              When do you want it?
-              <select value={timeline} onChange={(e) => setTimeline(e.target.value)}>
-                {TIMELINES.map((t) => (
-                  <option key={t}>{t}</option>
-                ))}
-              </select>
-            </label>
+            <div className="brief-row">
+              <label>
+                When do you want it?
+                <select value={timeline} onChange={(e) => setTimeline(e.target.value)}>
+                  {TIMELINES.map((t) => (
+                    <option key={t}>{t}</option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                Best time to call you
+                <select value={contactTime} onChange={(e) => setContactTime(e.target.value)}>
+                  {CONTACT_TIMES.map((t) => (
+                    <option key={t}>{t}</option>
+                  ))}
+                </select>
+              </label>
+            </div>
             <label>
               Anything else? (optional)
               <textarea value={note} rows={3} onChange={(e) => setNote(e.target.value)} />
@@ -310,6 +467,12 @@ function StartPage({ slug }: { slug: string }) {
                 <span>
                   Want to spend less? Untick {fit.lower.untick} {fit.lower.untick === 1 ? 'item' : 'items'} marked {plan.name} and the plan
                   drops to {fit.lower.tier} ({fit.lower.price}).
+                </span>
+              )}
+              {overBudget && budget?.tier && (
+                <span className="start-over">
+                  Your picks need {fit.tier}, which is above the budget you chose ({budget.label}). Choose {budget.tier} in step 2, or
+                  message me and we find a way.
                 </span>
               )}
               <b className="start-nego">The price is negotiable. If you want a discount, send your picks and we talk on WhatsApp.</b>
@@ -341,7 +504,7 @@ function StartPage({ slug }: { slug: string }) {
             </div>
             {tried && !ready && (
               <p className="start-err" role="alert">
-                {fit.count === 0 ? 'Tick at least one feature in step 2.' : 'Fill in the fields marked above, then send.'}
+                {fit.count === 0 ? 'Tick at least one feature in step 3.' : 'Fill in the fields marked above, then send.'}
               </p>
             )}
             <p className="brief-note">WhatsApp or your mail app opens with this written. You press send. Nothing is stored on this site.</p>

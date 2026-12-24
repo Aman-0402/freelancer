@@ -18,7 +18,21 @@
 import { describe, expect, it } from 'vitest'
 import { NEEDS, TIER_ORDER } from './content/needs'
 import { PROJECTS } from './content/projects'
-import { cleanPhone, defaultTicked, groupsFor, nameProblem, phoneProblem, planFit, startMessage, tierRank } from './start'
+import { budgets, CONTACT_TIMES, startFaq } from './content/startpage'
+import { START_VIDEO_TEXT } from './content/video'
+import {
+  cleanPhone,
+  defaultTicked,
+  groupsFor,
+  matchingPlan,
+  nameProblem,
+  phoneProblem,
+  planFit,
+  planViews,
+  startMessage,
+  tierRank,
+  ticksForPlan,
+} from './start'
 
 const demos = PROJECTS.filter((p) => p.tag.includes('Demo'))
 
@@ -116,6 +130,9 @@ describe('start page details', () => {
         fit: planFit(groups, ticked),
         groups,
         ticked,
+        budget: '₹12,000 to ₹19,999',
+        plan: 'Business',
+        contactTime: 'Evening (4 to 8)',
       },
       'Aman',
     )
@@ -125,6 +142,59 @@ describe('start page details', () => {
     expect(text).toContain('Backend and database')
     expect(text).toContain('Plan that fits: Business (₹20,000)')
     expect(text).toContain('price can be discussed')
+    expect(text).toContain('Budget: ₹12,000 to ₹19,999')
+    expect(text).toContain('Plan I prefer: Business')
+    expect(text).toContain('Best time to call: Evening (4 to 8)')
     expect(text).not.toContain('Note:')
+  })
+})
+
+describe('start page plans, budget and questions', () => {
+  it('ticks what a plan includes, leaves priced-separately items out, and recognises the plan from the ticks', () => {
+    for (const p of demos) {
+      const groups = groupsFor(p.slug)
+      const all = groups.flatMap((g) => g.items)
+      let last = 0
+      for (const tier of TIER_ORDER) {
+        const ids = ticksForPlan(p.slug, tier)
+        expect(ids.length, `${p.slug} ${tier}`).toBeGreaterThanOrEqual(last)
+        last = ids.length
+        for (const id of ids) {
+          const item = all.find((i) => i.id === id)!
+          expect(item.quote).toBe(false)
+          expect(tierRank(item.tier)).toBeLessThanOrEqual(tierRank(tier))
+        }
+        expect(matchingPlan(p.slug, new Set(ids)), `${p.slug} ${tier}`).toBe(tier)
+      }
+      // The top plan holds every item that is not priced separately.
+      expect(ticksForPlan(p.slug, 'Premium').length).toBe(all.filter((i) => !i.quote).length)
+      expect(new Set(defaultTicked(p.slug))).toEqual(new Set(ticksForPlan(p.slug, NEEDS[p.slug].plan)))
+    }
+    expect(matchingPlan('nikhaar', new Set(['frontend-0']))).toBeUndefined()
+  })
+  it('shows one card per plan with its features and what it adds in this demo', () => {
+    const views = planViews('nagina')
+    expect(views.map((v) => v.tier)).toEqual(TIER_ORDER)
+    expect(views[3].total).toBeGreaterThan(views[0].total)
+    expect(views[3].features.length).toBeGreaterThan(5)
+    expect(views[3].extras).toBeGreaterThan(0)
+    for (const v of views) expect(v.price).toMatch(/^₹[\d,]+\+?$/)
+    expect(views.slice(1).every((v) => v.added.length > 0)).toBe(true)
+  })
+  it('turns plan prices into budget choices that cover every amount once', () => {
+    const list = budgets()
+    expect(list[0].label).toBe('Under ₹5,000')
+    expect(list.map((b) => b.tier)).toEqual(['Starter', 'Starter', 'Basic', 'Business', 'Premium', undefined])
+    expect(list[1].label).toBe('₹5,000 to ₹11,999')
+    expect(list[4].label).toBe('₹35,000 or more')
+    expect(list.at(-1)!.id).toBe('unsure')
+  })
+  it('answers the questions from the plans and keeps price talk out of the video text', () => {
+    const faq = startFaq()
+    expect(faq.length).toBeGreaterThanOrEqual(5)
+    expect(faq.find(([q]) => q.includes('long'))![1]).toContain('4 for Starter')
+    expect(faq.find(([q]) => q.includes('price'))![1]).toContain('negotiable')
+    expect(CONTACT_TIMES[0]).toBe('Any time')
+    expect(START_VIDEO_TEXT.points.join(' ')).not.toMatch(/₹|price|cost|cheap|discount/i)
   })
 })

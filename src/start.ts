@@ -83,11 +83,66 @@ export function groupsFor(slug: string): StartGroup[] {
 
 export const tierRank = (t: Tier) => TIER_ORDER.indexOf(t)
 
-/** Items that start ticked: everything up to the plan the demo is built to. */
+/** What a plan includes in a site like this demo: every item up to that plan. Items priced separately are left for the client to add. */
+export function ticksForPlan(slug: string, tier: Tier): string[] {
+  return groupsFor(slug).flatMap((g) => g.items.filter((i) => !i.quote && tierRank(i.tier) <= tierRank(tier)).map((i) => i.id))
+}
+
+/** Items that start ticked: the plan the demo is built to. */
 export function defaultTicked(slug: string): string[] {
   const plan = NEEDS[slug]?.plan
-  if (!plan) return []
-  return groupsFor(slug).flatMap((g) => g.items.filter((i) => tierRank(i.tier) <= tierRank(plan)).map((i) => i.id))
+  return plan ? ticksForPlan(slug, plan) : []
+}
+
+/** The plan whose items are exactly the ones ticked, or none when the client has made their own mix. */
+export function matchingPlan(slug: string, ticked: ReadonlySet<string>): Tier | undefined {
+  return TIER_ORDER.find((tier) => {
+    const ids = ticksForPlan(slug, tier)
+    return ids.length === ticked.size && ids.every((id) => ticked.has(id))
+  })
+}
+
+export interface PlanView {
+  tier: Tier
+  price: string
+  for: string
+  pages: number
+  pageList: string
+  days: number
+  revisions: number
+  supportMonths: number
+  /** The plan's own feature list, from packages.ts. */
+  features: string[]
+  /** How many features of this demo the plan includes, and what it adds over the plan below (first few). */
+  total: number
+  added: string[]
+  addedCount: number
+  /** Items on the page that are priced separately and not part of the plan. */
+  extras: number
+}
+
+/** One card per plan: what it is, and what it gives in a site like this demo. */
+export function planViews(slug: string): PlanView[] {
+  const items = groupsFor(slug).flatMap((g) => g.items)
+  return PACKAGES.map((pkg) => {
+    const rank = tierRank(pkg.name as Tier)
+    const added = items.filter((i) => !i.quote && tierRank(i.tier) === rank)
+    return {
+      tier: pkg.name as Tier,
+      price: priceLabel(pkg),
+      for: pkg.for,
+      pages: pkg.pages,
+      pageList: pkg.pageList,
+      days: pkg.days,
+      revisions: pkg.revisions,
+      supportMonths: pkg.supportMonths,
+      features: pkg.features,
+      total: ticksForPlan(slug, pkg.name as Tier).length,
+      added: added.slice(0, 4).map((i) => i.text),
+      addedCount: added.length,
+      extras: items.filter((i) => i.quote).length,
+    }
+  })
 }
 
 export const packageFor = (tier: Tier): Package => PACKAGES.find((p) => p.name === tier) ?? PACKAGES[0]
@@ -152,6 +207,11 @@ export interface StartMessage {
   fit: Fit
   groups: StartGroup[]
   ticked: ReadonlySet<string>
+  /** The budget label the client chose, or empty. */
+  budget: string
+  /** The plan the picks match exactly, or empty for their own mix. */
+  plan: string
+  contactTime: string
 }
 
 /** The picks, one block per group: "Frontend: what visitors see" and a dash line per ticked item. */
@@ -174,7 +234,9 @@ export function startMessage(m: StartMessage, first: string): string {
   ]
   if (m.business.trim()) lines.push(`Business: ${m.business.trim()}`)
   if (m.city.trim()) lines.push(`City: ${m.city.trim()}`)
-  lines.push(`Timeline: ${m.timeline}`, `Demo: ${m.demoUrl}`, '')
+  lines.push(`Timeline: ${m.timeline}`)
+  if (m.budget) lines.push(`Budget: ${m.budget}`)
+  lines.push(`Plan I prefer: ${m.plan || 'my own mix of features'}`, `Best time to call: ${m.contactTime}`, `Demo: ${m.demoUrl}`, '')
   lines.push(`Features I need (${m.fit.count}):`, picksText(m.groups, m.ticked) || '- Nothing ticked yet')
   lines.push(
     '',

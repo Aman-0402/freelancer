@@ -45,3 +45,20 @@ export const WHY = {
   ],
   cta: 'See website plans',
 }
+
+// The video on each demo's "start a site like this" page (/work/<slug>/start). The space is there now and shows
+// "coming soon" until a video is set. To publish one for everybody, set START_VIDEO; for one business type,
+// add it to START_VIDEO_BY_SLUG under the demo's slug. The scripts to record are in content/videoScripts.ts.
+//   export const START_VIDEO: Video | undefined = { label: 'How this works', src: asset('/videos/start.mp4'), poster: asset('/videos/start.webp') }
+export const START_VIDEO: Video | undefined = undefined as Video | undefined
+export const START_VIDEO_BY_SLUG: Record<string, Video> = {}
+
+export const START_VIDEO_TEXT = {
+  heading: 'Watch first: why a website matters, and how this works',
+  soon: 'A short video is coming here. It shows why your business needs a website and what I build for you.',
+  points: [
+    'Customers search on Google before they visit. Can they find you?',
+    'A website shows your work and your location, day and night.',
+    'One tap, and they message you on WhatsApp.',
+  ],
+}
