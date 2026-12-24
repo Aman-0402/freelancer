@@ -1,8 +1,12 @@
-// Website packages on /services. Frontend only, on free hosting; prices in rupees.
+// Website packages on /services. Prices in rupees.
+// Starter runs on free hosting. From Basic up, hosting is included for the first year; the domain is bought in the
+// client's own name, so the client pays for it. Business and up add a backend, an admin dashboard and light 3D.
 
 export interface Package {
   name: string
   price: number
+  /** Shown as "35,000+": the price depends on what is built. */
+  orMore?: boolean
   for: string
   /** Most pages in the plan. */
   pages: number
@@ -11,10 +15,12 @@ export interface Package {
   features: string[]
   days: number
   revisions: number
-  /** Days of free bug fixes after delivery. */
-  support: number
+  /** Months of free support after delivery. */
+  supportMonths: number
   best?: boolean
 }
+
+export const rupees = (n: number) => `₹${n.toLocaleString('en-IN')}`
 
 export const PACKAGES: Package[] = [
   {
@@ -31,19 +37,22 @@ export const PACKAGES: Package[] = [
       'WhatsApp, call and email buttons',
       'Google Map and opening hours',
       'Social media links',
+      'Free hosting and a free web address such as yourname.netlify.app',
     ],
     days: 4,
     revisions: 2,
-    support: 7,
+    supportMonths: 2,
   },
   {
     name: 'Basic',
-    price: 9000,
+    price: 12000,
     for: 'A small business with a few things to show.',
     pages: 6,
     pageList: 'Home, About, Services, Gallery, FAQ, Contact',
     features: [
       'Everything in Starter',
+      'Hosting included for the first year',
+      'Your own domain connected (the domain is bought in your name and paid by you)',
       'Photo gallery (up to 30 photos) with full-screen view',
       'Enquiry form that sends on WhatsApp',
       'Price list or rate card',
@@ -53,16 +62,19 @@ export const PACKAGES: Package[] = [
     ],
     days: 6,
     revisions: 2,
-    support: 15,
+    supportMonths: 2,
   },
   {
     name: 'Business',
-    price: 15000,
+    price: 20000,
     for: 'Clinics, coaching centres, restaurants and hotels.',
     pages: 10,
     pageList: 'Basic pages plus Team, Menu or Courses, Booking, Offers',
     features: [
       'Everything in Basic',
+      'Backend and database: enquiries, bookings and content are saved, not just sent',
+      'Admin dashboard: log in, edit your content and see every enquiry and booking',
+      'Light 3D: a 3D logo, product or scene on the home page',
       'Menu, services or batch listings with filters',
       'Booking or order request sent on WhatsApp',
       'Cost estimate calculator',
@@ -71,45 +83,52 @@ export const PACKAGES: Package[] = [
       'Full SEO: page titles, sitemap, business details for Google',
       'Visitor statistics setup',
     ],
-    days: 10,
+    days: 14,
     revisions: 3,
-    support: 15,
+    supportMonths: 2,
     best: true,
   },
   {
     name: 'Premium',
-    price: 30000,
-    for: 'A brand that wants to stand out.',
+    price: 35000,
+    orMore: true,
+    for: 'A brand that wants to stand out, or a business that needs its own system.',
     pages: 20,
     pageList: 'Business pages plus Blog, product or project pages, Careers',
     features: [
       'Everything in Business',
+      'Premium 3D: product viewers, scroll-driven 3D scenes and animated models',
       'Custom design made for your brand',
-      '3D scenes or advanced animation',
-      'Two languages',
+      'Custom features built for your business: customer login, roles, reports and more',
+      'Bigger admin dashboard with charts, exports and more than one admin',
       'Product catalogue with cart, order sent on WhatsApp',
+      'Two languages',
       'Blog or news pages',
       'Installs on phones like an app',
       'Speed tuning and accessibility check',
     ],
-    days: 18,
+    days: 25,
     revisions: 4,
-    support: 30,
+    supportMonths: 2,
   },
 ]
 
 export const EVERY_PLAN = [
   'Looks right on phone, tablet and computer',
-  'Free hosting with HTTPS (the lock in the browser)',
-  'Free web address such as yourname.netlify.app',
+  'HTTPS (the lock in the browser)',
+  'Free support for 2 months after delivery: bug fixes and small corrections',
   'Fast loading, with compressed photos',
   'Your logo and brand colours',
   'Source code handed over to you',
 ]
 
-export const PACKAGE_ADDONS = 'your own domain, login and admin panel, database, online payments'
+/** The line under the plans heading. */
+export const HOSTING_NOTE = `Starter is on free hosting. From ${rupees(PACKAGES[1].price)}, hosting is included for the first year. The domain is bought in your name and you pay for it, because the billing is yours.`
 
-export const rupees = (n: number) => `₹${n.toLocaleString('en-IN')}`
+export const PACKAGE_ADDONS = 'domain charges (paid by you), online payments, work beyond the pages listed'
+
+/** A plan's price as shown to visitors: "₹35,000+" when it depends on what is built. */
+export const priceLabel = (p: Pick<Package, 'price' | 'orMore'>) => `${rupees(p.price)}${p.orMore ? '+' : ''}`
 
 export const STARTING_PRICE = rupees(Math.min(...PACKAGES.map((p) => p.price)))
 

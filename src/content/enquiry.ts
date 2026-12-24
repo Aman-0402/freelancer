@@ -1,5 +1,5 @@
 // The questions the contact page asks, one set per service.
-import { PACKAGES, rupees } from './packages'
+import { PACKAGES, priceLabel } from './packages'
 import { PROGRAMS } from './training'
 
 export interface Question {
@@ -37,7 +37,7 @@ export const ENQUIRY_SERVICES: EnquiryService[] = [
         id: 'plan',
         ask: 'Which plan suits you?',
         label: 'Plan',
-        options: [...PACKAGES.map((p) => `${p.name} (${rupees(p.price)})`), 'Not sure, suggest one'],
+        options: [...PACKAGES.map((p) => `${p.name} (${priceLabel(p)})`), 'Not sure, suggest one'],
       },
       business,
       {
