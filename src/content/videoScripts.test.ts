@@ -20,11 +20,13 @@ import docs from '../../docs/video-scripts.md?raw'
 import { NEEDS } from './needs'
 import { PROJECTS } from './projects'
 import {
+  HINDI,
   HINGLISH,
   LANGUAGES,
   MAX_SECONDS,
   SCRIPT_CLOSE,
   SCRIPT_CLOSE_HI,
+  SCRIPT_CLOSE_HINDI,
   scriptsMarkdown,
   seconds,
   textOf,
@@ -70,12 +72,12 @@ describe('video scripts', () => {
 describe('Hinglish scripts', () => {
   it('has a Hinglish version of every script and nothing extra', () => {
     expect(Object.keys(HINGLISH).sort()).toEqual(VIDEO_SCRIPTS.map((s) => s.slug).sort())
-    expect(LANGUAGES.map((l) => l.name)).toEqual(['English', 'Hinglish'])
+    expect(LANGUAGES.map((l) => l.name)).toEqual(['English', 'Hinglish', 'Hindi'])
   })
   it('runs under a minute, in English letters, in the same two parts', () => {
     for (const s of VIDEO_SCRIPTS) {
-      expect(seconds(s, 'hi'), s.slug).toBeLessThanOrEqual(MAX_SECONDS)
-      const t = textOf(s, 'hi')
+      expect(seconds(s, 'hinglish'), s.slug).toBeLessThanOrEqual(MAX_SECONDS)
+      const t = textOf(s, 'hinglish')
       for (const part of [t.why, t.build, t.close]) expect(part, s.slug).not.toMatch(/[\u0900-\u097F]/)
       expect(words(t.why), s.slug).toBeGreaterThan(20)
       if (s.slug !== 'general') {
@@ -91,10 +93,36 @@ describe('Hinglish scripts', () => {
       /₹|rupay|rupee|\bprice|keemat|kimat|daam|kharcha|paise|sasta|sasti|\bcost|discount|\bfree\b|muft|\b(Starter|Basic|Premium)\b/i,
     )
   })
-  it('puts both languages in the document', () => {
+  it('puts every language in the document', () => {
     const md = scriptsMarkdown()
     expect(md.match(/### English/g)).toHaveLength(VIDEO_SCRIPTS.length)
     expect(md.match(/### Hinglish/g)).toHaveLength(VIDEO_SCRIPTS.length)
+    expect(md.match(/### Hindi/g)).toHaveLength(VIDEO_SCRIPTS.length)
     expect(md).toContain(SCRIPT_CLOSE)
+    expect(md).toContain(SCRIPT_CLOSE_HINDI)
+  })
+})
+
+describe('Hindi scripts (Devanagari)', () => {
+  it('has a Hindi version of every script and nothing extra', () => {
+    expect(Object.keys(HINDI).sort()).toEqual(VIDEO_SCRIPTS.map((s) => s.slug).sort())
+  })
+  it('runs under a minute, in Devanagari, in the same two parts', () => {
+    for (const s of VIDEO_SCRIPTS) {
+      expect(seconds(s, 'hindi'), s.slug).toBeLessThanOrEqual(MAX_SECONDS)
+      const t = textOf(s, 'hindi')
+      for (const part of [t.why, t.build, t.close]) expect(part, s.slug).toMatch(/[\u0900-\u097F]/)
+      expect(HINDI[s.slug].business, s.slug).toMatch(/[\u0900-\u097F]/)
+      expect(words(t.why), s.slug).toBeGreaterThan(20)
+      if (s.slug !== 'general') {
+        expect(t.build, s.slug).toMatch(/^शुरुआत में, हम आप(के|की) /)
+        expect(t.build, s.slug).toContain('बाद में हम')
+        expect(t.build, s.slug).toContain('व्हाट्सएप')
+      }
+    }
+  })
+  it('never talks price', () => {
+    const all = VIDEO_SCRIPTS.map((s) => Object.values(HINDI[s.slug]).join(' ')).join(' ') + SCRIPT_CLOSE_HINDI
+    expect(all).not.toMatch(/₹|रुपय|रुपए|कीमत|दाम|मूल्य|मुफ़्त|मुफ्त|फ़्री|फ्री|सस्ता|सस्ती|ख़र्च|खर्च|छूट|डिस्काउंट|प्राइस|कॉस्ट|स्टार्टर|बेसिक|प्रीमियम/)
   })
 })

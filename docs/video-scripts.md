@@ -2,7 +2,7 @@
 
 One short video for each kind of business, shown on that business's "start a site like this" page. Each is under 60 seconds and has two parts: why a website matters to that business, and what we build for it. No prices in the videos: the page has the numbers.
 
-Every video is written in English and in Hinglish (Hindi in English letters, mixed with English words). Record the Hinglish one for most clients.
+Every video is written three times: in English, in Hinglish (Hindi in English letters, mixed with English words) and in Hindi (Devanagari script, for Hindi-speaking clients). Record the Hinglish one for most clients.
 
 Read at a calm pace, about 2.2 words a second. Show the demo site while part 2 is read, in the order the features are named. End every video with the closing line.
 
@@ -40,6 +40,20 @@ Ye page aise kaam karta hai. Pehle demo dekhiye. Phir apna budget aur plan chuni
 
 Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein WhatsApp par bhej dijiye, aur hum aapki website banate hain.
 
+### Hindi, about 48 seconds, 105 words
+
+**Part 1, why a website matters (about 20 seconds)**
+
+आज के समय में ग्राहक पहले खोजता है, फिर आता है। अगर वह आपको ढूँढ नहीं पाया, तो किसी और के पास चला जाता है। वेबसाइट दिन-रात आपके लिए काम करती है, आपका काम दिखाती है, और ग्राहक को आपके दरवाज़े तक लाती है।
+
+**Part 2, what we build (about 17 seconds)**
+
+यह पेज ऐसे काम करता है। पहले डेमो देखिए। फिर अपना बजट और प्लान चुनिए। जो फ़ीचर चाहिए उन्हें टिक कीजिए। फिर नाम और नंबर के साथ हमें व्हाट्सएप पर भेज दीजिए, और हम आपको कॉल करेंगे।
+
+**Closing (about 11 seconds)**
+
+बस यही शुरुआत है। इस पेज पर जो फ़ीचर चाहिए उन्हें टिक कीजिए, हमें व्हाट्सएप पर भेज दीजिए, और हम आपकी वेबसाइट बनाते हैं।
+
 ## Marriage hall and hotel
 
 Demo: `aangan-utsav`.
@@ -71,6 +85,20 @@ Shuru mein, hum aapke hall ke liye ye banayenge: har hall, kamre aur menu ka pag
 **Closing (about 11 seconds)**
 
 Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein WhatsApp par bhej dijiye, aur hum aapki website banate hain.
+
+### Hindi, about 50 seconds, 111 words
+
+**Part 1, why a website matters (about 20 seconds)**
+
+परिवार शादी का हॉल पहले ऑनलाइन ढूँढते हैं, देखने बाद में आते हैं। अगर उन्हें आपके हॉल, कमरे और खाना नहीं दिखा, तो वे अगले हॉल पर चले जाते हैं। वेबसाइट सब कुछ दिखाती है, दिन-रात, चाहे आप किसी फ़ंक्शन में व्यस्त हों।
+
+**Part 2, what we build (about 20 seconds)**
+
+शुरुआत में, हम आपके हॉल के लिए यह बनाएँगे: हर हॉल, कमरे और मेन्यू का पेज, फ़ोटो गैलरी, फ़ंक्शन पैकेज, मेहमानों के हिसाब से बदलता अनुमान, और पूरी पूछताछ व्हाट्सएप पर। बाद में हम बुक की हुई तारीख़ें और 3D लेआउट जोड़ सकते हैं।
+
+**Closing (about 11 seconds)**
+
+बस यही शुरुआत है। इस पेज पर जो फ़ीचर चाहिए उन्हें टिक कीजिए, हमें व्हाट्सएप पर भेज दीजिए, और हम आपकी वेबसाइट बनाते हैं।
 
 ## Clinic
 
@@ -104,6 +132,20 @@ Shuru mein, hum aapke clinic ke liye ye banayenge: har doctor ka page, aapki ser
 
 Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein WhatsApp par bhej dijiye, aur hum aapki website banate hain.
 
+### Hindi, about 51 seconds, 112 words
+
+**Part 1, why a website matters (about 22 seconds)**
+
+तबीयत ख़राब होती है तो लोग फ़ोन पर खोजते हैं: कौन-सा डॉक्टर, कौन-सा समय, कितनी दूर। अगर आपका क्लिनिक नहीं दिखा, तो वे कहीं और चले जाते हैं। वेबसाइट पहली मुलाक़ात से पहले भरोसा बनाती है, और वे सवाल बता देती है जो आपका स्टाफ़ दिन भर बताता है।
+
+**Part 2, what we build (about 18 seconds)**
+
+शुरुआत में, हम आपके क्लिनिक के लिए यह बनाएँगे: हर डॉक्टर का पेज, आपकी सेवाएँ और समय, गैलरी, और व्हाट्सएप पर अपॉइंटमेंट का अनुरोध। बाद में हम लाइव बुकिंग, डॉक्टरों का टाइमटेबल, और अंग्रेज़ी व हिंदी जोड़ सकते हैं।
+
+**Closing (about 11 seconds)**
+
+बस यही शुरुआत है। इस पेज पर जो फ़ीचर चाहिए उन्हें टिक कीजिए, हमें व्हाट्सएप पर भेज दीजिए, और हम आपकी वेबसाइट बनाते हैं।
+
 ## Restaurant
 
 Demo: `swaadghar`.
@@ -135,6 +177,20 @@ Shuru mein, hum aapke restaurant ke liye ye banayenge: photos aur veg marks ke s
 **Closing (about 11 seconds)**
 
 Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein WhatsApp par bhej dijiye, aur hum aapki website banate hain.
+
+### Hindi, about 48 seconds, 105 words
+
+**Part 1, why a website matters (about 15 seconds)**
+
+लोग रेस्टोरेंट फ़ोन से चुनते हैं, अक्सर बाहर खड़े होकर। वे मेन्यू, फ़ोटो और रिव्यू देखते हैं। वेबसाइट नहीं है, तो वह टेबल आपके अंदर आने से पहले ही खो जाती है।
+
+**Part 2, what we build (about 22 seconds)**
+
+शुरुआत में, हम आपके रेस्टोरेंट के लिए यह बनाएँगे: फ़ोटो और वेज निशान के साथ मेन्यू, व्हाट्सएप पर टेबल बुकिंग, गैलरी, और आपकी लोकेशन। बाद में हम हर टेबल पर क्यूआर कोड लगा सकते हैं, जिससे मेहमान फ़ोन पर मेन्यू देखकर ऑर्डर करें, और किचन को तुरंत मिल जाए।
+
+**Closing (about 11 seconds)**
+
+बस यही शुरुआत है। इस पेज पर जो फ़ीचर चाहिए उन्हें टिक कीजिए, हमें व्हाट्सएप पर भेज दीजिए, और हम आपकी वेबसाइट बनाते हैं।
 
 ## Coaching centre
 
@@ -168,6 +224,20 @@ Shuru mein, hum aapke classes ke liye ye banayenge: har batch ka timing ke saath
 
 Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein WhatsApp par bhej dijiye, aur hum aapki website banate hain.
 
+### Hindi, about 49 seconds, 108 words
+
+**Part 1, why a website matters (about 19 seconds)**
+
+अभिभावक मिलने से पहले ऑनलाइन कोचिंग सेंटर की तुलना करते हैं। वे शिक्षक, बैच और नतीजे देखना चाहते हैं। वेबसाइट यह रात को भी दिखाती है, जब उनके पास समय होता है, और एक पूछताछ उन्हें आपके दरवाज़े तक ले आती है।
+
+**Part 2, what we build (about 19 seconds)**
+
+शुरुआत में, हम आपकी कक्षाओं के लिए यह बनाएँगे: हर बैच का समय के साथ पेज, शिक्षकों की प्रोफ़ाइल, नतीजे, और व्हाट्सएप पर एडमिशन पूछताछ। बाद में हम प्रैक्टिस टेस्ट और पर्चे पर क्यूआर जोड़ सकते हैं, जो सीधे एडमिशन फ़ॉर्म खोले।
+
+**Closing (about 11 seconds)**
+
+बस यही शुरुआत है। इस पेज पर जो फ़ीचर चाहिए उन्हें टिक कीजिए, हमें व्हाट्सएप पर भेज दीजिए, और हम आपकी वेबसाइट बनाते हैं।
+
 ## Salon
 
 Demo: `nikhaar`.
@@ -199,6 +269,20 @@ Shuru mein, hum aapke salon ke liye ye banayenge: aapki services aur rates, best
 **Closing (about 11 seconds)**
 
 Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein WhatsApp par bhej dijiye, aur hum aapki website banate hain.
+
+### Hindi, about 50 seconds, 111 words
+
+**Part 1, why a website matters (about 21 seconds)**
+
+ग्राहक बुकिंग से बहुत पहले हेयर और ब्राइडल लुक देखते हैं। अगर उन्हें आपका काम नहीं दिखा, तो वे वही सैलून चुनते हैं जो दिखाता है। वेबसाइट आपका पोर्टफ़ोलियो है, दिन भर खुला, और आप ग्राहक के साथ व्यस्त हों तब भी अनुरोध ले लेती है।
+
+**Part 2, what we build (about 19 seconds)**
+
+शुरुआत में, हम आपके सैलून के लिए यह बनाएँगे: आपकी सेवाएँ और दरें, बेहतरीन लुक की गैलरी, ब्राइडल पैकेज, और व्हाट्सएप पर बुकिंग का अनुरोध। बाद में हम एक कैलकुलेटर जोड़ सकते हैं, जहाँ ग्राहक सेवाएँ चुनकर कुल और समय देखे।
+
+**Closing (about 11 seconds)**
+
+बस यही शुरुआत है। इस पेज पर जो फ़ीचर चाहिए उन्हें टिक कीजिए, हमें व्हाट्सएप पर भेज दीजिए, और हम आपकी वेबसाइट बनाते हैं।
 
 ## Gym
 
@@ -232,6 +316,20 @@ Shuru mein, hum aapke gym ke liye ye banayenge: aapke plans, batch timings, trai
 
 Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein WhatsApp par bhej dijiye, aur hum aapki website banate hain.
 
+### Hindi, about 46 seconds, 102 words
+
+**Part 1, why a website matters (about 16 seconds)**
+
+लोग घर के पास का जिम फ़ोन पर ढूँढते हैं। वे पहले उपकरण, ट्रेनर और समय देखना चाहते हैं। वेबसाइट यह सब बताती है, और ट्रायल का अनुरोध एक जिज्ञासु विज़िटर को सदस्य बना देता है।
+
+**Part 2, what we build (about 19 seconds)**
+
+शुरुआत में, हम आपके जिम के लिए यह बनाएँगे: आपके प्लान, बैच का समय, ट्रेनर की प्रोफ़ाइल, फ़ोटो गैलरी, और व्हाट्सएप पर ट्रायल का अनुरोध। बाद में हम मेंबरशिप कैलकुलेटर, सदस्य लॉगिन, और दरवाज़े पर एंट्री के लिए क्यूआर जोड़ सकते हैं।
+
+**Closing (about 11 seconds)**
+
+बस यही शुरुआत है। इस पेज पर जो फ़ीचर चाहिए उन्हें टिक कीजिए, हमें व्हाट्सएप पर भेज दीजिए, और हम आपकी वेबसाइट बनाते हैं।
+
 ## Taxi service
 
 Demo: `safarsathi`.
@@ -263,6 +361,20 @@ Shuru mein, hum aapki taxi service ke liye ye banayenge: seats ke saath aapki ga
 **Closing (about 11 seconds)**
 
 Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein WhatsApp par bhej dijiye, aur hum aapki website banate hain.
+
+### Hindi, about 49 seconds, 108 words
+
+**Part 1, why a website matters (about 16 seconds)**
+
+यात्री टैक्सी फ़ोन से बुक करते हैं, और उन्हीं पर भरोसा करते हैं जो पेशेवर दिखते हैं। वेबसाइट आपकी गाड़ियाँ, रूट और संपर्क दिखाती है, तो वे अनजान लोगों की जगह आपको संदेश करते हैं।
+
+**Part 2, what we build (about 22 seconds)**
+
+शुरुआत में, हम आपकी टैक्सी सेवा के लिए यह बनाएँगे: सीटों के साथ आपकी गाड़ियाँ, लोकप्रिय रूट, रूट के हिसाब से किराए का अनुमान, और व्हाट्सएप पर बुकिंग का अनुरोध। बाद में हम हर गाड़ी में क्यूआर लगा सकते हैं, जिससे यात्री ड्राइवर देखें और सफ़र को रेट करें।
+
+**Closing (about 11 seconds)**
+
+बस यही शुरुआत है। इस पेज पर जो फ़ीचर चाहिए उन्हें टिक कीजिए, हमें व्हाट्सएप पर भेज दीजिए, और हम आपकी वेबसाइट बनाते हैं।
 
 ## Real estate agency
 
@@ -296,6 +408,20 @@ Shuru mein, hum aapki agency ke liye ye banayenge: photos aur size ke saath list
 
 Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein WhatsApp par bhej dijiye, aur hum aapki website banate hain.
 
+### Hindi, about 50 seconds, 111 words
+
+**Part 1, why a website matters (about 20 seconds)**
+
+लोग घर के लिए हफ़्तों ऑनलाइन देखते हैं, उसके बाद किसी को कॉल करते हैं। अगर आपकी लिस्टिंग फ़ोटो और साइज़ के साथ वहाँ नहीं है, तो वे उन्हें कभी देखते ही नहीं। वेबसाइट आपका दफ़्तर है, जो हर रात खुला रहता है।
+
+**Part 2, what we build (about 20 seconds)**
+
+शुरुआत में, हम आपकी एजेंसी के लिए यह बनाएँगे: फ़ोटो और साइज़ के साथ लिस्टिंग, ख़रीदने या किराए के फ़िल्टर, और व्हाट्सएप पर साइट विज़िट का अनुरोध। बाद में हम हर घर का 3D वॉकथ्रू और हर प्रॉपर्टी बोर्ड पर क्यूआर जोड़ सकते हैं।
+
+**Closing (about 11 seconds)**
+
+बस यही शुरुआत है। इस पेज पर जो फ़ीचर चाहिए उन्हें टिक कीजिए, हमें व्हाट्सएप पर भेज दीजिए, और हम आपकी वेबसाइट बनाते हैं।
+
 ## Boutique
 
 Demo: `rangrez`.
@@ -327,6 +453,20 @@ Shuru mein, hum aapke boutique ke liye ye banayenge: type ke hisaab se collectio
 **Closing (about 11 seconds)**
 
 Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein WhatsApp par bhej dijiye, aur hum aapki website banate hain.
+
+### Hindi, about 50 seconds, 110 words
+
+**Part 1, why a website matters (about 19 seconds)**
+
+ख़रीदार बुटीक में आने से पहले फ़ोन पर कपड़े देखते हैं। वेबसाइट आपका कलेक्शन, कपड़ा और आपकी कारीगरी की कहानी दिखाती है, ग्राहक को रात के बारह बजे भी देखने देती है, और जब वे तैयार हों तो आपके पास लाती है।
+
+**Part 2, what we build (about 20 seconds)**
+
+शुरुआत में, हम आपके बुटीक के लिए यह बनाएँगे: प्रकार के हिसाब से कलेक्शन, हर पीस की फ़ोटो, आपकी कारीगरी की कहानी, और व्हाट्सएप पर ऑर्डर का अनुरोध। बाद में हम हर पीस का 3D व्यू और हर टैग पर क्यूआर जोड़ सकते हैं।
+
+**Closing (about 11 seconds)**
+
+बस यही शुरुआत है। इस पेज पर जो फ़ीचर चाहिए उन्हें टिक कीजिए, हमें व्हाट्सएप पर भेज दीजिए, और हम आपकी वेबसाइट बनाते हैं।
 
 ## Print shop
 
@@ -360,6 +500,20 @@ Shuru mein, hum aapki print shop ke liye ye banayenge: size aur paper ke saath a
 
 Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein WhatsApp par bhej dijiye, aur hum aapki website banate hain.
 
+### Hindi, about 51 seconds, 112 words
+
+**Part 1, why a website matters (about 18 seconds)**
+
+जिन्हें छपाई चाहिए वे ऑनलाइन खोजते हैं, और काम उसी दुकान को भेजते हैं जो पहले जवाब दे। वेबसाइट दिखाती है कि आप क्या छापते हैं, कौन-से साइज़ और काग़ज़ पर, तो वे भरोसा करके फ़ाइल भेज देते हैं।
+
+**Part 2, what we build (about 22 seconds)**
+
+शुरुआत में, हम आपकी प्रिंट शॉप के लिए यह बनाएँगे: साइज़ और काग़ज़ के साथ आपके प्रोडक्ट, नमूने का काम, और व्हाट्सएप पर जॉब का अनुरोध। बाद में हम रेट कैलकुलेटर और हर जॉब स्लिप पर क्यूआर जोड़ सकते हैं, जिससे ग्राहक देखे कि प्रिंट तैयार है या नहीं।
+
+**Closing (about 11 seconds)**
+
+बस यही शुरुआत है। इस पेज पर जो फ़ीचर चाहिए उन्हें टिक कीजिए, हमें व्हाट्सएप पर भेज दीजिए, और हम आपकी वेबसाइट बनाते हैं।
+
 ## Photo studio
 
 Demo: `kshan`.
@@ -391,6 +545,20 @@ Shuru mein, hum aapke studio ke liye ye banayenge: shoot type ke hisaab se galle
 **Closing (about 11 seconds)**
 
 Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein WhatsApp par bhej dijiye, aur hum aapki website banate hain.
+
+### Hindi, about 47 seconds, 104 words
+
+**Part 1, why a website matters (about 15 seconds)**
+
+लोग फ़ोटोग्राफ़र को तस्वीरें देखकर चुनते हैं। वेबसाइट आपका सबसे अच्छा काम उनके सामने रखती है, शूट के हिसाब से, ताकि वे ख़ुद को उस तस्वीर में सोच सकें, और फिर आपको बुक करें।
+
+**Part 2, what we build (about 21 seconds)**
+
+शुरुआत में, हम आपके स्टूडियो के लिए यह बनाएँगे: शूट के प्रकार के हिसाब से गैलरी, आपके पैकेज, और व्हाट्सएप पर बुकिंग का अनुरोध। बाद में हम शूट प्लानर, हर ग्राहक की निजी गैलरी, और एक क्यूआर जोड़ सकते हैं जिससे मेहमान अपनी तस्वीरें साझा करें।
+
+**Closing (about 11 seconds)**
+
+बस यही शुरुआत है। इस पेज पर जो फ़ीचर चाहिए उन्हें टिक कीजिए, हमें व्हाट्सएप पर भेज दीजिए, और हम आपकी वेबसाइट बनाते हैं।
 
 ## Wedding planner
 
@@ -424,6 +592,20 @@ Shuru mein, hum aapke business ke liye ye banayenge: mehendi se reception tak aa
 
 Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein WhatsApp par bhej dijiye, aur hum aapki website banate hain.
 
+### Hindi, about 50 seconds, 109 words
+
+**Part 1, why a website matters (about 20 seconds)**
+
+शादी महीनों पहले तय होती है, और परिवार ऑनलाइन बहुत जाँच-पड़ताल करते हैं। वेबसाइट दिखाती है कि आपने कौन-सी शादियाँ करवाईं, आप कौन-से फ़ंक्शन संभालते हैं, और कैसे काम करते हैं, तो वे ज़िंदगी के सबसे बड़े दिन के लिए आप पर भरोसा करते हैं।
+
+**Part 2, what we build (about 18 seconds)**
+
+शुरुआत में, हम आपके व्यवसाय के लिए यह बनाएँगे: मेहँदी से रिसेप्शन तक आपके फ़ंक्शन, फ़ोटो गैलरी, और व्हाट्सएप पर प्लान का अनुरोध। बाद में हम बजट प्लानर, 3D सजे हुए मंच, और हर निमंत्रण पर क्यूआर जोड़ सकते हैं।
+
+**Closing (about 11 seconds)**
+
+बस यही शुरुआत है। इस पेज पर जो फ़ीचर चाहिए उन्हें टिक कीजिए, हमें व्हाट्सएप पर भेज दीजिए, और हम आपकी वेबसाइट बनाते हैं।
+
 ## Interior design studio
 
 Demo: `naksha`.
@@ -455,6 +637,20 @@ Shuru mein, hum aapke studio ke liye ye banayenge: aapke projects ki gallery, aa
 **Closing (about 11 seconds)**
 
 Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein WhatsApp par bhej dijiye, aur hum aapki website banate hain.
+
+### Hindi, about 50 seconds, 109 words
+
+**Part 1, why a website matters (about 18 seconds)**
+
+कोई भी अपना घर ऐसे डिज़ाइनर को नहीं देता जिसका काम वह देख नहीं सकता। वेबसाइट आपके बने हुए कमरे दिखाती है, पहले और बाद में, ताकि ग्राहक पहली मुलाक़ात से पहले ही आपकी पसंद और काम पर भरोसा करे।
+
+**Part 2, what we build (about 20 seconds)**
+
+शुरुआत में, हम आपके स्टूडियो के लिए यह बनाएँगे: आपके प्रोजेक्ट की गैलरी, आपका तरीक़ा, और व्हाट्सएप पर पूछताछ। बाद में हम पहले-और-बाद का स्लाइडर, कमरे के साइज़ और फ़िनिश से अनुमान, और एक 3D कमरा जोड़ सकते हैं जिसे ग्राहक ख़ुद बदलकर देख सके।
+
+**Closing (about 11 seconds)**
+
+बस यही शुरुआत है। इस पेज पर जो फ़ीचर चाहिए उन्हें टिक कीजिए, हमें व्हाट्सएप पर भेज दीजिए, और हम आपकी वेबसाइट बनाते हैं।
 
 ## Bakery and sweet shop
 
@@ -488,6 +684,20 @@ Shuru mein, hum aapki bakery ke liye ye banayenge: photos aur andar kya hai uske
 
 Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein WhatsApp par bhej dijiye, aur hum aapki website banate hain.
 
+### Hindi, about 45 seconds, 100 words
+
+**Part 1, why a website matters (about 15 seconds)**
+
+लोग केक और मिठाई फ़ोन से ऑर्डर करते हैं, अक्सर समारोह से एक दिन पहले। वेबसाइट आपका मेन्यू और फ़ोटो दिखाती है, तो वे दोबारा खोजने की जगह आपसे ऑर्डर करते हैं।
+
+**Part 2, what we build (about 20 seconds)**
+
+शुरुआत में, हम आपकी बेकरी के लिए यह बनाएँगे: फ़ोटो और अंदर क्या है इसके साथ मेन्यू, बास्केट, और व्हाट्सएप पर ऑर्डर का अनुरोध। बाद में हम 3D केक डिज़ाइनर, कस्टम केक की रोज़ की सीमा, और हर डिब्बे पर क्यूआर जोड़ सकते हैं।
+
+**Closing (about 11 seconds)**
+
+बस यही शुरुआत है। इस पेज पर जो फ़ीचर चाहिए उन्हें टिक कीजिए, हमें व्हाट्सएप पर भेज दीजिए, और हम आपकी वेबसाइट बनाते हैं।
+
 ## Jewellery shop
 
 Demo: `nagina`.
@@ -519,6 +729,20 @@ Shuru mein, hum aapki dukaan ke liye ye banayenge: weight aur gold purity ke saa
 **Closing (about 11 seconds)**
 
 Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein WhatsApp par bhej dijiye, aur hum aapki website banate hain.
+
+### Hindi, about 44 seconds, 97 words
+
+**Part 1, why a website matters (about 15 seconds)**
+
+गहने ख़रीदने वाला अंदर आने से पहले देखना चाहता है। वेबसाइट आपका कलेक्शन और उसकी जानकारी दिखाती है, भरोसा बनाती है, और वह आपकी दुकान पर ख़रीदने के लिए तैयार होकर आता है।
+
+**Part 2, what we build (about 18 seconds)**
+
+शुरुआत में, हम आपकी दुकान के लिए यह बनाएँगे: वज़न और सोने की शुद्धता के साथ कलेक्शन, मौक़े के हिसाब से फ़ाइंडर, और व्हाट्सएप पर शॉर्टलिस्ट। बाद में हम 3D रिंग डिज़ाइनर और हर टैग पर क्यूआर जोड़ सकते हैं।
+
+**Closing (about 11 seconds)**
+
+बस यही शुरुआत है। इस पेज पर जो फ़ीचर चाहिए उन्हें टिक कीजिए, हमें व्हाट्सएप पर भेज दीजिए, और हम आपकी वेबसाइट बनाते हैं।
 
 ## Pizza shop
 
@@ -552,6 +776,20 @@ Shuru mein, hum aapki pizza shop ke liye ye banayenge: ingredients aur spice ke 
 
 Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein WhatsApp par bhej dijiye, aur hum aapki website banate hain.
 
+### Hindi, about 45 seconds, 100 words
+
+**Part 1, why a website matters (about 16 seconds)**
+
+भूखे लोग उसी से ऑर्डर करते हैं जो उन्हें पहले कुछ सेकंड में दिख जाए। साफ़ मेन्यू और जल्दी ऑर्डर बटन वाली वेबसाइट, दूसरी दुकान पर स्क्रॉल करने से पहले ही ऑर्डर ले लेती है।
+
+**Part 2, what we build (about 19 seconds)**
+
+शुरुआत में, हम आपकी पिज़्ज़ा शॉप के लिए यह बनाएँगे: सामग्री और तीखेपन के साथ मेन्यू, बास्केट, और व्हाट्सएप पर ऑर्डर। बाद में हम 3D पिज़्ज़ा बिल्डर जोड़ सकते हैं जहाँ वे टॉपिंग चुनें, और टेबल व डिब्बों पर क्यूआर मेन्यू।
+
+**Closing (about 11 seconds)**
+
+बस यही शुरुआत है। इस पेज पर जो फ़ीचर चाहिए उन्हें टिक कीजिए, हमें व्हाट्सएप पर भेज दीजिए, और हम आपकी वेबसाइट बनाते हैं।
+
 ## Car and bike service
 
 Demo: `ustaad`.
@@ -583,6 +821,20 @@ Shuru mein, hum aapke garage ke liye ye banayenge: car aur bike ki services, aap
 **Closing (about 11 seconds)**
 
 Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein WhatsApp par bhej dijiye, aur hum aapki website banate hain.
+
+### Hindi, about 50 seconds, 109 words
+
+**Part 1, why a website matters (about 20 seconds)**
+
+गाड़ी या बाइक को सर्विस चाहिए तो लोग ऐसा गैराज ढूँढते हैं जिस पर भरोसा हो। वेबसाइट दिखाती है कि आप क्या ठीक करते हैं, कैसे काम करते हैं, और कब आ सकते हैं, तो वे अंदाज़ा लगाने की जगह बुक करते हैं।
+
+**Part 2, what we build (about 19 seconds)**
+
+शुरुआत में, हम आपके गैराज के लिए यह बनाएँगे: कार और बाइक की सर्विस, आपका समय, और व्हाट्सएप पर बुकिंग का अनुरोध। बाद में हम लाइव अनुमान, सर्विस रिमाइंडर, और हर गाड़ी पर क्यूआर स्टिकर जोड़ सकते हैं जिसमें उसका इतिहास हो।
+
+**Closing (about 11 seconds)**
+
+बस यही शुरुआत है। इस पेज पर जो फ़ीचर चाहिए उन्हें टिक कीजिए, हमें व्हाट्सएप पर भेज दीजिए, और हम आपकी वेबसाइट बनाते हैं।
 
 ## Homestay
 
@@ -616,6 +868,20 @@ Shuru mein, hum aapke homestay ke liye ye banayenge: photos ke saath kamre, loca
 
 Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein WhatsApp par bhej dijiye, aur hum aapki website banate hain.
 
+### Hindi, about 45 seconds, 100 words
+
+**Part 1, why a website matters (about 13 seconds)**
+
+यात्री ठहरने की जगह तस्वीरें, नज़ारा और रिव्यू देखकर चुनते हैं, अक्सर महीनों पहले। वेबसाइट आपके कमरे और जगह दिखाती है, और मेहमानों को तुरंत तारीख़ें पूछने देती है।
+
+**Part 2, what we build (about 21 seconds)**
+
+शुरुआत में, हम आपके होमस्टे के लिए यह बनाएँगे: फ़ोटो के साथ कमरे, लोकेशन, भोजन, और व्हाट्सएप पर ठहरने का अनुरोध। बाद में हम बुक की हुई तारीख़ों का कैलेंडर, और हर कमरे में क्यूआर जोड़ सकते हैं जिसमें वाईफ़ाई, स्थानीय गाइड और भोजन का ऑर्डर हो।
+
+**Closing (about 11 seconds)**
+
+बस यही शुरुआत है। इस पेज पर जो फ़ीचर चाहिए उन्हें टिक कीजिए, हमें व्हाट्सएप पर भेज दीजिए, और हम आपकी वेबसाइट बनाते हैं।
+
 ## Preschool
 
 Demo: `kilkari`.
@@ -647,6 +913,20 @@ Shuru mein, hum aapke school ke liye ye banayenge: umar ke hisaab se classes, aa
 **Closing (about 11 seconds)**
 
 Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein WhatsApp par bhej dijiye, aur hum aapki website banate hain.
+
+### Hindi, about 48 seconds, 105 words
+
+**Part 1, why a website matters (about 17 seconds)**
+
+अभिभावक प्रीस्कूल बहुत ध्यान से चुनते हैं। वे सुरक्षित जगह, प्यार से पढ़ाने वाले शिक्षक और रोज़ का दिनक्रम देखते हैं। वेबसाइट उन्हें घर बैठे आपका स्कूल दिखा देती है, मिलने से पहले, और भरोसा बनाती है।
+
+**Part 2, what we build (about 20 seconds)**
+
+शुरुआत में, हम आपके स्कूल के लिए यह बनाएँगे: उम्र के हिसाब से कक्षाएँ, आपका दिन, शिक्षक, और व्हाट्सएप पर मिलने का अनुरोध। बाद में हम घंटों और वैन का कैलकुलेटर, अभिभावकों के लिए सूचनाएँ, और सुरक्षित पिक-अप के लिए क्यूआर जोड़ सकते हैं।
+
+**Closing (about 11 seconds)**
+
+बस यही शुरुआत है। इस पेज पर जो फ़ीचर चाहिए उन्हें टिक कीजिए, हमें व्हाट्सएप पर भेज दीजिए, और हम आपकी वेबसाइट बनाते हैं।
 
 ## Opticians
 
@@ -680,6 +960,20 @@ Shuru mein, hum aapki dukaan ke liye ye banayenge: photos ke saath frames, lens 
 
 Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein WhatsApp par bhej dijiye, aur hum aapki website banate hain.
 
+### Hindi, about 47 seconds, 103 words
+
+**Part 1, why a website matters (about 15 seconds)**
+
+लोग खोजते हैं कि आँखों की जाँच कहाँ करवाएँ और कौन-से फ़्रेम आज़मा सकते हैं। वेबसाइट आपके फ़्रेम और आपकी देखभाल दिखाती है, तो वे बगल की दुकान की जगह आपके पास आते हैं।
+
+**Part 2, what we build (about 20 seconds)**
+
+शुरुआत में, हम आपकी दुकान के लिए यह बनाएँगे: फ़ोटो के साथ फ़्रेम, लेंस के प्रकार, व्हाट्सएप पर आँखों की जाँच की बुकिंग, और आपका पता। बाद में हम 3D फ़्रेम बिल्डर, प्रिस्क्रिप्शन गाइड, और फ़्रेम पर क्यूआर जोड़ सकते हैं जिससे जाँच बुक हो।
+
+**Closing (about 11 seconds)**
+
+बस यही शुरुआत है। इस पेज पर जो फ़ीचर चाहिए उन्हें टिक कीजिए, हमें व्हाट्सएप पर भेज दीजिए, और हम आपकी वेबसाइट बनाते हैं।
+
 ## Watch shop
 
 Demo: `lamha`.
@@ -711,6 +1005,20 @@ Shuru mein, hum aapki dukaan ke liye ye banayenge: details aur warranty ke saath
 **Closing (about 11 seconds)**
 
 Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein WhatsApp par bhej dijiye, aur hum aapki website banate hain.
+
+### Hindi, about 49 seconds, 108 words
+
+**Part 1, why a website matters (about 19 seconds)**
+
+घड़ी सोच-समझकर ख़रीदी जाती है। ख़रीदार पहले ऑनलाइन तुलना करते हैं, फिर उस दुकान पर जाते हैं जिस पर भरोसा हो। वेबसाइट आपकी घड़ियाँ जानकारी के साथ ठीक से दिखाती है, और अंदर आने से पहले ही वह भरोसा दे देती है।
+
+**Part 2, what we build (about 19 seconds)**
+
+शुरुआत में, हम आपकी दुकान के लिए यह बनाएँगे: जानकारी और वारंटी के साथ घड़ियाँ, बजट और कलाई के हिसाब से फ़ाइंडर, और व्हाट्सएप पर पहनकर देखने का अनुरोध। बाद में हम 3D घड़ी बिल्डर और क्यूआर वारंटी कार्ड जोड़ सकते हैं।
+
+**Closing (about 11 seconds)**
+
+बस यही शुरुआत है। इस पेज पर जो फ़ीचर चाहिए उन्हें टिक कीजिए, हमें व्हाट्सएप पर भेज दीजिए, और हम आपकी वेबसाइट बनाते हैं।
 
 ## Dental clinic
 
@@ -744,6 +1052,20 @@ Shuru mein, hum aapke clinic ke liye ye banayenge: aasaan bhasha mein treatments
 
 Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein WhatsApp par bhej dijiye, aur hum aapki website banate hain.
 
+### Hindi, about 48 seconds, 106 words
+
+**Part 1, why a website matters (about 17 seconds)**
+
+बहुत लोग डर की वजह से दंतचिकित्सक के पास जाना टालते हैं। जो वेबसाइट हर इलाज और क्या होगा, साफ़ बताती है, वह पहला फ़ोन आसान बना देती है, और दर्द बढ़ने से पहले वे आ जाते हैं।
+
+**Part 2, what we build (about 20 seconds)**
+
+शुरुआत में, हम आपके क्लिनिक के लिए यह बनाएँगे: आसान भाषा में इलाज, डॉक्टरों की प्रोफ़ाइल, और व्हाट्सएप पर अपॉइंटमेंट का अनुरोध। बाद में हम दर्द फ़ाइंडर, इलाज का 3D व्यू, अंग्रेज़ी व हिंदी, और देखभाल के निर्देशों के लिए क्यूआर जोड़ सकते हैं।
+
+**Closing (about 11 seconds)**
+
+बस यही शुरुआत है। इस पेज पर जो फ़ीचर चाहिए उन्हें टिक कीजिए, हमें व्हाट्सएप पर भेज दीजिए, और हम आपकी वेबसाइट बनाते हैं।
+
 ## Bone, joint and back clinic
 
 Demo: `rahat`.
@@ -775,3 +1097,17 @@ Shuru mein, hum aapke clinic ke liye ye banayenge: aasaan bhasha mein aapki care
 **Closing (about 11 seconds)**
 
 Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein WhatsApp par bhej dijiye, aur hum aapki website banate hain.
+
+### Hindi, about 49 seconds, 108 words
+
+**Part 1, why a website matters (about 17 seconds)**
+
+कमर या जोड़ों के दर्द वाले लोग ऑनलाइन खोजते हैं कि समस्या क्या है और किसे दिखाएँ। जो वेबसाइट इसे साफ़ समझाती है, वह उन्हें आपके पास लाती है, और वे जानकारी के साथ, तैयार होकर आते हैं।
+
+**Part 2, what we build (about 21 seconds)**
+
+शुरुआत में, हम आपके क्लिनिक के लिए यह बनाएँगे: आसान भाषा में आपकी देखभाल, डॉक्टर और फ़िज़ियोथेरेपिस्ट की प्रोफ़ाइल, और व्हाट्सएप पर अपॉइंटमेंट का अनुरोध। बाद में हम शरीर का दर्द फ़ाइंडर, 3D रीढ़, अंग्रेज़ी व हिंदी, और क्यूआर से कसरत की शीट जोड़ सकते हैं।
+
+**Closing (about 11 seconds)**
+
+बस यही शुरुआत है। इस पेज पर जो फ़ीचर चाहिए उन्हें टिक कीजिए, हमें व्हाट्सएप पर भेज दीजिए, और हम आपकी वेबसाइट बनाते हैं।
