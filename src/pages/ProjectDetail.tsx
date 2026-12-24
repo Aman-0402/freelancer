@@ -5,6 +5,7 @@ import { RealView } from '../components/RealView'
 import { ScrollTour } from '../components/ScrollTour'
 import { SplitTitle } from '../components/SplitTitle'
 import { TechChips } from '../components/TechChips'
+import { NEEDS } from '../content/needs'
 import { findProject, PROJECTS } from '../content/projects'
 import { showcase } from '../workFilters'
 import { usePageMeta } from '../usePageMeta'
@@ -22,6 +23,7 @@ export default function ProjectDetail({ slug }: { slug: string }) {
   const list = listed.includes(project) ? listed : PROJECTS
   const i = list.indexOf(project)
   const next = list[(i + 1) % list.length]
+  const hasStart = Boolean(NEEDS[project.slug])
   const accent = { '--a1': project.accent[0], '--a2': project.accent[1] } as CSSProperties
 
   return (
@@ -55,6 +57,11 @@ export default function ProjectDetail({ slug }: { slug: string }) {
                 View code ↗
               </a>
             )}
+            {hasStart && (
+              <Link className="btn btn-ghost" href={`/work/${project.slug}/start`}>
+                Want a site like this?
+              </Link>
+            )}
           </div>
         </div>
 
@@ -87,6 +94,21 @@ export default function ProjectDetail({ slug }: { slug: string }) {
             </li>
           ))}
         </ol>
+
+        {hasStart && (
+          <aside className="card case-start reveal" aria-labelledby="case-start-h">
+            <div>
+              <h2 id="case-start-h">Want a site like {project.title}?</h2>
+              <p>
+                See the whole demo, tick the features you need, and send me your name, number and picks on WhatsApp. I show which plan fits
+                and what you give me to start.
+              </p>
+            </div>
+            <Link className="btn btn-primary btn-lg" href={`/work/${project.slug}/start`}>
+              Pick my features →
+            </Link>
+          </aside>
+        )}
 
         <div className="case-stack reveal">
           <h2>Built with</h2>

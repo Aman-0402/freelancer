@@ -2,6 +2,7 @@
 // file per route, so crawlers get a real 200 page with the right tags) and in the
 // browser (tags kept in step while navigating).
 import { PROFILE } from './content/profile'
+import { NEEDS } from './content/needs'
 import { PROJECTS } from './content/projects'
 
 export const SITE_URL = 'https://aman-0402.github.io/freelancer'
@@ -33,6 +34,8 @@ export interface PageMeta {
   description: string
   /** Image for link previews, a full URL. */
   image?: string
+  /** Kept out of search results and the sitemap: pages for clients who were sent a link. */
+  noindex?: boolean
 }
 
 const DEFAULT_IMAGE = `${SITE_URL}/og-image.jpg`
@@ -82,6 +85,13 @@ export const PAGES: PageMeta[] = [
     title: `${p.title} — ${p.tag} | Built by Aman Raj (Aman-0402)`,
     description: `${p.blurb} Built by freelance developer Aman Raj (Aman-0402) with ${p.stack.slice(0, 4).join(', ')}.`,
     image: p.preview ? `${SITE_URL}/images/work/posters/${p.slug}.webp` : undefined,
+  })),
+  // Each demo's "start a site like this" page, for a client who has seen the demo.
+  ...PROJECTS.filter((p) => NEEDS[p.slug]).map((p) => ({
+    path: `/work/${p.slug}/start`,
+    title: `Start a site like ${p.title} | Aman Raj`,
+    description: `Pick the features you want in a website like ${p.title}, then send your name, number and picks to Aman Raj (Aman-0402) on WhatsApp.`,
+    noindex: true,
   })),
 ]
 
@@ -190,7 +200,7 @@ export function headTags(meta: PageMeta): string {
     `<meta name="description" content="${esc(meta.description)}" />`,
     `<meta name="keywords" content="${esc(KEYWORDS)}" />`,
     `<meta name="author" content="Aman Raj (Aman-0402)" />`,
-    `<meta name="robots" content="index, follow, max-image-preview:large" />`,
+    `<meta name="robots" content="${meta.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}" />`,
     `<link rel="canonical" href="${url}" />`,
     `<meta name="geo.region" content="IN-GJ" />`,
     `<meta name="geo.placename" content="Vadodara, Gujarat, India" />`,
@@ -212,7 +222,7 @@ export function headTags(meta: PageMeta): string {
 }
 
 export function sitemap(today: string): string {
-  const urls = PAGES.map((p) => {
+  const urls = PAGES.filter((p) => !p.noindex).map((p) => {
     const priority = p.path === '/' ? '1.0' : p.path.startsWith('/work/') ? '0.6' : '0.8'
     return `  <url><loc>${canonical(p.path)}</loc><lastmod>${today}</lastmod><priority>${priority}</priority></url>`
   })

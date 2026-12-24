@@ -33,7 +33,9 @@ const withSeo = (html: string, meta: PageMeta, tags = headTags(meta)) =>
 // main bundle) the 3D garden that fills its first screen.
 const ROUTE_MODULE = (path: string) =>
   path.startsWith('/work/')
-    ? '/pages/ProjectDetail.tsx'
+    ? path.endsWith('/start')
+      ? '/pages/ProjectStart.tsx'
+      : '/pages/ProjectDetail.tsx'
     : (
         {
           '/': '/garden/GardenCanvas.tsx',

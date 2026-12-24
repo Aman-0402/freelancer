@@ -11,6 +11,7 @@ const PAGES = {
   About: () => import('./pages/About'),
   Contact: () => import('./pages/Contact'),
   ProjectDetail: () => import('./pages/ProjectDetail'),
+  ProjectStart: () => import('./pages/ProjectStart'),
   Services: () => import('./pages/Services'),
   Training: () => import('./pages/Training'),
   Videos: () => import('./pages/Videos'),
@@ -20,6 +21,7 @@ const About = lazy(PAGES.About)
 const Contact = lazy(PAGES.Contact)
 const NotFound = lazy(() => import('./pages/NotFound'))
 const ProjectDetail = lazy(PAGES.ProjectDetail)
+const ProjectStart = lazy(PAGES.ProjectStart)
 const Services = lazy(PAGES.Services)
 const Training = lazy(PAGES.Training)
 const Videos = lazy(PAGES.Videos)
@@ -74,6 +76,7 @@ export default function App() {
           <Switch>
             <Route path="/" component={Home} />
             <Route path="/work" component={Work} />
+            <Route path="/work/:slug/start">{(params) => <ProjectStart slug={params.slug} />}</Route>
             <Route path="/work/:slug">{(params) => <ProjectDetail slug={params.slug} />}</Route>
             <Route path="/services" component={Services} />
             <Route path="/training" component={Training} />

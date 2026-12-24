@@ -30,7 +30,9 @@ describe('seo', () => {
   })
   it('lists every page in the sitemap and llms.txt', () => {
     const xml = sitemap('2026-12-05')
-    for (const p of PAGES) expect(xml).toContain(canonical(p.path))
+    for (const p of PAGES.filter((x) => !x.noindex)) expect(xml).toContain(canonical(p.path))
+    expect(xml).not.toContain('/start/')
+    expect(headTags(pageMeta('/work/nikhaar/start'))).toContain('noindex')
     expect(llmsTxt()).toContain('Aman-0402')
   })
 })
