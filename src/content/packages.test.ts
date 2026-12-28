@@ -22,10 +22,10 @@ const plan = (name: string) => PACKAGES.find((p) => p.name === name)!
 const has = (name: string, word: RegExp) => plan(name).features.some((f) => word.test(f))
 
 describe('website packages', () => {
-  it('cost 5k, 12k, 20k and 35k+, in that order', () => {
+  it('cost 5k, 12k, 24k and 35k+, in that order', () => {
     expect(STARTING_PRICE).toBe('₹5,000')
-    expect(PACKAGES.map((p) => p.price)).toEqual([5000, 12000, 20000, 35000])
-    expect(PACKAGES.map(priceLabel)).toEqual(['₹5,000', '₹12,000', '₹20,000', '₹35,000+'])
+    expect(PACKAGES.map((p) => p.price)).toEqual([5000, 12000, 24000, 35000])
+    expect(PACKAGES.map(priceLabel)).toEqual(['₹5,000', '₹12,000', '₹24,000', '₹35,000+'])
   })
 
   it('gives more pages for more money', () => {
@@ -44,21 +44,24 @@ describe('website packages', () => {
     expect(HOSTING_NOTE).toMatch(/you pay for it/)
   })
 
-  it('starts the backend and admin dashboard at 20k', () => {
+  it('starts the backend and admin dashboard at 24k', () => {
     for (const name of ['Starter', 'Basic']) expect(has(name, /backend|dashboard/i)).toBe(false)
     expect(has('Business', /backend and database/i)).toBe(true)
     expect(has('Business', /admin dashboard/i)).toBe(true)
     expect(has('Premium', /bigger admin dashboard/i)).toBe(true)
   })
 
-  it('has light 3D at 20k and premium 3D with custom work at 35k+', () => {
+  it('has light 3D at 24k and premium 3D with custom work at 35k+', () => {
     expect(has('Basic', /3D/)).toBe(false)
     expect(has('Business', /light 3D/i)).toBe(true)
     expect(has('Premium', /premium 3D/i)).toBe(true)
     expect(has('Premium', /custom/i)).toBe(true)
   })
 
-  it('gives every plan two months of free support after delivery', () => {
-    expect(PACKAGES.map((p) => p.supportMonths)).toEqual([2, 2, 2, 2])
+  it('gives two months of free support, and Premium six with more rounds of changes and priority replies', () => {
+    expect(PACKAGES.map((p) => p.supportMonths)).toEqual([2, 2, 2, 6])
+    expect(PACKAGES.map((p) => p.revisions)).toEqual([2, 2, 3, 5])
+    expect(has('Premium', /priority replies/i)).toBe(true)
+    expect(has('Premium', /6 months/i)).toBe(true)
   })
 })

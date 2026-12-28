@@ -53,7 +53,7 @@ export function startFaq(): [question: string, answer: string][] {
     ['Who pays for the domain and hosting?', HOSTING_NOTE],
     [
       'What if I want a change after it is live?',
-      `While I build, you get rounds of changes (${rounds}). After delivery you get ${PACKAGES[0].supportMonths} months of free support for bug fixes and small corrections. Bigger changes we agree on first.`,
+      `While I build, you get rounds of changes (${rounds}). After delivery you get free support for bug fixes and small corrections (${PACKAGES.map((p) => `${p.supportMonths} months for ${p.name}`).join(', ')}). Bigger changes we agree on first.`,
     ],
     ['Is the price fixed?', 'No, it is negotiable. Send your picks and tell me your budget, and we talk on WhatsApp about what works.'],
     [

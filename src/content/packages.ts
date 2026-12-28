@@ -83,7 +83,7 @@ export const PACKAGES: Package[] = [
   },
   {
     name: 'Business',
-    price: 20000,
+    price: 24000,
     for: 'Clinics, coaching centres, restaurants and hotels.',
     pages: 10,
     pageList: 'Basic pages plus Team, Menu or Courses, Booking, Offers',
@@ -123,17 +123,21 @@ export const PACKAGES: Package[] = [
       'Blog or news pages',
       'Installs on phones like an app',
       'Speed tuning and accessibility check',
+      'Free support for 6 months after delivery, not 2',
+      '5 rounds of changes while I build, not 3',
+      'Priority replies: I answer the same day on WhatsApp',
+      'A free logo tidy-up and a set of social media banners',
     ],
     days: 25,
-    revisions: 4,
-    supportMonths: 2,
+    revisions: 5,
+    supportMonths: 6,
   },
 ]
 
 export const EVERY_PLAN = [
   'Looks right on phone, tablet and computer',
   'HTTPS (the lock in the browser)',
-  'Free support for 2 months after delivery: bug fixes and small corrections',
+  'Free support after delivery (2 months, 6 on Premium): bug fixes and small corrections',
   'Fast loading, with compressed photos',
   'Your logo and brand colours',
   'Source code handed over to you',

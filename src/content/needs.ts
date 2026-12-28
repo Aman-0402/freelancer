@@ -95,7 +95,7 @@ export const COMMON_PROVIDE = [
 export const COMMON_COSTS = [
   'Domain name: bought in your name and renewed by you every year',
   'Hosting: free on Starter, included for the first year from Basic',
-  'Free support for 2 months after delivery, then a care plan from ₹1,000 a month if you want one',
+  'Free support for 2 months after delivery (6 months on Premium), then a care plan from ₹1,000 a month if you want one',
   'Ads, WhatsApp message charges and paid tools are paid by you',
 ]
 
