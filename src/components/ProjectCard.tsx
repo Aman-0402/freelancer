@@ -15,12 +15,15 @@
  * client and demo projects belong to their owners.
  */
 
-import { type CSSProperties, useEffect, useRef, useState } from 'react'
+import { type CSSProperties, lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Link } from 'wouter'
 import type { Project } from '../content/projects'
 import { posterOf } from '../workFilters'
 import { BrowserFrame } from './BrowserFrame'
 import { TechPills } from './TechChips'
+import { use3D, reducedMotionNow } from '../scene/use3D'
+
+const Vehicle3D = lazy(() => import('./Vehicle3D'))
 
 /**
  * Card thumbnail in a browser frame. With a real capture of the live site, the card
@@ -33,6 +36,23 @@ export function ProjectThumb({ project }: { project: Project }) {
   const ref = useRef<HTMLDivElement>(null)
   const [full, setFull] = useState(false)
   const poster = posterOf(project)
+  // A card with a 3D hero shows a live turntable while hovered, on wide screens with a mouse. Phones and reduced motion keep the poster.
+  const wide3D = use3D()
+  const [hot, setHot] = useState(false)
+  const canHover3D = !!project.hero3d && wide3D && !reducedMotionNow()
+  useEffect(() => {
+    const card = ref.current?.closest('a')
+    if (!card || !canHover3D || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
+    const on = () => setHot(true)
+    const off = () => setHot(false)
+    card.addEventListener('pointerenter', on)
+    card.addEventListener('pointerleave', off)
+    return () => {
+      card.removeEventListener('pointerenter', on)
+      card.removeEventListener('pointerleave', off)
+      setHot(false)
+    }
+  }, [canHover3D])
 
   useEffect(() => {
     const card = ref.current?.closest('a')
@@ -52,7 +72,20 @@ export function ProjectThumb({ project }: { project: Project }) {
       <BrowserFrame url={project.live} className="card-thumb project-thumb">
         {project.preview ? (
           <>
-            <img className="shot-poster" src={poster ?? project.preview.desktop} alt="" width={960} height={600} loading="lazy" decoding="async" />
+            <img
+              className="shot-poster"
+              src={poster ?? project.preview.desktop}
+              alt=""
+              width={960}
+              height={600}
+              loading="lazy"
+              decoding="async"
+            />
+            {hot && (
+              <Suspense fallback={null}>
+                <Vehicle3D />
+              </Suspense>
+            )}
             {full && <img className="shot-scroll" src={project.preview.desktop} alt="" decoding="async" />}
           </>
         ) : (

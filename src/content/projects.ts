@@ -32,6 +32,8 @@ export interface Project {
   accent: [string, string]
   /** Full-page captures of the live site, shown in a browser frame ("real view"). */
   preview?: { desktop: string; mobile?: string }
+  /** A live 3D hero shown over the card's screenshot while hovered (wide screens with a mouse). */
+  hero3d?: boolean
   /**
    * True only if the live site allows being framed (no X-Frame-Options: DENY and no
    * restrictive frame-ancestors). Then the detail page embeds the real site in an iframe.
@@ -656,6 +658,7 @@ export const PROJECTS: Project[] = [
       'A hero slider, categories, reviews, questions and a map. Runs with no server: the sample data lives in the browser, and one button resets it. A fictional company: no real photos, no invented customers.',
     ],
     accent: ['#ff6b00', '#2f6fed'],
+    hero3d: true,
     embed: true,
     preview: { desktop: asset('/images/work/wheeloride-desktop.webp') },
   },
