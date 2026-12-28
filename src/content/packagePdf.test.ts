@@ -18,6 +18,8 @@
 import { describe, expect, it } from 'vitest'
 import { NEEDS } from './needs'
 import { CATEGORY, packagePdfName, packagePdfPath } from './packagePdf'
+import { GROUP_BENEFITS, WHY_SITE } from './whyWebsite'
+import { groupsFor } from '../start'
 
 // The PDFs are build products (scripts/make-package-pdfs.mjs); this lists the files that exist, without needing Node typings.
 const files = Object.keys(import.meta.glob('../../public/pdf/packages/*.pdf', { query: '?url' }))
@@ -38,5 +40,15 @@ describe('package PDFs', () => {
     expect(Object.keys(NEEDS).every((s) => CATEGORY[s])).toBe(true)
     const paths = Object.keys(NEEDS).map(packagePdfPath)
     expect(new Set(paths).size).toBe(paths.length)
+  })
+  it('explains why each kind of business needs a website and how each feature group helps', () => {
+    for (const slug of Object.keys(NEEDS)) {
+      expect(WHY_SITE[slug], slug).toHaveLength(4)
+      for (const line of WHY_SITE[slug]) expect(line.length).toBeGreaterThan(30)
+      for (const g of groupsFor(slug)) expect(GROUP_BENEFITS[g.id], slug + ' ' + g.id).toBeTruthy()
+    }
+    // Nothing promised: no figures or prices in the reasons.
+    const all = [...Object.values(WHY_SITE).flat(), ...Object.values(GROUP_BENEFITS)].join(' ')
+    expect(all).not.toMatch(/[0-9₹%@]/)
   })
 })

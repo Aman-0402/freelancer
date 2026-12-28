@@ -18,6 +18,7 @@
 // The HTML of every package PDF. scripts/make-package-pdfs.mjs bundles this file with Vite and prints each page to PDF with Chrome.
 import { EXTRAS, EVERY_PLAN, HOSTING_NOTE, PACKAGE_ADDONS, PACKAGES, priceLabel, rupees } from '../src/content/packages'
 import { CATEGORY, packagePdfPath } from '../src/content/packagePdf'
+import { GROUP_BENEFITS, WHY_SITE } from '../src/content/whyWebsite'
 import { PROFILE } from '../src/content/profile'
 import { findProject } from '../src/content/projects'
 import { NEEDS, TIER_ORDER, type Tier } from '../src/content/needs'
@@ -65,6 +66,8 @@ h4 { margin: 2.4mm 0 0.8mm; font: 700 9.3pt/1.2 "Segoe UI", Arial, sans-serif; c
 .cmp th:first-child { text-align: left }
 .cmp tr.grp td { background: #efeaf9; font-weight: 700; color: #3d2a73 }
 .cmp tr { break-inside: avoid }
+.why { background: #f6f3fc; border-left: 1.2mm solid #5b2fb3; padding: 1mm 4mm; border-radius: 1.5mm }
+.help { margin: 0 0 1.5mm; font-size: 9.4pt }
 .tag { display: inline-block; padding: 0.4mm 2.2mm; border-radius: 99px; background: #5b2fb3; color: #fff; font-size: 8pt; margin-left: 2mm; vertical-align: middle }
 `
 
@@ -97,7 +100,7 @@ const FOOT = `<footer>© 2026 Aman Raj (Aman-0402). All rights reserved. Sample 
 
 /** One row per feature of this demo, grouped, with a tick under each plan that includes it. Priced-separately items say so. */
 function matrix(slug: string): string {
-  const head = `<tr><th>Feature</th>${TIER_ORDER.map((t) => `<th>${t}<br><span class="small">${priceLabel(pkg(t))}${NEEDS[slug].plan === t ? ' · demo level' : ''}</span></th>`).join('')}</tr>`
+  const head = `<tr><th>Feature</th>${TIER_ORDER.map((t) => `<th>${t}<br><span class="small">${priceLabel(pkg(t))}</span></th>`).join('')}</tr>`
   const rows = groupsFor(slug)
     .map((grp) => {
       const body = grp.items
@@ -126,7 +129,7 @@ function combined(slug: string): string {
   const plans = TIER_ORDER.map((tier) => {
     const pk = pkg(tier)
     const prev = TIER_ORDER[tierRank(tier) - 1]
-    return `<section class="plan"><h2 class="big">${tier} plan: ${priceLabel(pk)}${NEEDS[slug].plan === tier ? '<span class="tag">same level as the demo</span>' : ''}</h2>
+    return `<section class="plan"><h2 class="big">${tier} plan: ${priceLabel(pk)}</h2>
 <p class="sub">${esc(pk.for)}</p>
 <table class="facts">
 <tr><th>Pages</th><td>Up to ${pk.pages}: ${esc(pk.pageList)}</td></tr>
@@ -147,10 +150,16 @@ ${includedBy(slug, tier)
 <p class="sub">Everything you need to choose a plan for a ${esc(kind)} website, in one file.</p>
 <div class="hero"><div><b>${esc(cat)} website</b><br><span class="small">Shown with a live sample ${esc(kind)} site, linked below. The plans, prices and features here are for a ${esc(kind)} like yours.</span></div><div class="price">${priceLabel(PACKAGES[0])} to ${priceLabel(PACKAGES[PACKAGES.length - 1])}<small>prices are negotiable</small></div></div>
 ${topLinks(slug)}
+<h2>Why a ${esc(kind)} needs a website</h2>
+<div class="why">${list(WHY_SITE[slug])}</div>
 <h2>Compare the plans</h2>
 <p class="small">Only the features of a ${esc(kind)} website. A tick means the plan includes it.</p>
 ${matrix(slug)}
 <div class="note">${esc(HOSTING_NOTE)} Extra: ${esc(PACKAGE_ADDONS)}.</div>
+<h2>How these features help your ${esc(kind)}</h2>
+${groupsFor(slug)
+  .map((grp) => `<h3>${esc(grp.title)}</h3><p class="help">${esc(GROUP_BENEFITS[grp.id])}</p>`)
+  .join('')}
 <h2>What each plan adds in a ${esc(kind)} website</h2>
 ${TIER_ORDER.map((t) => `<h3>${t} (${priceLabel(pkg(t))})${t === 'Starter' ? ': the base' : ': adds'}</h3>${list(addedBy(slug, t), true)}`).join('')}
 <h2>Included in every plan</h2>
