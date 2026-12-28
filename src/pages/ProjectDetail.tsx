@@ -18,6 +18,7 @@
 import type { CSSProperties } from 'react'
 import { Link } from 'wouter'
 import { domainOf } from '../components/BrowserFrame'
+import { PackagePdfLink } from '../components/PackagePdfLink'
 import { RealView } from '../components/RealView'
 import { ScrollTour } from '../components/ScrollTour'
 import { SplitTitle } from '../components/SplitTitle'
@@ -121,9 +122,12 @@ export default function ProjectDetail({ slug }: { slug: string }) {
                 and what you give me to start.
               </p>
             </div>
-            <Link className="btn btn-primary btn-lg" href={`/work/${project.slug}/start`}>
-              Pick my features →
-            </Link>
+            <div className="case-start-actions">
+              <Link className="btn btn-primary btn-lg" href={`/work/${project.slug}/start`}>
+                Pick my features →
+              </Link>
+              <PackagePdfLink slug={project.slug} />
+            </div>
           </aside>
         )}
 

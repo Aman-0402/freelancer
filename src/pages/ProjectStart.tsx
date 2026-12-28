@@ -18,6 +18,7 @@
 import { type CSSProperties, useMemo, useState } from 'react'
 import { Link } from 'wouter'
 import { enquiry } from '../components/Packages'
+import { PackagePdfLink } from '../components/PackagePdfLink'
 import { RealView } from '../components/RealView'
 import { SplitTitle } from '../components/SplitTitle'
 import { VideoPlayer } from '../components/VideoPlayer'
@@ -223,6 +224,10 @@ function StartPage({ slug }: { slug: string }) {
         <p className="start-lede">
           Tell me what you want to spend and I show the plan that fits. Choose a plan and everything in it is ticked for you in step 3. You
           can still add or remove features after.
+        </p>
+        <p className="start-pdf">
+          <PackagePdfLink slug={slug} />
+          <span>Every plan, price, feature and what you give me, in one file to read or share.</span>
         </p>
         <fieldset className="start-budget">
           <legend>What is your budget?</legend>

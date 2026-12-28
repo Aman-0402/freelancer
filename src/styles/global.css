@@ -6119,3 +6119,27 @@ html.intro-pending body::before {
   color: #fff;
   background: rgba(0, 0, 0, 0.55);
 }
+
+/* Download link for a demo's plans PDF. */
+.pdf-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.start-pdf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  margin: 0 0 1.2rem;
+}
+.start-pdf span {
+  color: var(--muted, inherit);
+  font-size: 0.92rem;
+}
+.case-start-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  align-items: center;
+}
