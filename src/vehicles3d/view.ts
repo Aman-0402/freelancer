@@ -35,7 +35,7 @@ const clamp = THREE.MathUtils.clamp
 const AZIMUTH = 0.62
 const ELEVATION = 0.17
 
-export function startShowroom(host: HTMLElement, first: BodyId, opts: { hex?: string; metal?: boolean; onReady?: () => void; onLost?: () => void; spin?: boolean } = {}): Showroom {
+export function startShowroom(host: HTMLElement, first: BodyId, opts: { hex?: string; metal?: boolean; zoom?: number; onReady?: () => void; onLost?: () => void; spin?: boolean } = {}): Showroom {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
@@ -122,7 +122,7 @@ export function startShowroom(host: HTMLElement, first: BodyId, opts: { hex?: st
 
   function frame() {
     if (!vehicle) return
-    distance = fit(vehicle.radius * 0.9)
+    distance = fit(vehicle.radius * (opts.zoom ?? 0.9))
     targetY = 0.3 + vehicle.radius * 0.1
   }
 
