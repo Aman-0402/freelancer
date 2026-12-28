@@ -643,11 +643,13 @@ export const PROJECTS: Project[] = [
     title: 'WheeloRide',
     tag: 'Vehicle rental website · Demo',
     blurb:
-      'Demo website for a vehicle rental company: a fleet of cars, SUVs, bikes, vans and buses with search and filters, a page for each vehicle with an inquiry that also opens on WhatsApp, and a working admin dashboard where the owner adds vehicles, changes availability and follows inquiries.',
+      'Demo website for a vehicle rental company: a fleet of cars, SUVs, bikes, vans and buses, a trip finder that suggests vehicles, a real 3D model of each vehicle to turn and repaint, an inquiry that also opens on WhatsApp, and a working admin dashboard where the owner adds vehicles, changes availability and follows inquiries.',
     live: 'https://aman-0402.github.io/WheeloRide/',
     github: 'https://github.com/Aman-0402/WheeloRide',
-    stack: ['React', 'Tailwind CSS', 'Framer Motion', 'Vite', 'GitHub Pages'],
+    stack: ['React', 'Three.js', 'Tailwind CSS', 'Framer Motion', 'Vite', 'GitHub Pages'],
     highlights: [
+      'A real 3D model of each vehicle on a turntable (car, SUV, bike, scooter, van and coach): drag to turn it and pick one of nine paint colours. Wide screens only; phones keep light drawings.',
+      'A trip finder on the home page: pick people, days and trip type, and it suggests three vehicles with an estimated total and a WhatsApp link. Every vehicle page also prices a stay of 1 to 14 days.',
       'A fleet of fourteen drawn vehicles in six types, with search, type and availability filters, and a page for each with specs, a photo gallery and the price per day.',
       'An inquiry form on every vehicle: name, phone, city and dates, checked as the visitor types, then a ready WhatsApp message to the company.',
       'A working admin dashboard (sign in with admin and wheelo123): add or edit vehicles and photos, mark a vehicle available, rented or in maintenance, change an inquiry from new to closed, and edit banners, reviews, questions and settings. The changes show on the public site at once.',
