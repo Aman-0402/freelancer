@@ -22,10 +22,10 @@ const plan = (name: string) => PACKAGES.find((p) => p.name === name)!
 const has = (name: string, word: RegExp) => plan(name).features.some((f) => word.test(f))
 
 describe('website packages', () => {
-  it('cost 5k, 12k, 24k and 35k+, in that order', () => {
+  it('cost 5k, 12k, 22k and 35k+, in that order', () => {
     expect(STARTING_PRICE).toBe('₹5,000')
-    expect(PACKAGES.map((p) => p.price)).toEqual([5000, 12000, 24000, 35000])
-    expect(PACKAGES.map(priceLabel)).toEqual(['₹5,000', '₹12,000', '₹24,000', '₹35,000+'])
+    expect(PACKAGES.map((p) => p.price)).toEqual([5000, 12000, 22000, 35000])
+    expect(PACKAGES.map(priceLabel)).toEqual(['₹5,000', '₹12,000', '₹22,000', '₹35,000+'])
   })
 
   it('gives more pages for more money', () => {
@@ -44,14 +44,14 @@ describe('website packages', () => {
     expect(HOSTING_NOTE).toMatch(/you pay for it/)
   })
 
-  it('starts the backend and admin dashboard at 24k', () => {
+  it('starts the backend and admin dashboard at 22k', () => {
     for (const name of ['Starter', 'Basic']) expect(has(name, /backend|dashboard/i)).toBe(false)
     expect(has('Business', /backend and database/i)).toBe(true)
     expect(has('Business', /admin dashboard/i)).toBe(true)
     expect(has('Premium', /bigger admin dashboard/i)).toBe(true)
   })
 
-  it('has light 3D at 24k and premium 3D with custom work at 35k+', () => {
+  it('has light 3D at 22k and premium 3D with custom work at 35k+', () => {
     expect(has('Basic', /3D/)).toBe(false)
     expect(has('Business', /light 3D/i)).toBe(true)
     expect(has('Premium', /premium 3D/i)).toBe(true)

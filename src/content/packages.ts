@@ -83,7 +83,7 @@ export const PACKAGES: Package[] = [
   },
   {
     name: 'Business',
-    price: 24000,
+    price: 22000,
     for: 'Clinics, coaching centres, restaurants and hotels.',
     pages: 10,
     pageList: 'Basic pages plus Team, Menu or Courses, Booking, Offers',

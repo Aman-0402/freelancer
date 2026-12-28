@@ -85,7 +85,7 @@ describe('start page content', () => {
     const ticked = new Set(defaultTicked('nikhaar'))
     const fit = planFit(groups, ticked)
     expect(fit.tier).toBe('Business')
-    expect(fit.price).toBe('₹24,000')
+    expect(fit.price).toBe('₹22,000')
     expect(fit.quoted).toBe(false)
     expect(fit.drivers.length).toBeGreaterThan(0)
     expect(fit.lower).toMatchObject({ tier: 'Basic', price: '₹12,000' })
@@ -130,7 +130,7 @@ describe('start page details', () => {
         fit: planFit(groups, ticked),
         groups,
         ticked,
-        budget: '₹12,000 to ₹23,999',
+        budget: '₹12,000 to ₹21,999',
         plan: 'Business',
         contactTime: 'Evening (4 to 8)',
       },
@@ -140,9 +140,9 @@ describe('start page details', () => {
     expect(text).toContain('Phone: 9876543210')
     expect(text).toContain('Business: Riya Salon')
     expect(text).toContain('Backend and database')
-    expect(text).toContain('Plan that fits: Business (₹24,000)')
+    expect(text).toContain('Plan that fits: Business (₹22,000)')
     expect(text).toContain('price can be discussed')
-    expect(text).toContain('Budget: ₹12,000 to ₹23,999')
+    expect(text).toContain('Budget: ₹12,000 to ₹21,999')
     expect(text).toContain('Plan I prefer: Business')
     expect(text).toContain('Best time to call: Evening (4 to 8)')
     expect(text).not.toContain('Note:')
