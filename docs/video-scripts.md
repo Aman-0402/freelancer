@@ -1233,3 +1233,54 @@ Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein 
 **Closing (about 11 seconds)**
 
 बस यही शुरुआत है। इस पेज पर जो फ़ीचर चाहिए उन्हें टिक कीजिए, हमें व्हाट्सएप पर भेज दीजिए, और हम आपकी वेबसाइट बनाते हैं।
+
+## Vehicle rental company
+
+Demo: `wheeloride`.
+
+Hosted links:
+
+- Start page (the page this video sits on, every feature listed): https://aman-0402.github.io/freelancer/work/wheeloride/start/
+- Live demo site (show it while part 2 is read): https://aman-0402.github.io/WheeloRide/
+
+### English, about 48 seconds, 105 words
+
+**Part 1, why a website matters (about 16 seconds)**
+
+People who need a vehicle search online and call the company that shows what is available. A website lists your fleet day and night, answers the first questions, and sends the request straight to you.
+
+**Part 2, what we build (about 21 seconds)**
+
+To start, we create this for your rental company: your vehicles with photos and details, search by type, and an inquiry request on WhatsApp. Later we add an admin dashboard where you update vehicles and follow inquiries, and a QR on each vehicle that opens its details.
+
+**Closing (about 10 seconds)**
+
+That is how we start. Tick what you need on this page, send it to me on WhatsApp, and let us build yours.
+
+### Hinglish, about 54 seconds, 119 words
+
+**Part 1, why a website matters (about 19 seconds)**
+
+Vehicle rent par lene wale log online search karte hain aur us company ko call karte hain jo dikhati hai ki kya available hai. Website aapki fleet din-raat dikhati hai, pehle sawaalon ke jawaab deti hai, aur request seedhe aapko bhejti hai.
+
+**Part 2, what we build (about 24 seconds)**
+
+Shuru mein, hum aapki rental company ke liye ye banayenge: photos aur details ke saath aapki gaadiyan, type ke hisaab se search, aur WhatsApp par inquiry request. Baad mein hum admin dashboard jod sakte hain jahan aap gaadiyan update karein aur inquiries dekhein, aur har gaadi par ek QR jo uski details khole.
+
+**Closing (about 11 seconds)**
+
+Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein WhatsApp par bhej dijiye, aur hum aapki website banate hain.
+
+### Hindi, about 54 seconds, 118 words
+
+**Part 1, why a website matters (about 19 seconds)**
+
+गाड़ी किराये पर लेने वाले लोग ऑनलाइन खोजते हैं, और उसी कंपनी को फ़ोन करते हैं जो दिखाती है कि क्या उपलब्ध है। वेबसाइट आपकी गाड़ियाँ दिन-रात दिखाती है, पहले सवालों के जवाब देती है, और रिक्वेस्ट सीधे आपको भेजती है।
+
+**Part 2, what we build (about 24 seconds)**
+
+शुरुआत में, हम आपकी रेंटल कंपनी के लिए यह बनाएँगे: फ़ोटो और जानकारी के साथ आपकी गाड़ियाँ, प्रकार के हिसाब से खोज, और व्हाट्सएप पर पूछताछ का अनुरोध। बाद में हम एडमिन डैशबोर्ड जोड़ सकते हैं जहाँ आप गाड़ियाँ अपडेट करें और पूछताछ देखें, और हर गाड़ी पर क्यूआर जो उसकी जानकारी खोले।
+
+**Closing (about 11 seconds)**
+
+बस यही शुरुआत है। इस पेज पर जो फ़ीचर चाहिए उन्हें टिक कीजिए, हमें व्हाट्सएप पर भेज दीजिए, और हम आपकी वेबसाइट बनाते हैं।

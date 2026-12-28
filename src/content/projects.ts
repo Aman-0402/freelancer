@@ -221,7 +221,8 @@ export const PROJECTS: Project[] = [
     slug: 'careuhere',
     title: 'CareUHere',
     tag: 'Clinic website · Demo',
-    blurb: 'Demo website for a family clinic: a check-up opening, a 3D walk-through of the clinic, doctors, opening hours and appointment booking on WhatsApp.',
+    blurb:
+      'Demo website for a family clinic: a check-up opening, a 3D walk-through of the clinic, doctors, opening hours and appointment booking on WhatsApp.',
     live: 'https://aman-0402.github.io/CareUHere/',
     github: 'https://github.com/Aman-0402/CareUHere',
     stack: ['React', 'TypeScript', 'Tailwind CSS', 'three.js', 'Vite', 'GitHub Pages'],
@@ -297,7 +298,8 @@ export const PROJECTS: Project[] = [
     slug: 'fitakhada',
     title: 'FitAkhada',
     tag: 'Gym website · Demo',
-    blurb: 'Demo website for a gym: a 3D lifter doing hammer curls in the hero, a membership fee calculator, batch timings and a free trial request on WhatsApp.',
+    blurb:
+      'Demo website for a gym: a 3D lifter doing hammer curls in the hero, a membership fee calculator, batch timings and a free trial request on WhatsApp.',
     live: 'https://aman-0402.github.io/FitAkhada/',
     github: 'https://github.com/Aman-0402/FitAkhada',
     stack: ['React', 'TypeScript', 'Tailwind CSS', 'three.js', 'Vite', 'GitHub Pages'],
@@ -333,7 +335,8 @@ export const PROJECTS: Project[] = [
     slug: 'aashiyana',
     title: 'Aashiyana',
     tag: 'Real estate website · Demo',
-    blurb: 'Demo website for a property dealer: a 3D town of listings, a walk-through of each home, photos of homes and plots, and site visit requests on WhatsApp.',
+    blurb:
+      'Demo website for a property dealer: a 3D town of listings, a walk-through of each home, photos of homes and plots, and site visit requests on WhatsApp.',
     live: 'https://aman-0402.github.io/Aashiyana/',
     github: 'https://github.com/Aman-0402/Aashiyana',
     stack: ['React', 'TypeScript', 'Tailwind CSS', 'three.js', 'Vite', 'GitHub Pages'],
@@ -351,7 +354,8 @@ export const PROJECTS: Project[] = [
     slug: 'rangrez',
     title: 'Rangrez',
     tag: 'Boutique website · Demo',
-    blurb: 'Demo website for a clothing boutique: an instant dyeing opening, a 3D atelier to try colours, craft photos, filters, a bag and orders on WhatsApp.',
+    blurb:
+      'Demo website for a clothing boutique: an instant dyeing opening, a 3D atelier to try colours, craft photos, filters, a bag and orders on WhatsApp.',
     live: 'https://aman-0402.github.io/Rangrez/',
     github: 'https://github.com/Aman-0402/Rangrez',
     stack: ['React', 'TypeScript', 'Tailwind CSS', 'three.js', 'Vite', 'GitHub Pages'],
@@ -408,7 +412,8 @@ export const PROJECTS: Project[] = [
     slug: 'saatphere',
     title: 'SaatPhere',
     tag: 'Wedding planner website · Demo',
-    blurb: 'Demo website for a wedding planner: a lamp-lighting opening, mehendi to reception in 3D, a budget and day plan, and the plan sent on WhatsApp.',
+    blurb:
+      'Demo website for a wedding planner: a lamp-lighting opening, mehendi to reception in 3D, a budget and day plan, and the plan sent on WhatsApp.',
     live: 'https://aman-0402.github.io/SaatPhere/',
     github: 'https://github.com/Aman-0402/SaatPhere',
     stack: ['React', 'TypeScript', 'Tailwind CSS', 'Three.js', 'Vite', 'GitHub Pages'],
@@ -634,6 +639,25 @@ export const PROJECTS: Project[] = [
     preview: { desktop: asset('/images/work/rahat-desktop.webp') },
   },
   {
+    slug: 'wheeloride',
+    title: 'WheeloRide',
+    tag: 'Vehicle rental website · Demo',
+    blurb:
+      'Demo website for a vehicle rental company: a fleet of cars, SUVs, bikes, vans and buses with search and filters, a page for each vehicle with an inquiry that also opens on WhatsApp, and a working admin dashboard where the owner adds vehicles, changes availability and follows inquiries.',
+    live: 'https://aman-0402.github.io/WheeloRide/',
+    github: 'https://github.com/Aman-0402/WheeloRide',
+    stack: ['React', 'Tailwind CSS', 'Framer Motion', 'Vite', 'GitHub Pages'],
+    highlights: [
+      'A fleet of fourteen drawn vehicles in six types, with search, type and availability filters, and a page for each with specs, a photo gallery and the price per day.',
+      'An inquiry form on every vehicle: name, phone, city and dates, checked as the visitor types, then a ready WhatsApp message to the company.',
+      'A working admin dashboard (sign in with admin and wheelo123): add or edit vehicles and photos, mark a vehicle available, rented or in maintenance, change an inquiry from new to closed, and edit banners, reviews, questions and settings. The changes show on the public site at once.',
+      'A hero slider, categories, reviews, questions and a map. Runs with no server: the sample data lives in the browser, and one button resets it. A fictional company: no real photos, no invented customers.',
+    ],
+    accent: ['#ff6b00', '#2f6fed'],
+    embed: true,
+    preview: { desktop: asset('/images/work/wheeloride-desktop.webp') },
+  },
+  {
     slug: 'ai-world',
     title: 'AI in Business',
     tag: 'EdTech · Learning portal',
@@ -728,7 +752,8 @@ export const PROJECTS: Project[] = [
     slug: 'melodyn',
     title: 'Melodyn',
     tag: 'Personal app · Music player',
-    blurb: 'My own music player: a 3D turntable, synced lyrics, cover flow, playlists and lock-screen controls. It installs from Chrome, works offline and has no server.',
+    blurb:
+      'My own music player: a 3D turntable, synced lyrics, cover flow, playlists and lock-screen controls. It installs from Chrome, works offline and has no server.',
     live: 'https://aman-0402.github.io/melodyn/',
     github: 'https://github.com/Aman-0402/melodyn',
     stack: ['React', 'Vite', 'Framer Motion', 'PWA', 'GitHub Pages'],

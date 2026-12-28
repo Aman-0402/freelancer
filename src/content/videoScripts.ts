@@ -177,6 +177,11 @@ export const HINGLISH: Record<string, { why: string; build: string }> = {
     build:
       'Shuru mein, hum aapke clinic ke liye ye banayenge: aasaan bhasha mein aapki care, doctor aur physiotherapist ke profile, aur WhatsApp par appointment request. Baad mein hum body pain finder, 3D spine, English aur Hindi, aur QR se exercise sheets jod sakte hain.',
   },
+  wheeloride: {
+    why: 'Vehicle rent par lene wale log online search karte hain aur us company ko call karte hain jo dikhati hai ki kya available hai. Website aapki fleet din-raat dikhati hai, pehle sawaalon ke jawaab deti hai, aur request seedhe aapko bhejti hai.',
+    build:
+      'Shuru mein, hum aapki rental company ke liye ye banayenge: photos aur details ke saath aapki gaadiyan, type ke hisaab se search, aur WhatsApp par inquiry request. Baad mein hum admin dashboard jod sakte hain jahan aap gaadiyan update karein aur inquiries dekhein, aur har gaadi par ek QR jo uski details khole.',
+  },
 }
 
 /** The Hindi (Devanagari) text of each script, by slug, with the business named in Hindi, for Hindi-speaking clients. */
@@ -325,6 +330,12 @@ export const HINDI: Record<string, { business: string; why: string; build: strin
     build:
       'शुरुआत में, हम आपके क्लिनिक के लिए यह बनाएँगे: आसान भाषा में आपकी देखभाल, डॉक्टर और फ़िज़ियोथेरेपिस्ट की प्रोफ़ाइल, और व्हाट्सएप पर अपॉइंटमेंट का अनुरोध। बाद में हम शरीर का दर्द फ़ाइंडर, 3D रीढ़, अंग्रेज़ी व हिंदी, और क्यूआर से कसरत की शीट जोड़ सकते हैं।',
   },
+  wheeloride: {
+    business: 'वाहन किराये की कंपनी',
+    why: 'गाड़ी किराये पर लेने वाले लोग ऑनलाइन खोजते हैं, और उसी कंपनी को फ़ोन करते हैं जो दिखाती है कि क्या उपलब्ध है। वेबसाइट आपकी गाड़ियाँ दिन-रात दिखाती है, पहले सवालों के जवाब देती है, और रिक्वेस्ट सीधे आपको भेजती है।',
+    build:
+      'शुरुआत में, हम आपकी रेंटल कंपनी के लिए यह बनाएँगे: फ़ोटो और जानकारी के साथ आपकी गाड़ियाँ, प्रकार के हिसाब से खोज, और व्हाट्सएप पर पूछताछ का अनुरोध। बाद में हम एडमिन डैशबोर्ड जोड़ सकते हैं जहाँ आप गाड़ियाँ अपडेट करें और पूछताछ देखें, और हर गाड़ी पर क्यूआर जो उसकी जानकारी खोले।',
+  },
 }
 
 /** Where the videos and pages are hosted. Public links only: an AI assistant or video tool can open them. */
@@ -355,6 +366,7 @@ export const DEMO_REPO: Record<string, string> = {
   lamha: 'Lamha',
   muskaan: 'Muskaan',
   rahat: 'Rahat',
+  wheeloride: 'WheeloRide',
 }
 
 export interface ScriptLink {
@@ -591,6 +603,13 @@ export const VIDEO_SCRIPTS: VideoScript[] = [
     why: 'People with back or joint pain search online to learn what is wrong and who to see. A website that explains it clearly brings them to you, and they arrive informed and ready.',
     build:
       'To start, we create this for your clinic: your care explained simply, doctor and physiotherapist profiles, and an appointment request on WhatsApp. Later we add a body pain finder, a 3D spine, English and Hindi, and exercise sheets by QR.',
+  },
+  {
+    slug: 'wheeloride',
+    business: 'Vehicle rental company',
+    why: 'People who need a vehicle search online and call the company that shows what is available. A website lists your fleet day and night, answers the first questions, and sends the request straight to you.',
+    build:
+      'To start, we create this for your rental company: your vehicles with photos and details, search by type, and an inquiry request on WhatsApp. Later we add an admin dashboard where you update vehicles and follow inquiries, and a QR on each vehicle that opens its details.',
   },
 ]
 

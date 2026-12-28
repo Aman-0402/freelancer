@@ -680,6 +680,42 @@ export const NEEDS: Record<string, DemoNeeds> = {
     provide: ['Doctor and physiotherapist names and photos', 'Care you offer and fees', 'Clinic photos and opening hours'],
     costs: ['Message charges for reminders, if you add them'],
   },
+  wheeloride: {
+    plan: 'Business',
+    frontend: [
+      ['Starter', 'Pages for your vehicles, about us and contact'],
+      ['Basic', 'Vehicle list with photos, specs and the price per day'],
+      ['Basic', 'Search and filters by type and availability'],
+      ['Basic', 'Photo gallery, questions and customer reviews'],
+      ['Business', 'A hero slider you change yourself'],
+      ['Business', 'An inquiry form on every vehicle with dates, checked as the visitor types'],
+      ['Business', 'Light 3D: a vehicle you can turn on the home page'],
+      ['Premium', 'Premium 3D: a vehicle viewer with colours and the inside'],
+      ['Premium', 'English and Hindi'],
+    ],
+    backend: [
+      ...STD_BACKEND,
+      ['Business', 'Vehicles and their availability saved in a database'],
+      ['Premium', 'Date-wise bookings, so one vehicle is never promised to two customers'],
+    ],
+    admin: [
+      ...STD_ADMIN,
+      ['Business', 'Add, edit and hide vehicles, photos, banners and reviews yourself'],
+      ['Business', 'Mark a vehicle available, rented or in maintenance'],
+    ],
+    integrations: [
+      ...STD_INTEGRATIONS,
+      ['Business', 'The inquiry sent on WhatsApp in one message'],
+      ['Premium', 'Online advance payment to confirm a booking', true],
+      ['Premium', 'Booking reminders by WhatsApp or SMS', true],
+    ],
+    provide: [
+      'Your vehicles with photos, details and daily rates',
+      'Your rental terms: deposit, fuel and driver rules',
+      'Your areas, opening hours and phone numbers',
+    ],
+    costs: ['Message charges for reminders, if you add them'],
+  },
 }
 
 // QR codes: the same few for every site (links, social media, reviews, map), plus the ones that suit each kind of business.
@@ -755,5 +791,9 @@ export const QR_EXTRAS: Record<string, Item[]> = {
   rahat: [
     ['Business', 'QR on the appointment slip with the booking details'],
     ['Premium', 'Exercise and posture sheet by QR, in English and Hindi'],
+  ],
+  wheeloride: [
+    ['Business', 'QR on each vehicle that opens its details and an inquiry form'],
+    ['Business', 'QR on the rental agreement with the pickup and return details'],
   ],
 }
