@@ -46,7 +46,8 @@ export function startShowroom(host: HTMLElement, first: BodyId, opts: { hex?: st
   renderer.shadowMap.type = THREE.PCFShadowMap
   renderer.shadowMap.autoUpdate = false
   host.appendChild(renderer.domElement)
-  renderer.domElement.style.touchAction = 'pan-y'
+  // The pixel size follows the screen's density, so the canvas needs its own CSS size or it draws zoomed and off-centre.
+  Object.assign(renderer.domElement.style, { touchAction: 'pan-y', display: 'block', width: '100%', height: '100%' })
 
   const scene = new THREE.Scene()
   const pmrem = new THREE.PMREMGenerator(renderer)
