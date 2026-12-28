@@ -129,7 +129,7 @@ The `seoPages` plugin does the following at build time:
 - **Search and AI files:** emits `sitemap.xml`, `robots.txt`, `llms.txt` and a `404.html` that is noindex.
 - **Preloads:** adds the main fonts, the route's own page code and, on Home, the 3D garden code at low priority.
 - **Garden still:** Home's HTML contains a static garden picture (`public/images/garden/{dark|light}-{wide|tall}.webp`, tall when `max-aspect-ratio: 3/4`). It paints before any JS, and the live 3D fades in over it. If the garden's look changes, retake the stills with Puppeteer at 1600×900 and 430×932@2x in both themes, with `.hero::after` hidden.
-- **Security policy:** a CSP `<meta>` in the build only. It allows `'self'` only, inline styles, `data:`/`blob:` images and `mailto:` form actions. Adding a third-party script or font means updating `CSP` in `vite.config.ts`.
+- **Security policy:** a CSP `<meta>` in the build only. It allows `'self'` only, inline styles, `data:`/`blob:` images, `mailto:` form actions and, in a frame only, `https://aman-0402.github.io` (the live demos shown by `RealView`; without `frame-src` the frame was blocked and stayed blank). Adding a third-party script or font means updating `CSP` in `vite.config.ts`.
 - **Share image:** `public/og-image.jpg` (68 KB).
 
 ## Content facts that must stay consistent

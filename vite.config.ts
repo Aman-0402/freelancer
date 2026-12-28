@@ -33,6 +33,8 @@ const CSP = [
   "font-src 'self' data:",
   "connect-src 'self' data: blob:",
   "worker-src 'self' blob:",
+  // The live demos (and only they) may be shown in a frame on the case-study and start pages.
+  "frame-src https://aman-0402.github.io",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self' mailto:",
