@@ -18,7 +18,7 @@
 // The HTML of every package PDF. scripts/make-package-pdfs.mjs bundles this file with Vite and prints each page to PDF with Chrome.
 import { EXTRAS, EVERY_PLAN, HOSTING_NOTE, PACKAGE_ADDONS, PACKAGES, priceLabel, rupees } from '../src/content/packages'
 import { CATEGORY, packagePdfPath } from '../src/content/packagePdf'
-import { GROUP_BENEFITS, WHY_SITE } from '../src/content/whyWebsite'
+import { FEATURE_HELP, GROUP_BENEFITS, WHY_SITE } from '../src/content/whyWebsite'
 import { PROFILE } from '../src/content/profile'
 import { findProject } from '../src/content/projects'
 import { NEEDS, TIER_ORDER, type Tier } from '../src/content/needs'
@@ -67,6 +67,8 @@ h4 { margin: 2.4mm 0 0.8mm; font: 700 9.3pt/1.2 "Segoe UI", Arial, sans-serif; c
 .cmp tr.grp td { background: #efeaf9; font-weight: 700; color: #3d2a73 }
 .cmp tr { break-inside: avoid }
 .why { background: #f6f3fc; border-left: 1.2mm solid #5b2fb3; padding: 1mm 4mm; border-radius: 1.5mm }
+.feat { margin: 0 0 2mm; padding-left: 4.5mm; font-size: 9pt }
+.feat li { margin: 0 0 1.4mm; break-inside: avoid }
 .help { margin: 0 0 1.5mm; font-size: 9.4pt }
 .tag { display: inline-block; padding: 0.4mm 2.2mm; border-radius: 99px; background: #5b2fb3; color: #fff; font-size: 8pt; margin-left: 2mm; vertical-align: middle }
 `
@@ -121,6 +123,18 @@ function matrix(slug: string): string {
   return `<table class="facts cmp">${head}${rows}</table>`
 }
 
+/** The main features of a group, each with what it does for the owner (only those that have a line in FEATURE_HELP). */
+function helped(items: { text: string; tier: Tier; quote: boolean }[]): string {
+  const rows = items.filter((i) => FEATURE_HELP[i.text])
+  if (!rows.length) return ''
+  return `<ul class="feat">${rows
+    .map(
+      (i) =>
+        `<li><b>${esc(i.text)}</b> <span class="small">${i.quote ? '(priced separately)' : i.tier === 'Starter' ? '(in every plan)' : `(from ${i.tier})`}</span><br>${esc(FEATURE_HELP[i.text])}</li>`,
+    )
+    .join('')}</ul>`
+}
+
 function combined(slug: string): string {
   const p = project(slug)
   const cat = CATEGORY[slug]
@@ -158,7 +172,7 @@ ${matrix(slug)}
 <div class="note">${esc(HOSTING_NOTE)} Extra: ${esc(PACKAGE_ADDONS)}.</div>
 <h2>How these features help your ${esc(kind)}</h2>
 ${groupsFor(slug)
-  .map((grp) => `<h3>${esc(grp.title)}</h3><p class="help">${esc(GROUP_BENEFITS[grp.id])}</p>`)
+  .map((grp) => `<h3>${esc(grp.title)}</h3><p class="help">${esc(GROUP_BENEFITS[grp.id])}</p>${helped(grp.items)}`)
   .join('')}
 <h2>What each plan adds in a ${esc(kind)} website</h2>
 ${TIER_ORDER.map((t) => `<h3>${t} (${priceLabel(pkg(t))})${t === 'Starter' ? ': the base' : ': adds'}</h3>${list(addedBy(slug, t), true)}`).join('')}

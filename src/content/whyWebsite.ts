@@ -181,3 +181,260 @@ export const GROUP_BENEFITS: Record<string, string> = {
     'Your own web address looks professional, is easy to say and remember, and stays yours. Hosting and the browser lock (HTTPS) keep the site fast, always on and trusted.',
   seo: 'When people search for what you offer near them, Google has to understand your pages to show them. Good titles and business details help you appear, and a fast site keeps visitors from leaving.',
 }
+
+/**
+ * What a main feature does for the owner, by the feature's exact text (see content/needs.ts and start.ts). A test checks that every key
+ * still matches a real feature, so edit both together. Not every feature has a line: only the ones that matter most.
+ */
+export const FEATURE_HELP: Record<string, string> = {
+  // The same in every demo
+  'Log in to your own dashboard': 'One private place where you run the site, so you never wait on anyone to make a change.',
+  'Change prices, photos and timings yourself, no developer needed':
+    'A festival offer or a changed timing goes live in minutes, and small edits cost you nothing.',
+  'See every enquiry in one list and download it as an Excel file':
+    'Nobody is forgotten. You follow up in order and keep your customer list even if you change phones.',
+  'More than one admin, with owner and staff permissions':
+    'Staff do their part without seeing everything, and you stay in control of the rest.',
+  'Reports and charts: busy days, popular items and where enquiries come from':
+    'You see what people ask for and which days are busy, so you plan staff and stock and spend on what works.',
+  'Enquiries saved in a database, not only sent on WhatsApp':
+    'A cleared chat cannot lose a customer. Every enquiry is kept with its details until you answer it.',
+  'A confirmation shown to the customer after they send a request':
+    'The customer knows you got it, so they do not send it twice or go to someone else.',
+  'Customer accounts with past orders': 'Regular customers repeat an order in a few taps.',
+  'Your own domain name (like yourbusiness.in), bought in your name and paid by you':
+    'An address people can say and remember, and it stays yours even if you change who builds or hosts the site.',
+  'Hosting included for the first year': 'The site stays online with no server for you to arrange in the first year.',
+  'Domain connected and HTTPS (the browser lock) set up for you': 'Browsers show the site as safe, so customers are not warned away.',
+  'WhatsApp, call and email buttons': 'Customers reach you in one tap, the way they like, which is when most enquiries happen.',
+  'Google Map and opening hours': 'People find you and know you are open before they travel, so there are fewer wasted trips and calls.',
+  'Social media links': 'Visitors who like the site can follow your work, and your followers can find the site.',
+  'Enquiry form that sends on WhatsApp': 'The enquiry arrives on the app you already check, with the details filled in.',
+  'Appointment reminders by WhatsApp or SMS': 'Fewer missed appointments, because people are reminded.',
+  'QR code for your website, ready to print on cards, boards, bills and shop windows':
+    'Anyone who sees your card, board or bill opens your site by pointing a phone, with nothing to type.',
+  'One QR page with all your social media links (Instagram, Facebook, YouTube, LinkedIn)':
+    'One code for every page, printed once, even if you add a new account later.',
+  'QR code that opens your Google review page, with a card or stand design to print':
+    'Happy customers leave a review in seconds, and reviews are what new customers read before they choose.',
+  'QR code for your Google Map location and a QR for your WhatsApp chat':
+    'People find your place or start a chat straight from a poster or a card.',
+  'QR designs in your colours with your logo in the middle':
+    'The codes look like part of your brand, and people trust a code that shows who it is from.',
+  'Scan counts: see how many people scanned each QR and when':
+    'You learn which board, bill or card really brings people, so you stop paying for what does not.',
+  'Page titles and descriptions so Google can read each page':
+    'Google knows what each page is about and can show the right one when someone searches for it.',
+  'Sitemap and business details for Google, and help with local search':
+    'Helps you appear when people search for what you offer in your area.',
+  'Visitor statistics, to see how many people come and from where':
+    'You see whether people visit and what brings them, so you know if the site is working.',
+  'Speed tuning and an accessibility check':
+    'The site opens quickly even on a slow phone and works for people who use large text or a screen reader, so fewer leave.',
+  'English and Hindi': 'Customers read the site in the language they are comfortable in, so they trust it and ask more easily.',
+
+  // Event decoration
+  'A cost estimate that changes with guests and food':
+    'Families see a rough cost at once, so enquiries come from people whose budget fits.',
+  'Light 3D: see your hall laid out in your function colours':
+    'People picture their own function in your hall, which a photo alone does not do.',
+  '3D function planner: pick the function, guests, seating and decoration colour':
+    'Families plan the function themselves and arrive at the first call with clear ideas.',
+  'Dates on hold or booked, so two families are never promised the same day': 'No double bookings, which protects your name.',
+  'Invitation QR: guests scan for the hall location, function times and a call button':
+    'Guests find the venue and the timings without calling the host.',
+
+  // Clinic
+  'Shows whether the clinic is open right now': 'Patients know whether to come or call, so fewer calls go unanswered.',
+  'Appointments saved with doctor, date and time, with no double bookings':
+    'Each doctor’s day stays orderly, and patients are not kept waiting because of a clash.',
+  '3D walk-through of the clinic: pick a room, then book that service':
+    'New patients see the clinic before they come, which eases nerves, and book the service they want.',
+  'Each doctor sees only their own appointments': 'Doctors see just their own day, and patient details stay private.',
+  'Check-in QR at the clinic desk: the patient scans and sees their queue number on their phone':
+    'Less crowding at the desk, and patients can wait where they are comfortable.',
+
+  // Restaurant
+  'Menu card with a picture of each dish and a veg or non-veg filter': 'Guests choose faster and with confidence, and ask fewer questions.',
+  'Table booking with date and time': 'Tables are booked without phone calls, and you see the evening ahead.',
+  'Table QR ordering: guests order and call the waiter from their phone, and the table number comes with the order':
+    'Orders reach the kitchen without a waiter walking back and forth, and mistakes drop.',
+  'Mark a dish sold out with one tap': 'Guests are not sold a dish you have run out of.',
+  'A live order screen for the kitchen and counter': 'The kitchen sees orders as they arrive, in order, so nothing is missed in the rush.',
+
+  // Coaching
+  'A week-at-a-glance timetable of your batches': 'Parents see at once which batch fits their child, and call less to ask.',
+  'A short practice test per subject, with the score sent to you':
+    'Students try your way of teaching, and you get a lead who has already engaged.',
+  'Admission enquiries saved with the batch chosen': 'You see which batches are in demand and follow up with the right information.',
+  'Marks and attendance entered by teachers': 'Parents stay informed and the office does less paperwork.',
+  'Student and parent login to see results': 'Parents see progress without having to visit.',
+
+  // Salon
+  'Pick services and see the total price and time':
+    'Clients know what they will spend and how long it takes, so they book without surprises.',
+  'Bridal packages with one-tap enquiry': 'Brides ask about your bridal work directly, which is your most valuable work.',
+  'Appointments saved by stylist, date and time': 'Each stylist’s day is planned and clients are not double-booked.',
+  'Light 3D: a turning mirror on the home page': 'A memorable first screen that makes the salon look modern and sets it apart.',
+  'QR service menu at each seat, with a one-tap booking':
+    'Clients see your other services while they wait and can book the next visit before leaving.',
+
+  // Gym
+  'Membership fee calculator that shows the saving on longer plans':
+    'Visitors see the benefit of a longer plan, which nudges them to join for longer.',
+  'Free trial request with goal and batch': 'You meet people who are ready to try, and you know their goal before you speak.',
+  'Member records with plan start and expiry dates': 'You always know who is about to expire and can ask them to renew.',
+  'Renewal reminders for members about to expire': 'Fewer members lapse by accident.',
+  'Member entry QR: scan at the door and the expiry date is checked': 'The desk checks membership at the door without a register.',
+
+  // Taxi
+  'Fare estimate by route and car, one way or round trip':
+    'Travellers see a guide fare first, so your calls come from people who accept the rate.',
+  'Popular routes that fill the booking form with one tap': 'Most trips are the same few routes, so booking takes seconds.',
+  'Driver and car list, with a booking assigned to one driver': 'Every trip has a driver, and no trip is promised twice.',
+  'QR inside each car: passengers see the driver and car details, share the trip and rate it':
+    'Passengers feel safer and family can follow the trip, which makes your service look careful.',
+
+  // Real estate
+  'Filters for buy or rent, bedrooms and budget': 'Buyers see only what fits, so the visits you arrange are with serious people.',
+  'A home loan estimate on homes for sale': 'Buyers see a monthly cost, which helps them decide to call.',
+  '3D town where each listing is a building and filters fade the rest':
+    'Browsing becomes a memorable experience that sets your agency apart.',
+  'Site visit requests saved with the property and date': 'You know which home and which day, so visits are planned.',
+  'QR on each property board: scan to see photos and price and book a site visit':
+    'A passer-by reading the board becomes an enquiry on the spot.',
+
+  // Boutique
+  'Shop with filters by type and price': 'Shoppers find a piece they like without scrolling through everything.',
+  'A bag with sizes and a total': 'The customer sends you a ready order, so you only have to confirm it.',
+  '3D atelier: every piece on a dress form, try the house dyes': 'Shoppers see how a piece looks in other colours, which helps them pick.',
+  'QR on each tag: scan for the fabric story, care and a reorder link':
+    'The story and care steps add value, and a reorder link brings repeat purchases.',
+
+  // Print shop
+  'Guide price that changes with product, size, paper and quantity':
+    'Customers get a rough price straight away, so fewer calls are only to ask the rate.',
+  'A job list with a total for several products at once': 'Customers who need many items send one list, so you quote once.',
+  'Upload your artwork and see a preview': 'Customers see what they are ordering, and you avoid reprints caused by mistakes.',
+  'QR on the job slip: customers scan to see if the print is ready': 'Fewer calls asking whether the job is ready.',
+  'Job status the customer can follow: in print, ready, delivered': 'Customers follow their own job instead of calling you.',
+
+  // Photo studio
+  'Shoot planner: pick the shoot, hours and add-ons and see a guide price':
+    'Clients know the likely cost before they ask, so enquiries come from people who can afford it.',
+  'Choose a preferred date and time of day': 'You see the preferred slots and skip long chats to find a date.',
+  'Client login to see and download their photos': 'Clients get their photos without waiting for messages and links, which feels premium.',
+  'QR for the finished gallery: the client scans to open and download photos': 'Handing over photos becomes quick and simple.',
+  'Event QR: guests scan and upload their own photos to one album':
+    'Guests’ photos come into one album, which adds to your coverage and makes the event memorable.',
+
+  // Wedding planner
+  'Budget planner: pick functions, guests and style':
+    'Families see how their choices affect the cost, so the first call is a real discussion.',
+  'A day-by-day plan with a date for each job': 'The family sees how the whole wedding will run, which builds trust in you.',
+  'Five functions in 3D, from mehendi to reception, in your colour theme': 'Families can see their wedding before it happens.',
+  'Wedding invite QR: schedule, venue map and RSVP on WhatsApp':
+    'Guests get the timings and the venue map, and replies come straight to you.',
+  'Guest check-in QR at the venue with a live count': 'You know how many guests have arrived, and the catering can adjust.',
+
+  // Interior design
+  'Before and after slider': 'The change you make is clear at a glance, which is your best proof.',
+  'A rough price and timeline from size and finish': 'Clients get a rough cost and time first, so serious enquiries come in.',
+  '3D room designer: change walls, floor and furniture': 'Clients try ideas themselves and arrive with a clearer brief.',
+  'Share a design by link': 'A client sends the design to family for opinions, which speeds up decisions.',
+  'Client project pages with progress updates': 'Clients see progress without calling you.',
+
+  // Bakery
+  'Counter menu with search by dish or ingredient and allergen notes':
+    'Customers with allergies can check safely, and others find what they want fast.',
+  'A basket with a total': 'Customers build an order that you only need to confirm.',
+  '3D cake designer: size, shape, flavour, icing, toppings and a name on top':
+    'Customers design their own cake, and you get exactly what they want, with fewer misunderstandings.',
+  'A daily limit on custom cakes, so you never over-book': 'You never promise more cakes than you can bake.',
+  'Order status: baking, ready, delivered': 'Customers know where their cake is without calling.',
+
+  // Jewellery
+  'A finder that suggests pieces from an occasion, look and budget':
+    'Shoppers who do not know what they want get ideas, so they come in with a shortlist.',
+  'Price shown the way a jeweller writes it: gold, making, stones and GST':
+    'The price is clear and fair, which builds the trust a jewellery purchase needs.',
+  '3D ring designer: setting, stone, shape, carats, gold and size, in shop, day or diya light':
+    'Customers try designs and arrive knowing what they want made.',
+  "Update the day's gold rate once and every price follows": 'One change keeps every price correct.',
+  'QR on each piece tag: scan for weight, gold purity and price': 'Customers can check the details themselves.',
+
+  // Pizza shop
+  'Menu with filters, search by dish or ingredient, and allergens and spice for each':
+    'Customers pick with confidence, and fewer questions reach you.',
+  '3D pizza builder: size, crust, sauce, cheese and toppings, half and half, with a live price':
+    'Customers build their own pizza, and the order you receive is exact.',
+  'A basket and a party order planner': 'Bigger group orders arrive with the details already planned.',
+  'Order tracking for the customer: preparing, baking, out for delivery': 'Customers stop calling to ask where the pizza is.',
+  'A live order screen for the kitchen': 'Orders show up in order, so nothing is missed in the rush.',
+
+  // Car and bike service
+  'Booking with a live total, time of work and ready time':
+    'Customers know the cost and when the vehicle will be ready, and the garage plans its day.',
+  'A service reminder that says when the next one is due': 'Customers come back on time without you chasing them.',
+  '3D lift with X-ray: tap a part and see its price and what a service touches':
+    'Customers understand what they are paying for, which builds trust.',
+  'Customer vehicle records with service history': 'You see each vehicle’s past work, and customers trust a garage that remembers.',
+  'Job status the customer can follow: in bay, washing, ready': 'Customers follow the job themselves instead of calling.',
+
+  // Homestay
+  'Weekend and long-stay rates with meals and extras': 'Guests see the total for their stay, so fewer messages go back and forth.',
+  'A date calendar that shows taken nights': 'Guests see free dates themselves, so you answer fewer messages asking if a night is free.',
+  '3D cottage that follows the hour: sun, stars, lamps and bonfire': 'Guests feel the place before they arrive.',
+  'Booked nights stored, so the calendar is always right': 'You are never double-booked.',
+  'QR in each room: wifi, meal order, local guide and checkout': 'Guests get answers themselves, so you are not interrupted at night.',
+
+  // Preschool
+  'An age finder that names the class from a birth date': 'Parents learn which class fits, which answers the most common question.',
+  'Fee calculator with hours, van, lunch and sibling discount': 'Parents see the full fee before they call, so there are no surprises.',
+  'Cut-away 3D classrooms and a day-at-school scene': 'Parents see where their child will spend the day.',
+  'Pick-up QR: a parent shows a QR and the school checks who is collecting the child':
+    'Children go only with the person meant to collect them, which puts parents at ease.',
+  'Send a notice to every parent': 'One message reaches every parent.',
+
+  // Opticians
+  'A prescription reader that explains the numbers and suggests a lens':
+    'Customers understand their prescription, so they choose a lens with confidence.',
+  '3D frame builder: shape, finish, lenses and coatings with a live price': 'Customers design frames and see the price at once.',
+  'An eye rest timer and a guide to how often to test by age': 'Gives people a reason to visit the site and a reason to come for a test.',
+  'A reminder when a customer is due for a new test': 'Customers return for a test without you chasing them.',
+  'QR on each frame: see it in other colours and book an eye test':
+    'A customer in the shop can see other colours and book a test on the spot.',
+
+  // Watch shop
+  'A finder that picks a watch from use, budget, look and wrist': 'Buyers who are unsure are guided to a short list.',
+  '3D watch builder: case, metal, dial and strap with a live price, and a lume mode':
+    'Customers design their watch and arrive knowing what they want.',
+  'A wrist fit guide and water rating guide': 'Customers choose the right size and use, so there are fewer returns.',
+  'QR warranty card: scan to see warranty and service dates': 'Customers keep the warranty details on their phone, and you look reliable.',
+  'Try-on bookings saved by day and slot': 'You prepare the watches before the customer arrives.',
+
+  // Dental clinic
+  'A pain finder: tap where it hurts and get a likely cause and next step':
+    'Worried patients get guidance and are encouraged to book instead of waiting.',
+  'A first-visit guide for nervous patients': 'Nervous patients know what to expect, so more of them take the first step.',
+  '3D jaw with cavity, filling, crown, braces and implant views': 'Patients see what a treatment does, so they accept advice more easily.',
+  'Each dentist sees only their own appointments': 'Each dentist sees their own day, and patient details stay private.',
+  'Patient records and treatment follow-ups': 'No follow-up is forgotten, and patients feel cared for.',
+
+  // Bone and joint clinic
+  'A body pain finder: tap where it hurts, say how it feels, and see who to see':
+    'People in pain learn whether they need a doctor or physiotherapy, and book the right one.',
+  '3D spine with slipped disc, sciatica, posture and weak bone views':
+    'Patients see their problem in a picture, which makes advice easier to accept.',
+  'Patient records, exercise plans and follow-ups': 'Patients get their exercise plan and a follow-up, which helps recovery.',
+  'Exercise and posture sheet by QR, in English and Hindi': 'Patients keep their exercises on their phone, in their language.',
+  'Each doctor and physiotherapist sees their own appointments': 'Each person sees their own day, and patient details stay private.',
+
+  // Vehicle rental
+  'An inquiry form on every vehicle with dates, checked as the visitor types':
+    'You receive complete inquiries with the dates, so you can reply with a quote.',
+  'Search and filters by type and availability': 'Customers find the right vehicle quickly.',
+  'Premium 3D: a vehicle viewer with colours and the inside': 'Customers see the vehicle properly before they book.',
+  'Mark a vehicle available, rented or in maintenance': 'The site always shows what is really available.',
+  'Date-wise bookings, so one vehicle is never promised to two customers': 'No double bookings.',
+}

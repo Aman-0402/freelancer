@@ -18,7 +18,7 @@
 import { describe, expect, it } from 'vitest'
 import { NEEDS } from './needs'
 import { CATEGORY, packagePdfName, packagePdfPath } from './packagePdf'
-import { GROUP_BENEFITS, WHY_SITE } from './whyWebsite'
+import { FEATURE_HELP, GROUP_BENEFITS, WHY_SITE } from './whyWebsite'
 import { groupsFor } from '../start'
 
 // The PDFs are build products (scripts/make-package-pdfs.mjs); this lists the files that exist, without needing Node typings.
@@ -50,5 +50,16 @@ describe('package PDFs', () => {
     // Nothing promised: no figures or prices in the reasons.
     const all = [...Object.values(WHY_SITE).flat(), ...Object.values(GROUP_BENEFITS)].join(' ')
     expect(all).not.toMatch(/[0-9₹%@]/)
+  })
+  it('explains the main features, and every explained feature still exists', () => {
+    const texts = new Set(Object.keys(NEEDS).flatMap((s) => groupsFor(s).flatMap((g) => g.items.map((i) => i.text))))
+    for (const key of Object.keys(FEATURE_HELP)) expect(texts.has(key), 'no feature called: ' + key).toBe(true)
+    for (const slug of Object.keys(NEEDS)) {
+      const n = groupsFor(slug)
+        .flatMap((g) => g.items)
+        .filter((i) => FEATURE_HELP[i.text]).length
+      expect(n, slug).toBeGreaterThanOrEqual(28)
+    }
+    expect(Object.values(FEATURE_HELP).join(' ')).not.toMatch(/[0-9₹%@]/)
   })
 })
