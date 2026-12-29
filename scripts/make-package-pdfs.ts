@@ -17,7 +17,7 @@
 
 // The HTML of every package PDF. scripts/make-package-pdfs.mjs bundles this file with Vite and prints each page to PDF with Chrome.
 import { EXTRAS, EVERY_PLAN, HOSTING_NOTE, PACKAGE_ADDONS, PACKAGES, priceLabel, rupees } from '../src/content/packages'
-import { CATEGORY, packagePdfPath } from '../src/content/packagePdf'
+import { CATEGORY, PACKAGE_PDF_DIR, packagePdfPath } from '../src/content/packagePdf'
 import { FEATURE_HELP, GROUP_BENEFITS, WHY_SITE } from '../src/content/whyWebsite'
 import { PROFILE } from '../src/content/profile'
 import { findProject } from '../src/content/projects'
@@ -225,6 +225,73 @@ ${contact(slug)}</section>
 ${FOOT}</body></html>`
 }
 
+/** One PDF for any business: the plans and prices, a list of sample sites, and what to expect. Sent when no business-specific PDF fits. */
+function general(): string {
+  const samples = Object.keys(NEEDS).map((slug) => ({ kind: CATEGORY[slug], url: `${SITE}/${DEMO_REPO[slug]}/` }))
+  samples.sort((x, y) => x.kind.localeCompare(y.kind))
+  const work = `${SITE}/freelancer/work/`
+  const head = `<tr><th>Plan</th>${PACKAGES.map((p) => `<th>${p.name}<br><span class="small">${priceLabel(p)}</span></th>`).join('')}</tr>`
+  const fact = (label: string, f: (p: (typeof PACKAGES)[number]) => string) =>
+    `<tr><td>${label}</td>${PACKAGES.map((p) => `<td>${f(p)}</td>`).join('')}</tr>`
+  const compare = `<table class="facts cmp">${head}
+${fact('Pages', (p) => `Up to ${p.pages}`)}
+${fact('Time to build', (p) => `About ${p.days} days`)}
+${fact('Rounds of changes while I build', (p) => String(p.revisions))}
+${fact('Free support after delivery', (p) => `${p.supportMonths} months`)}
+${fact('Hosting', (p) => (p.name === 'Starter' ? 'Free hosting' : 'Included for the first year'))}</table>`
+  const plans = PACKAGES.map(
+    (p) => `<section class="plan"><h2 class="big">${p.name} plan: ${priceLabel(p)}</h2>
+<p class="sub">${esc(p.for)}</p>
+<table class="facts">
+<tr><th>Pages</th><td>Up to ${p.pages}: ${esc(p.pageList)}</td></tr>
+<tr><th>Time to build</th><td>About ${p.days} days, once I have your photos, text and prices</td></tr>
+<tr><th>Rounds of changes</th><td>${p.revisions} while I build</td></tr>
+<tr><th>Free support after delivery</th><td>${p.supportMonths} months: bug fixes and small corrections</td></tr>
+</table>
+<h3>This plan gives</h3>${list(p.features, true)}</section>`,
+  ).join('')
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Website plans and prices</title><style>${CSS}</style></head><body>
+${watermark}${brandBar}
+<h1>Website plans and prices</h1>
+<p class="sub">For any business: a shop, clinic, school, studio or service. One clear price list, in one file.</p>
+<div class="hero"><div><b>A website for your business</b><br><span class="small">Four plans, from a simple page that gets you found to a full system with bookings and an admin dashboard.</span></div><div class="price">${priceLabel(PACKAGES[0])} to ${priceLabel(PACKAGES[PACKAGES.length - 1])}<small>prices are negotiable</small><span class="valid">Quoted ${today()}. Valid for 30 days.</span></div></div>
+<div class="demoqr">${qrSvg(work)}<p class="small">Scan to see sample websites for 24 kinds of business, or use the link below.<br><a href="${work}">${work}</a></p></div>
+<h2>Why your business needs a website</h2>
+<div class="why">${list([
+    'Customers search for a business near them before they decide. If you are not on Google, they go elsewhere.',
+    'Your timings, services, prices and address are what you answer all day. A website answers them for you.',
+    'A clear, professional site on a phone builds trust before the first call.',
+    'Enquiries and bookings reach you on WhatsApp, so no customer is lost in a missed call.',
+  ])}</div>
+<h2>Compare the plans</h2>
+${compare}
+<div class="note">${esc(HOSTING_NOTE)} Extra: ${esc(PACKAGE_ADDONS)}.</div>
+<h2>Included in every plan</h2>
+${list(EVERY_PLAN, true)}
+<div style="break-inside: avoid">
+<h2>Sample websites we built</h2>
+<p class="small">Open any sample to see how a website for that kind of business looks. Each has its own plan and price page.</p>
+<ul class="cols">${samples.map((x) => `<li>${esc(x.kind)}: <a href="${x.url}">${x.url.replace('https://', '')}</a></li>`).join('')}</ul></div>
+${plans}
+<section class="plan tail"><h2 class="big">For every plan</h2>
+<h2>Add-on services</h2>
+${list(
+  EXTRAS.map((e) => `${e.name}: from ${rupees(e.from)} ${e.unit === 'setup' ? 'one time' : 'a month'}`),
+  true,
+)}
+<h2>What you give me to start</h2>
+${list(PROVIDE(''))}
+<h2>What it costs to keep running</h2>
+${list(COSTS(''))}
+<h2>Questions clients ask</h2>
+${startFaq()
+  .map(([q, a]) => `<h3>${esc(q)}</h3><p style="margin:0 0 1mm">${esc(a)}</p>`)
+  .join('')}
+<div class="cta"><b>Ready, or still have questions?</b>
+<p style="margin:1.5mm 0 0">Pick a sample you like from the list above, tell me your budget and what you need. WhatsApp or call: <a href="${PROFILE.phone.whatsapp}">${PROFILE.phone.display}</a>. The price is negotiable.</p></div></section>
+${FOOT}</body></html>`
+}
+
 function project(slug: string) {
   const p = findProject(slug)
   if (!p) throw new Error(`No project for ${slug}`)
@@ -233,5 +300,6 @@ function project(slug: string) {
 
 /** Every PDF to make: the file path (as served, without the base path) and its HTML. One for each demo. */
 export function everyPdf(): { slug: string; path: string; html: string }[] {
-  return Object.keys(NEEDS).map((slug) => ({ slug, path: packagePdfPath(slug), html: combined(slug) }))
+  const each = Object.keys(NEEDS).map((slug) => ({ slug, path: packagePdfPath(slug), html: combined(slug) }))
+  return [...each, { slug: 'general', path: `${PACKAGE_PDF_DIR}/general-website-plans.pdf`, html: general() }]
 }
