@@ -34,6 +34,7 @@ await build({
   root: ROOT,
   configFile: false,
   logLevel: 'error',
+  ssr: { noExternal: ['qrcode-generator'] }, // bundled in, because the bundle runs from a temp folder that cannot see node_modules
   build: { ssr: 'scripts/make-package-pdfs.ts', outDir: join(tmp, 'bundle'), emptyOutDir: true, write: true },
 })
 const { everyPdf } = await import(pathToFileURL(join(tmp, 'bundle', 'make-package-pdfs.js')).href)

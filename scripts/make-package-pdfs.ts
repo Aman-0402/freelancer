@@ -25,9 +25,26 @@ import { NEEDS, TIER_ORDER, type Tier } from '../src/content/needs'
 import { startFaq } from '../src/content/startpage'
 import { COSTS, groupsFor, PROVIDE, tierRank } from '../src/start'
 import { DEMO_REPO } from '../src/content/videoScripts'
+import qrcode from 'qrcode-generator'
+import { ARX, ARX_LOGO_SVG } from './arxLogo'
 
 const SITE = 'https://aman-0402.github.io'
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+const logoUri = `data:image/svg+xml;utf8,${encodeURIComponent(ARX_LOGO_SVG)}`
+const brandBar = `<div class="brandbar"><img src="${logoUri}" alt="${ARX.name}"><span>${ARX.name}<br>${ARX.host}</span></div>`
+const watermark = `<div class="wm" aria-hidden="true"><img src="${logoUri}" alt=""></div>`
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+const today = () => {
+  const d = new Date()
+  return `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`
+}
+/** A QR code (SVG) that opens the live demo when scanned. */
+function qrSvg(url: string): string {
+  const qr = qrcode(0, 'M')
+  qr.addData(url)
+  qr.make()
+  return qr.createSvgTag({ scalable: true, margin: 0 })
+}
 const pkg = (t: Tier) => PACKAGES.find((p) => p.name === t)!
 
 const CSS = `
@@ -56,7 +73,8 @@ li { margin: 0 0 0.6mm }
 .cta a, a { color: #5b2fb3; word-break: break-all }
 .small { font-size: 8.5pt; color: #5d5675 }
 footer { margin-top: 5mm; color: #7a7490; font-size: 8pt }
-.plan { break-before: page }
+.plan + .plan { break-before: page }
+.tail { break-before: auto !important; margin-top: 4mm }
 h2.big { margin-top: 0; font: 600 17pt/1.15 Georgia, serif; color: #1c1530 }
 h4 { margin: 2.4mm 0 0.8mm; font: 700 9.3pt/1.2 "Segoe UI", Arial, sans-serif; color: #5d5675 }
 .cmp td.y { color: #1b7a3a; font-weight: 700; text-align: center }
@@ -70,6 +88,14 @@ h4 { margin: 2.4mm 0 0.8mm; font: 700 9.3pt/1.2 "Segoe UI", Arial, sans-serif; c
 .feat { margin: 0 0 2mm; padding-left: 4.5mm; font-size: 9pt }
 .feat li { margin: 0 0 1.4mm; break-inside: avoid }
 .help { margin: 0 0 1.5mm; font-size: 9.4pt }
+.brandbar { display: flex; justify-content: space-between; align-items: center; gap: 6mm; margin: 0 0 4mm; padding-bottom: 2.5mm; border-bottom: 0.4mm solid #1c1530 }
+.brandbar img { height: 8mm }
+.brandbar span { font-size: 8.5pt; color: #5d5675; text-align: right }
+.wm { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; pointer-events: none }
+.wm img { width: 150mm; opacity: 0.06; transform: rotate(-28deg) }
+.demoqr { display: flex; align-items: center; gap: 4mm; margin: 0 0 3mm }
+.demoqr svg { width: 22mm; height: 22mm; flex: none }
+.valid { display: block; margin-top: 1mm; font: 600 8pt "Segoe UI", Arial, sans-serif; color: #5d5675; text-align: right }
 .tag { display: inline-block; padding: 0.4mm 2.2mm; border-radius: 99px; background: #5b2fb3; color: #fff; font-size: 8pt; margin-left: 2mm; vertical-align: middle }
 `
 
@@ -95,10 +121,10 @@ WhatsApp or call: <a href="${PROFILE.phone.whatsapp}">${PROFILE.phone.display}</
 
 function topLinks(slug: string) {
   const demo = `${SITE}/${DEMO_REPO[slug]}/`
-  return `<p class="small">Live demo: <a href="${demo}">${demo}</a><br>All plans and the feature list: <a href="${SITE}/freelancer/work/${slug}/start/">${SITE}/freelancer/work/${slug}/start/</a></p>`
+  return `<div class="demoqr">${qrSvg(demo)}<p class="small">Scan to open the live demo, or use the links below.<br>Live demo: <a href="${demo}">${demo}</a><br>All plans and the feature list: <a href="${SITE}/freelancer/work/${slug}/start/">${SITE}/freelancer/work/${slug}/start/</a></p></div>`
 }
 
-const FOOT = `<footer>© 2026 Aman Raj (Aman-0402). All rights reserved. Sample prices for a demo website; the final price is agreed with you in writing. Not for copying or reuse without written permission.</footer>`
+const FOOT = `<footer>Prepared by ${ARX.name} (${ARX.host}) for Aman Raj (Aman-0402).<br>© 2026 Aman Raj (Aman-0402). All rights reserved. Sample prices for a demo website; the final price is agreed with you in writing. Not for copying or reuse without written permission.</footer>`
 
 /** One row per feature of this demo, grouped, with a tick under each plan that includes it. Priced-separately items say so. */
 function matrix(slug: string): string {
@@ -160,9 +186,10 @@ ${includedBy(slug, tier)
   .join('')}</section>`
   }).join('')
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(cat)} website: all plans and prices</title><style>${CSS}</style></head><body>
+${watermark}${brandBar}
 <h1>${esc(cat)} website: all plans and prices</h1>
 <p class="sub">Everything you need to choose a plan for a ${esc(kind)} website, in one file.</p>
-<div class="hero"><div><b>${esc(cat)} website</b><br><span class="small">Shown with a live sample ${esc(kind)} site, linked below. The plans, prices and features here are for a ${esc(kind)} like yours.</span></div><div class="price">${priceLabel(PACKAGES[0])} to ${priceLabel(PACKAGES[PACKAGES.length - 1])}<small>prices are negotiable</small></div></div>
+<div class="hero"><div><b>${esc(cat)} website</b><br><span class="small">Shown with a live sample ${esc(kind)} site, linked below. The plans, prices and features here are for a ${esc(kind)} like yours.</span></div><div class="price">${priceLabel(PACKAGES[0])} to ${priceLabel(PACKAGES[PACKAGES.length - 1])}<small>prices are negotiable</small><span class="valid">Quoted ${today()}. Valid for 30 days.</span></div></div>
 ${topLinks(slug)}
 <h2>Why a ${esc(kind)} needs a website</h2>
 <div class="why">${list(WHY_SITE[slug])}</div>
@@ -179,7 +206,7 @@ ${TIER_ORDER.map((t) => `<h3>${t} (${priceLabel(pkg(t))})${t === 'Starter' ? ': 
 <h2>Included in every plan</h2>
 ${list(EVERY_PLAN, true)}
 ${plans}
-<section class="plan"><h2 class="big">For every plan</h2>
+<section class="plan tail"><h2 class="big">For every plan</h2>
 ${quoteItems(slug).length ? `<h2>Priced separately (quoted when you ask)</h2><p class="small">These are not part of any plan price.</p>${list(quoteItems(slug))}` : ''}
 <h2>Add-on services</h2>
 ${list(

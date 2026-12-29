@@ -192,7 +192,8 @@ describe('start page plans, budget and questions', () => {
   it('answers the questions from the plans and keeps price talk out of the video text', () => {
     const faq = startFaq()
     expect(faq.length).toBeGreaterThanOrEqual(5)
-    expect(faq.find(([q]) => q.includes('long'))![1]).toContain('4 for Starter')
+    expect(faq.find(([q]) => q.includes('long'))![1]).toContain('4 days for Starter')
+    expect(faq.find(([q]) => q.includes('change'))![1]).toContain('2 months, and 6 months on Premium')
     expect(faq.find(([q]) => q.includes('price'))![1]).toContain('negotiable')
     expect(CONTACT_TIMES[0]).toBe('Any time')
     expect(START_VIDEO_TEXT.points.join(' ')).not.toMatch(/₹|price|cost|cheap|discount/i)

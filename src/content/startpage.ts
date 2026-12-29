@@ -46,14 +46,20 @@ export function budgets(): Budget[] {
 
 /** Questions a client asks before they send, answered from the plans. */
 export function startFaq(): [question: string, answer: string][] {
-  const days = PACKAGES.map((p) => `${p.days} for ${p.name}`).join(', ')
+  const days = PACKAGES.map((p, i) => `${p.days}${i === 0 ? ' days' : ''} for ${p.name}`).join(', ')
+  const last = PACKAGES[PACKAGES.length - 1]
+  const others = PACKAGES.slice(0, -1)
+  // "2 months, and 6 months on Premium" when all the earlier plans match, else one entry per plan.
+  const support = others.every((p) => p.supportMonths === others[0].supportMonths)
+    ? `${others[0].supportMonths} months, and ${last.supportMonths} months on ${last.name}`
+    : PACKAGES.map((p) => `${p.supportMonths} months for ${p.name}`).join(', ')
   const rounds = PACKAGES.map((p) => `${p.revisions} for ${p.name}`).join(', ')
   return [
-    ['How long does it take?', `About ${days} days, once I have your photos, text and prices.`],
+    ['How long does it take?', `About ${days}, once I have your photos, text and prices.`],
     ['Who pays for the domain and hosting?', HOSTING_NOTE],
     [
       'What if I want a change after it is live?',
-      `While I build, you get rounds of changes (${rounds}). After delivery you get free support for bug fixes and small corrections (${PACKAGES.map((p) => `${p.supportMonths} months for ${p.name}`).join(', ')}). Bigger changes we agree on first.`,
+      `While I build, you get rounds of changes (${rounds}). After delivery you get free support for bug fixes and small corrections (${support}). Bigger changes we agree on first.`,
     ],
     ['Is the price fixed?', 'No, it is negotiable. Send your picks and tell me your budget, and we talk on WhatsApp about what works.'],
     [
