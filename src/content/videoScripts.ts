@@ -172,6 +172,11 @@ export const HINGLISH: Record<string, { why: string; build: string }> = {
     build:
       'Shuru mein, hum aapke clinic ke liye ye banayenge: aasaan bhasha mein treatments, dentists ke profile, aur WhatsApp par appointment request. Baad mein hum pain finder, treatments ka 3D view, English aur Hindi, aur after-care ke liye QR jod sakte hain.',
   },
+  'arogya-medico': {
+    why: 'Log dawai ke liye nikalne se pehle jaanna chahte hain ki dukaan par dawai milegi ya nahi, aur pharmacist kaun hai. Jo website licence, pharmacist aur stock saaf dikhati hai, woh bharosa banati hai, aur Uttar Pradesh ke niyam ke hisaab se bhi theek rehti hai.',
+    build:
+      'Shuru mein, hum aapki dawai ki dukaan ke liye ye banayenge: licence aur pharmacist ki jaankari, har hafte ka stock, aur WhatsApp par order. Baad mein hum dashboard, expiry ki nigrani, kai shakhayein, aur generic vikalp dhoondhne wala tool jod sakte hain.',
+  },
   rahat: {
     why: 'Kamar ya jodon ke dard wale log online search karte hain ki problem kya hai aur kise dikhayein. Jo website ise saaf samjhati hai, woh unhe aapke paas laati hai, aur woh jaankari ke saath, tayyar hokar aate hain.',
     build:
@@ -324,6 +329,12 @@ export const HINDI: Record<string, { business: string; why: string; build: strin
     build:
       'शुरुआत में, हम आपके क्लिनिक के लिए यह बनाएँगे: आसान भाषा में इलाज, डॉक्टरों की प्रोफ़ाइल, और व्हाट्सएप पर अपॉइंटमेंट का अनुरोध। बाद में हम दर्द फ़ाइंडर, इलाज का 3D व्यू, अंग्रेज़ी व हिंदी, और देखभाल के निर्देशों के लिए क्यूआर जोड़ सकते हैं।',
   },
+  'arogya-medico': {
+    business: 'दवा की दुकान',
+    why: 'लोग दवा के लिए निकलने से पहले जानना चाहते हैं कि दुकान पर दवा मिलेगी या नहीं, और फ़ार्मासिस्ट कौन है। जो वेबसाइट लाइसेंस, फ़ार्मासिस्ट और स्टॉक साफ़ दिखाती है, वह भरोसा बनाती है, और उत्तर प्रदेश के नियम के हिसाब से भी सही रहती है।',
+    build:
+      'शुरुआत में, हम आपकी दुकान के लिए यह बनाएँगे: लाइसेंस और फ़ार्मासिस्ट की जानकारी, हर हफ़्ते का स्टॉक, और व्हाट्सएप पर ऑर्डर। बाद में हम डैशबोर्ड, एक्सपायरी की निगरानी, कई शाखाएँ और जेनेरिक विकल्प खोजने वाला टूल जोड़ सकते हैं।',
+  },
   rahat: {
     business: 'हड्डी, जोड़ और पीठ का क्लिनिक',
     why: 'कमर या जोड़ों के दर्द वाले लोग ऑनलाइन खोजते हैं कि समस्या क्या है और किसे दिखाएँ। जो वेबसाइट इसे साफ़ समझाती है, वह उन्हें आपके पास लाती है, और वे जानकारी के साथ, तैयार होकर आते हैं।',
@@ -365,6 +376,7 @@ export const DEMO_REPO: Record<string, string> = {
   drishti: 'Drishti',
   lamha: 'Lamha',
   muskaan: 'Muskaan',
+  'arogya-medico': 'ArogyaMedico',
   rahat: 'Rahat',
   wheeloride: 'WheeloRide',
 }
@@ -596,6 +608,13 @@ export const VIDEO_SCRIPTS: VideoScript[] = [
     why: 'Many people delay the dentist because they are afraid. A website that explains each treatment, and what to expect, makes the first call easier, and they come before the pain gets worse.',
     build:
       'To start, we create this for your clinic: your treatments explained simply, dentist profiles, and an appointment request on WhatsApp. Later we add a pain finder, a 3D view of treatments, English and Hindi, and a QR for after-care.',
+  },
+  {
+    slug: 'arogya-medico',
+    business: 'Medical store',
+    why: 'People want to know whether a shop has their medicine, and who the pharmacist is, before they leave home. A website that shows your licence, pharmacist and stock clearly builds trust, and it also meets the Uttar Pradesh rule for pharmacy websites.',
+    build:
+      'To start, we create this for your shop: your licence and pharmacist details, your weekly stock list, and an order on WhatsApp. Later we add a dashboard, an expiry watch, several branches, and a finder for other brands of the same medicine.',
   },
   {
     slug: 'rahat',

@@ -655,6 +655,46 @@ export const NEEDS: Record<string, DemoNeeds> = {
     provide: ['Dentist names, qualifications and photos', 'Treatments and fees', 'Clinic photos and opening hours'],
     costs: ['Message charges for reminders, if you add them'],
   },
+  'arogya-medico': {
+    plan: 'Premium',
+    frontend: [
+      ['Starter', 'One page with your licence, pharmacist, address and weekly stock list'],
+      ['Starter', 'Every detail the Uttar Pradesh drug regulator asks a pharmacy to show on its website'],
+      ['Basic', 'Search and filter your medicine list by name, kind and prescription'],
+      ['Basic', 'Medicines marked Prescription needed, with a note to send the prescription'],
+      ['Business', 'A stock board that shows what is in stock, running low or out'],
+      ['Business', 'The weekly stock update date shown on the site'],
+      ['Premium', 'Three branches, each with its own licence, pharmacist and hours'],
+      ['Premium', 'A price list with what the shop pays, what the customer pays and the printed price'],
+      ['Premium', 'A generic alternative finder: other brands of the same medicine, cheapest first'],
+      ['Premium', 'Light 3D on the home page'],
+    ],
+    backend: [
+      ...STD_BACKEND,
+      ['Business', 'Medicine stock, batch and expiry saved in a database'],
+      ['Business', 'A supplier and invoice record with the delivery person and the supplier licence'],
+      ['Premium', 'Refill reminders for customers who buy the same medicines every month'],
+    ],
+    admin: [
+      ...STD_ADMIN,
+      ['Business', 'Update stock, prices and expiry yourself every week'],
+      ['Business', 'An expiry watch for medicines that expire within 90 days'],
+      ['Business', 'See each order and mark it confirmed or delivered'],
+    ],
+    integrations: [
+      ...STD_INTEGRATIONS,
+      ['Business', 'Order and prescription photo sent on WhatsApp'],
+      ['Premium', 'Refill reminders by WhatsApp or SMS', true],
+      ['Premium', 'Online ordering with payment, for medicines that need no prescription', true],
+    ],
+    provide: [
+      'Your drug licence (Forms 20 and 21) and the licence holder details',
+      "Your pharmacist's name, registration number and photo",
+      'Your stock list, kept up to date every week',
+      'Your opening hours, delivery area and phone numbers',
+    ],
+    costs: ['Message charges for reminders, if you add them'],
+  },
   rahat: {
     plan: 'Premium',
     frontend: [
@@ -787,6 +827,10 @@ export const QR_EXTRAS: Record<string, Item[]> = {
   muskaan: [
     ['Business', 'QR on the appointment slip with the booking details'],
     ['Business', 'After-care instructions by QR, in English and Hindi'],
+  ],
+  'arogya-medico': [
+    ['Starter', 'A counter QR code: customers scan it at the billing counter to open your site'],
+    ['Business', 'QR on each shelf that opens the medicine, its price and its stock status'],
   ],
   rahat: [
     ['Business', 'QR on the appointment slip with the booking details'],

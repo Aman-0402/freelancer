@@ -1183,6 +1183,57 @@ Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein 
 
 बस यही शुरुआत है। इस पेज पर जो फ़ीचर चाहिए उन्हें टिक कीजिए, हमें व्हाट्सएप पर भेज दीजिए, और हम आपकी वेबसाइट बनाते हैं।
 
+## Medical store
+
+Demo: `arogya-medico`.
+
+Hosted links:
+
+- Start page (the page this video sits on, every feature listed): https://aman-0402.github.io/freelancer/work/arogya-medico/start/
+- Live demo site (show it while part 2 is read): https://aman-0402.github.io/ArogyaMedico/
+
+### English, about 49 seconds, 107 words
+
+**Part 1, why a website matters (about 19 seconds)**
+
+People want to know whether a shop has their medicine, and who the pharmacist is, before they leave home. A website that shows your licence, pharmacist and stock clearly builds trust, and it also meets the Uttar Pradesh rule for pharmacy websites.
+
+**Part 2, what we build (about 19 seconds)**
+
+To start, we create this for your shop: your licence and pharmacist details, your weekly stock list, and an order on WhatsApp. Later we add a dashboard, an expiry watch, several branches, and a finder for other brands of the same medicine.
+
+**Closing (about 10 seconds)**
+
+That is how we start. Tick what you need on this page, send it to me on WhatsApp, and let us build yours.
+
+### Hinglish, about 51 seconds, 112 words
+
+**Part 1, why a website matters (about 21 seconds)**
+
+Log dawai ke liye nikalne se pehle jaanna chahte hain ki dukaan par dawai milegi ya nahi, aur pharmacist kaun hai. Jo website licence, pharmacist aur stock saaf dikhati hai, woh bharosa banati hai, aur Uttar Pradesh ke niyam ke hisaab se bhi theek rehti hai.
+
+**Part 2, what we build (about 19 seconds)**
+
+Shuru mein, hum aapki dawai ki dukaan ke liye ye banayenge: licence aur pharmacist ki jaankari, har hafte ka stock, aur WhatsApp par order. Baad mein hum dashboard, expiry ki nigrani, kai shakhayein, aur generic vikalp dhoondhne wala tool jod sakte hain.
+
+**Closing (about 11 seconds)**
+
+Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein WhatsApp par bhej dijiye, aur hum aapki website banate hain.
+
+### Hindi, about 50 seconds, 110 words
+
+**Part 1, why a website matters (about 21 seconds)**
+
+लोग दवा के लिए निकलने से पहले जानना चाहते हैं कि दुकान पर दवा मिलेगी या नहीं, और फ़ार्मासिस्ट कौन है। जो वेबसाइट लाइसेंस, फ़ार्मासिस्ट और स्टॉक साफ़ दिखाती है, वह भरोसा बनाती है, और उत्तर प्रदेश के नियम के हिसाब से भी सही रहती है।
+
+**Part 2, what we build (about 18 seconds)**
+
+शुरुआत में, हम आपकी दुकान के लिए यह बनाएँगे: लाइसेंस और फ़ार्मासिस्ट की जानकारी, हर हफ़्ते का स्टॉक, और व्हाट्सएप पर ऑर्डर। बाद में हम डैशबोर्ड, एक्सपायरी की निगरानी, कई शाखाएँ और जेनेरिक विकल्प खोजने वाला टूल जोड़ सकते हैं।
+
+**Closing (about 11 seconds)**
+
+बस यही शुरुआत है। इस पेज पर जो फ़ीचर चाहिए उन्हें टिक कीजिए, हमें व्हाट्सएप पर भेज दीजिए, और हम आपकी वेबसाइट बनाते हैं।
+
 ## Bone, joint and back clinic
 
 Demo: `rahat`.

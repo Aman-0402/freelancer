@@ -38,7 +38,7 @@ const demos = PROJECTS.filter((p) => p.tag.includes('Demo'))
 
 describe('start page content', () => {
   it('has a list for each of the demos and none for anything else', () => {
-    expect(demos.length).toBe(24)
+    expect(demos.length).toBe(25)
     for (const p of demos) expect(NEEDS[p.slug], p.slug).toBeDefined()
     for (const slug of Object.keys(NEEDS))
       expect(

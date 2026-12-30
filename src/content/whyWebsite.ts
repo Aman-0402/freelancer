@@ -152,6 +152,12 @@ export const WHY_SITE: Record<string, string[]> = {
     'Online booking lets patients book even when the clinic is closed.',
     'A first-visit guide makes new patients less nervous.',
   ],
+  'arogya-medico': [
+    'People check whether a shop has their medicine before they step out, especially when someone at home is unwell.',
+    'In Uttar Pradesh a pharmacy is asked to show its licence, pharmacist and weekly stock on a public website, and a site that does this builds trust.',
+    'Customers who can send a list or a prescription photo on WhatsApp order from the shop they already know.',
+    'A clear stock list and honest rules about prescription medicines stop wasted trips and phone calls.',
+  ],
   rahat: [
     'People with back, neck or joint pain look for a specialist online, often at night when the pain is worst.',
     'A guide to which kind of care fits (doctor or physiotherapy) saves them guessing.',
@@ -420,6 +426,26 @@ export const FEATURE_HELP: Record<string, string> = {
   '3D jaw with cavity, filling, crown, braces and implant views': 'Patients see what a treatment does, so they accept advice more easily.',
   'Each dentist sees only their own appointments': 'Each dentist sees their own day, and patient details stay private.',
   'Patient records and treatment follow-ups': 'No follow-up is forgotten, and patients feel cared for.',
+
+  // Medical store
+  'One page with your licence, pharmacist, address and weekly stock list': 'A customer sees you are licensed and who the pharmacist is, before they trust you with a medicine.',
+  'Every detail the Uttar Pradesh drug regulator asks a pharmacy to show on its website': 'You meet the state rule and show you have nothing to hide.',
+  'Search and filter your medicine list by name, kind and prescription': 'Customers find their medicine in seconds, so fewer calls ask what is in stock.',
+  'Medicines marked Prescription needed, with a note to send the prescription': 'Customers know a prescription is needed before they order, and you stay within the rules.',
+  'A stock board that shows what is in stock, running low or out': 'People do not walk over for a medicine you do not have.',
+  'The weekly stock update date shown on the site': 'Customers see the list is fresh, and the weekly rule is easy to keep.',
+  'Three branches, each with its own licence, pharmacist and hours': 'Each shop shows its own licence and hours, so customers pick the nearest open branch.',
+  'A price list with what the shop pays, what the customer pays and the printed price': 'Open prices build trust and answer the question customers ask most.',
+  'A generic alternative finder: other brands of the same medicine, cheapest first': 'Customers see other brands of the same medicine, and your shop looks fair and helpful.',
+  'Medicine stock, batch and expiry saved in a database': 'You always know what is on the shelf and which batch it is.',
+  'A supplier and invoice record with the delivery person and the supplier licence': 'You can show who supplied every medicine, which the state now expects.',
+  'Refill reminders for customers who buy the same medicines every month': 'Regular customers get a reminder and keep coming back to you.',
+  'Update stock, prices and expiry yourself every week': 'You keep the weekly list current without calling a developer.',
+  'An expiry watch for medicines that expire within 90 days': 'You take medicines off sale in time, and nothing expired is handed over.',
+  'See each order and mark it confirmed or delivered': 'No order is lost between WhatsApp, the counter and the delivery boy.',
+  'Order and prescription photo sent on WhatsApp': 'Customers send a list or a photo in a chat they already use, and the pharmacist checks it.',
+  'A counter QR code: customers scan it at the billing counter to open your site': 'The website address is shown at the counter, as the state rule asks, and customers open it in one scan.',
+  'QR on each shelf that opens the medicine, its price and its stock status': 'Customers and staff check a medicine and its price in one scan.',
 
   // Bone and joint clinic
   'A body pain finder: tap where it hurts, say how it feels, and see who to see':

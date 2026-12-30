@@ -47,6 +47,7 @@ export const CATEGORY: Record<string, string> = {
   muskaan: 'Dental clinic',
   rahat: 'Bone and joint clinic',
   wheeloride: 'Vehicle rental',
+  'arogya-medico': 'Medical store',
 }
 
 const kebab = (s: string) =>
