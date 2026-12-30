@@ -67,8 +67,15 @@ export function WorkHero() {
             </>
           }
         />
+        <p className="work-hero-cta">
+          <a className="btn btn-primary" href="#finder">
+            Find a demo for your business
+          </a>
+          <a className="btn btn-ghost" href="#projects">
+            Browse with previews
+          </a>
+        </p>
       </div>
-
     </header>
   )
 }

@@ -16,6 +16,7 @@
  */
 
 import { type CSSProperties, type MouseEvent, useEffect, useState } from 'react'
+import { DemoFinder } from '../components/DemoFinder'
 import { WorkCard } from '../components/WorkCard'
 import { WorkHero } from '../components/WorkHero'
 import { PROJECTS } from '../content/projects'
@@ -69,9 +70,10 @@ export default function Work() {
   return (
     <div className="work-page">
       <WorkHero />
+      <DemoFinder projects={LISTED} />
       <section id="projects" className="section" aria-labelledby="projects-h">
-        <h2 id="projects-h" className="sr-only">
-          All projects
+        <h2 id="projects-h" className="work-browse-h">
+          Browse with previews
         </h2>
         <div className="work-filters" role="group" aria-label="Filter projects">
           {WORK_FILTERS.map((f) => {
