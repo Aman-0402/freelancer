@@ -633,6 +633,7 @@ export const PROJECTS: Project[] = [
     highlights: [
       'The Uttar Pradesh pharmacy website rule built in: drug licence, licence holder, premises, the pharmacist with registration number and picture, a weekly stock list with its date, and a counter QR code that prints.',
       'Four looks for four plans, side by side: 5, 12, 19 and 23 pages. The Business and Premium looks come with a working dashboard on made-up data, with charts, a phone preview and a how-it-works guide, so a shop owner can see what they would run.',
+      'The Business look opens on the shelf itself: a stock strip drawn like a foil blister pack, one pocket per medicine (full pill in stock, half pill running low, empty pocket out), tap a pocket to add it to the order. No 3D on that page, on purpose.',
       'Orders and prescription photos go on WhatsApp. Prescription medicines are marked, controlled drugs are never listed, and there is no online payment.',
       'A generic alternative finder lists other brands of the same medicine, cheapest first. A fictional shop: made-up brands and prices, stock photos that stand in for the real shop, no invented reviews.',
     ],
