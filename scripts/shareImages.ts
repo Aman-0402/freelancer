@@ -15,13 +15,14 @@
  * client and demo projects belong to their owners.
  */
 
-// Share images for WhatsApp (1080 x 1350, English and Hindi): one card per plan, all plans at a glance, and how it works.
+// Share images for WhatsApp (1080 x 1350), one set in English and one in Hindi, never mixed: one card per plan, all plans at a glance, and how it works.
 // Made by scripts/make-share-images.mjs into public/img/share/. Prices and days come from packages.ts.
 import { PACKAGES, priceLabel } from '../src/content/packages'
 import { PROFILE } from '../src/content/profile'
 import { ARX, ARX_LOGO_SVG } from './arxLogo'
 
 const logoUri = `data:image/svg+xml;utf8,${encodeURIComponent(ARX_LOGO_SVG)}`
+type Lang = 'en' | 'hi'
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
 const LOOK: Record<string, { a: string; b: string; icon: string }> = {
@@ -86,6 +87,8 @@ body { width: 1080px; height: 1350px; font-family: "Segoe UI", Arial, sans-serif
 `
 
 const wa = PROFILE.phone.display
+const PLAN_NAME_HI: Record<string, string> = { Starter: 'स्टार्टर प्लान', Basic: 'बेसिक प्लान', Business: 'बिज़नेस प्लान', Premium: 'प्रीमियम प्लान' }
+const T_HI: Record<string, string> = { '1': 'सैंपल देखें', '2': 'प्लान चुनें', '3': 'अपनी जानकारी भेजें', '4': 'अपनी वेबसाइट पाएं' }
 
 function footer(): string {
   return `<div class="foot"><div><b>${ARX.name}</b><span>${ARX.host} · Aman Raj</span></div><div class="btn">WhatsApp ${wa}</div></div>`
@@ -95,7 +98,8 @@ function top(): string {
   return `<div class="top"><div class="pill"><img src="${logoUri}" alt=""></div><div class="web">${ARX.host}</div></div>`
 }
 
-function planCard(p: (typeof PACKAGES)[number]): string {
+function planCard(p: (typeof PACKAGES)[number], lang: Lang): string {
+  const hi = lang === 'hi'
   const l = LOOK[p.name]
   return `<!doctype html><html><head><meta charset="utf-8"><style>${BASE}
 body { background: linear-gradient(160deg, ${l.a}, ${l.b}) }
@@ -113,14 +117,15 @@ body { background: linear-gradient(160deg, ${l.a}, ${l.b}) }
 .ready b { display: block; font-size: 42px } .ready span { font-size: 24px }
 </style></head><body>
 ${top()}
-<div class="badge">${p.name.toUpperCase()} PLAN</div><div class="icon">${l.icon}</div>
+<div class="badge${hi ? ' hi' : ''}">${hi ? PLAN_NAME_HI[p.name] : `${p.name.toUpperCase()} PLAN`}</div><div class="icon">${l.icon}</div>
 <div class="price">${priceLabel(p)}</div>
-<div class="once">One-time price · ready in ${p.days} days · ${p.supportMonths} months free support<br><span class="hi">एक बार का खर्च · ${p.days} दिन में तैयार · ${p.supportMonths} महीने मुफ़्त सपोर्ट</span></div>
-<div class="card">${HIGHLIGHTS[p.name].map(([e, h]) => `<div class="row"><div class="en">${esc(e)}</div><div class="hin hi">${esc(h)}</div></div>`).join('')}</div>
+<div class="once${hi ? ' hi' : ''}">${hi ? `एक बार का खर्च · ${p.days} दिन में तैयार · ${p.supportMonths} महीने मुफ़्त सपोर्ट` : `One-time price · ready in ${p.days} days · ${p.supportMonths} months free support`}</div>
+<div class="card">${HIGHLIGHTS[p.name].map(([e, h]) => `<div class="row"><div class="en${hi ? ' hi' : ''}">${esc(hi ? h : e)}</div></div>`).join('')}</div>
 ${footer()}</body></html>`
 }
 
-function allPlans(): string {
+function allPlans(lang: Lang): string {
+  const hi = lang === 'hi'
   return `<!doctype html><html><head><meta charset="utf-8"><style>${BASE}
 body { background: #f5f2fc }
 .title { padding: 36px 56px 0; font: 700 70px/1.05 Georgia, serif }
@@ -134,16 +139,17 @@ body { background: #f5f2fc }
 .note { position: absolute; left: 56px; right: 56px; bottom: 150px; font-size: 27px; color: #4b4468; text-align: center }
 </style></head><body>
 ${top()}
-<div class="title">Website plans</div><div class="titlehi hi">वेबसाइट प्लान</div>
+<div class="title${hi ? ' hi' : ''}">${hi ? 'वेबसाइट प्लान' : 'Website plans'}</div>
 <div class="rows">${PACKAGES.map((p) => {
     const l = LOOK[p.name]
-    return `<div class="r" style="background: linear-gradient(120deg, ${l.a}, ${l.b})"><div><div class="n">${l.icon} ${p.name}</div><div class="d">${ROW_PAGES[p.name][0]} · ${p.days} days<br><span class="hi">${ROW_PAGES[p.name][1]} · ${p.days} दिन में तैयार</span></div></div><div class="p">${priceLabel(p)}</div></div>`
+    return `<div class="r" style="background: linear-gradient(120deg, ${l.a}, ${l.b})"><div><div class="n${hi ? ' hi' : ''}">${l.icon} ${hi ? PLAN_NAME_HI[p.name] : p.name}</div><div class="d${hi ? ' hi' : ''}">${hi ? `${ROW_PAGES[p.name][1]} · ${p.days} दिन में तैयार` : `${ROW_PAGES[p.name][0]} · ${p.days} days`}</div></div><div class="p">${priceLabel(p)}</div></div>`
   }).join('')}</div>
-<div class="note">Hosting included · free support · price is negotiable<br><span class="hi">होस्टिंग शामिल · मुफ़्त सपोर्ट · दाम पर बात हो सकती है</span></div>
+<div class="note${hi ? ' hi' : ''}">${hi ? 'होस्टिंग शामिल · मुफ़्त सपोर्ट · दाम पर बात हो सकती है' : 'Hosting included · free support · price is negotiable'}</div>
 ${footer()}</body></html>`
 }
 
-function howItWorks(): string {
+function howItWorks(lang: Lang): string {
+  const hi = lang === 'hi'
   const steps: [string, string, string, string][] = [
     ['1', 'See a sample', 'Open the live sample website for your kind of business.', 'अपने बिज़नेस जैसी लाइव सैंपल वेबसाइट देखें।'],
     [
@@ -176,15 +182,15 @@ body { background: linear-gradient(160deg, #4a22a0, #7a4de0) }
 .web { color: #ffffffd9 }
 </style></head><body>
 ${top()}
-<div class="title">How it works</div><div class="titlehi hi">कैसे काम करता है</div>
-<div class="steps">${steps.map(([n, t, e, h]) => `<div class="s"><div class="num">${n}</div><h3>${esc(t)}</h3><p>${esc(e)}</p><p class="hin hi">${esc(h)}</p></div>`).join('')}</div>
+<div class="title${hi ? ' hi' : ''}">${hi ? 'कैसे काम करता है' : 'How it works'}</div>
+<div class="steps">${steps.map(([n, t, e, h]) => `<div class="s"><div class="num">${n}</div><h3${hi ? ' class="hi"' : ''}>${esc(hi ? T_HI[n] : t)}</h3><p${hi ? ' class="hi"' : ''}>${esc(hi ? h : e)}</p></div>`).join('')}</div>
 ${footer()}</body></html>`
 }
 
 export function shareImages(): { name: string; html: string }[] {
-  return [
-    ...PACKAGES.map((p) => ({ name: `plan-${p.name.toLowerCase()}`, html: planCard(p) })),
-    { name: 'all-plans', html: allPlans() },
-    { name: 'how-it-works', html: howItWorks() },
-  ]
+  return (['en', 'hi'] as Lang[]).flatMap((lang) => [
+    ...PACKAGES.map((p) => ({ name: `plan-${p.name.toLowerCase()}-${lang}`, html: planCard(p, lang) })),
+    { name: `all-plans-${lang}`, html: allPlans(lang) },
+    { name: `how-it-works-${lang}`, html: howItWorks(lang) },
+  ])
 }

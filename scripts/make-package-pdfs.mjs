@@ -41,7 +41,7 @@ const { everyPdf } = await import(pathToFileURL(join(tmp, 'bundle', 'make-packag
 
 let n = 0
 for (const { slug, path, html } of everyPdf()) {
-  if (only && slug !== only) continue
+  if (only && !slug.startsWith(only)) continue
   const file = join(ROOT, 'public', path)
   mkdirSync(dirname(file), { recursive: true })
   const page = join(tmp, path.split('/').pop().replace('.pdf', '.html'))

@@ -168,8 +168,8 @@ The `seoPages` plugin does the following at build time:
 
 `Aman-0402/business` (live at https://aman-0402.github.io/business/) is the owner's lead dashboard. It sends these files to clients, so keep their names and addresses stable:
 
-- `public/pdf/packages/<starter|basic|business|premium>-plan.pdf`: the four one-page Hindi and English plan sheets (the only PDFs sent now).
-- `public/img/share/*.png`: WhatsApp share images (`plan-<tier>.png`, `all-plans.png`, `how-it-works.png`).
+- `public/pdf/packages/<starter|basic|business|premium>-plan.pdf` (page 1 English, page 2 Hindi), `-plan-en.pdf` (English only) and `-plan-hi.pdf` (Hindi only): the plan sheets, never mixed on one page (the only PDFs sent now).
+- `public/img/share/*.png`: WhatsApp share images, one English and one Hindi set (`plan-<tier>-en.png`, `plan-<tier>-hi.png`, `all-plans-en.png`, `how-it-works-hi.png` and so on).
 - `public/pdf/packages/<business>-website-plans.pdf` and `general-website-plans.pdf`: the long PDFs, kept online but no longer sent.
 - Each demo's live address (`https://aman-0402.github.io/<Repo>/`) and `/freelancer/work/`.
 
@@ -245,3 +245,4 @@ The dashboard fetches these cross-origin, so they must stay public with CORS. A 
 - **Home:** a stacked slide deck; 4 shipped products.
 - **Services, Training, About, Contact:** made interactive (float heroes, tabs, timelines, paper plane).
 - **Earlier:** the 3D garden hero, the particle word slide, project case studies with scroll tours. See `git log`.
+- **One language at a time (2026-12-31):** the owner asked that English and Hindi are never mixed. The plan sheets are now made per language (`sheetPage(p, lang)`, `planSheet(p, langs)`): `<tier>-plan.pdf` has an English page then a Hindi page, `-en` and `-hi` are single-language. The six share images are made once in English and once in Hindi (`-en.png`, `-hi.png`), and the old mixed `plan-<tier>.png`, `all-plans.png` and `how-it-works.png` were removed. The business repo's dashboard has a language choice (English, Hindi, both) and picks these files. The long per-business and general PDFs are still English only.
