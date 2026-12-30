@@ -17,7 +17,7 @@
 
 import { useEffect } from 'react'
 import { Link } from 'wouter'
-import { EVERY_PLAN, HOSTING_NOTE, PACKAGE_ADDONS, PACKAGES, priceLabel } from '../content/packages'
+import { DOMAIN_NOTE, EVERY_PLAN, HOSTING_NOTE, PACKAGE_ADDONS, PACKAGES, priceLabel } from '../content/packages'
 import { PROFILE } from '../content/profile'
 
 export const enquiry = (text: string) => `${PROFILE.phone.whatsapp}?text=${encodeURIComponent(text)}`
@@ -36,6 +36,7 @@ export function Packages() {
       <p className="eyebrow reveal">Website packages</p>
       <h2 className="reveal">Pick a plan, get a website</h2>
       <p className="plans-intro reveal">{HOSTING_NOTE}</p>
+      <p className="plans-intro reveal">{DOMAIN_NOTE}</p>
       <div className="plans">
         {PACKAGES.map((p) => (
           <article key={p.name} className={`card plan reveal${p.best ? ' is-best' : ''}`}>

@@ -70,7 +70,7 @@ const STD_INTEGRATIONS: Item[] = [
 ]
 
 export const DOMAIN_ITEMS: Item[] = [
-  ['Basic', 'Your own domain name (like yourbusiness.in), bought in your name and paid by you'],
+  ['Basic', 'Your own domain name (like yourbusiness.in), bought in your name and paid by you, with your own ID and for the years you choose'],
   ['Basic', 'Hosting included for the first year'],
   ['Basic', 'Domain connected and HTTPS (the browser lock) set up for you'],
 ]
@@ -93,7 +93,7 @@ export const COMMON_PROVIDE = [
 
 /** Costs every client meets. The domain is bought in the client's name, so the client pays for it. */
 export const COMMON_COSTS = [
-  'Domain name: bought in your name and renewed by you every year',
+  'Domain name: you buy it yourself, in your own name and with your own ID, for as many years as you choose. Renewals and any legal matter about it are yours, not ours',
   'Hosting: free on Starter, included for the first year from Basic',
   'Free support for 2 months after delivery (6 months on Premium), then a care plan from ₹1,000 a month if you want one',
   'Ads, WhatsApp message charges and paid tools are paid by you',

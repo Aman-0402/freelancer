@@ -18,7 +18,7 @@
 // Words for the "start a site like this" page that are not feature lists: the contact times, the questions
 // clients ask, and the budget choices. Numbers come from packages.ts, so a price change there changes this.
 import type { Tier } from './needs'
-import { HOSTING_NOTE, PACKAGES, rupees } from './packages'
+import { DOMAIN_NOTE, HOSTING_NOTE, PACKAGES, rupees } from './packages'
 
 export const CONTACT_TIMES = ['Any time', 'Morning (9 to 12)', 'Afternoon (12 to 4)', 'Evening (4 to 8)']
 
@@ -57,6 +57,7 @@ export function startFaq(): [question: string, answer: string][] {
   return [
     ['How long does it take?', `About ${days}, once I have your photos, text and prices.`],
     ['Who pays for the domain and hosting?', HOSTING_NOTE],
+    ['Who buys the domain, and who is responsible for it?', DOMAIN_NOTE],
     [
       'What if I want a change after it is live?',
       `While I build, you get rounds of changes (${rounds}). After delivery you get free support for bug fixes and small corrections (${support}). Bigger changes we agree on first.`,

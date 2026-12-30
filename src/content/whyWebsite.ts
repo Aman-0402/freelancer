@@ -226,7 +226,7 @@ export const FEATURE_HELP: Record<string, string> = {
   'A confirmation shown to the customer after they send a request':
     'The customer knows you got it, so they do not send it twice or go to someone else.',
   'Customer accounts with past orders': 'Regular customers repeat an order in a few taps.',
-  'Your own domain name (like yourbusiness.in), bought in your name and paid by you':
+  'Your own domain name (like yourbusiness.in), bought in your name and paid by you, with your own ID and for the years you choose':
     'An address people can say and remember, and it stays yours even if you change who builds or hosts the site.',
   'Hosting included for the first year': 'The site stays online with no server for you to arrange in the first year.',
   'Domain connected and HTTPS (the browser lock) set up for you': 'Browsers show the site as safe, so customers are not warned away.',

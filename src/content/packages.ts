@@ -168,6 +168,10 @@ export const EVERY_PLAN = [
 /** The line under the plans heading. */
 export const HOSTING_NOTE = `Starter is on free hosting. From ${rupees(PACKAGES[1].price)}, hosting is included for the first year. The domain is bought in your name and you pay for it, because the billing is yours.`
 
+/** Who owns the domain and who answers for it. Shown on Services, the start page, every PDF and the plan sheets. */
+export const DOMAIN_NOTE =
+  'You buy your own domain, in your own name and with your own ID, and you choose how many years to register it for. The domain, its renewals and anything that happens to it later (law, disputes, trademarks) are your responsibility, not ours.'
+
 export const PACKAGE_ADDONS = 'domain charges (paid by you), online payments, work beyond the pages listed'
 
 /** A plan's price as shown to visitors: "₹35,000+" when it depends on what is built. */

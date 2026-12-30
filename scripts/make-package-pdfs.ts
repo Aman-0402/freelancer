@@ -16,7 +16,7 @@
  */
 
 // The HTML of every package PDF. scripts/make-package-pdfs.mjs bundles this file with Vite and prints each page to PDF with Chrome.
-import { EXTRAS, EVERY_PLAN, HOSTING_NOTE, PACKAGE_ADDONS, PACKAGES, priceLabel, rupees } from '../src/content/packages'
+import { DOMAIN_NOTE, EXTRAS, EVERY_PLAN, HOSTING_NOTE, PACKAGE_ADDONS, PACKAGES, priceLabel, rupees } from '../src/content/packages'
 import { CATEGORY, PACKAGE_PDF_DIR, packagePdfPath } from '../src/content/packagePdf'
 import { FEATURE_HELP, GROUP_BENEFITS, WHY_SITE } from '../src/content/whyWebsite'
 import { PROFILE } from '../src/content/profile'
@@ -196,7 +196,7 @@ ${topLinks(slug)}
 <h2>Compare the plans</h2>
 <p class="small">Only the features of a ${esc(kind)} website. A tick means the plan includes it.</p>
 ${matrix(slug)}
-<div class="note">${esc(HOSTING_NOTE)} Extra: ${esc(PACKAGE_ADDONS)}.</div>
+<div class="note">${esc(HOSTING_NOTE)} ${esc(DOMAIN_NOTE)} Extra: ${esc(PACKAGE_ADDONS)}.</div>
 <h2>How these features help your ${esc(kind)}</h2>
 ${groupsFor(slug)
   .map((grp) => `<h3>${esc(grp.title)}</h3><p class="help">${esc(GROUP_BENEFITS[grp.id])}</p>${helped(grp.items)}`)
@@ -265,7 +265,7 @@ ${watermark}${brandBar}
   ])}</div>
 <h2>Compare the plans</h2>
 ${compare}
-<div class="note">${esc(HOSTING_NOTE)} Extra: ${esc(PACKAGE_ADDONS)}.</div>
+<div class="note">${esc(HOSTING_NOTE)} ${esc(DOMAIN_NOTE)} Extra: ${esc(PACKAGE_ADDONS)}.</div>
 <h2>Included in every plan</h2>
 ${list(EVERY_PLAN, true)}
 <div style="break-inside: avoid">
@@ -422,7 +422,7 @@ ${cell(t(p.pagesShort, p.pagesShortHi), t('pages', 'पेज'))}${cell(t(`${p.d
 <br><b>${t('WhatsApp or call', 'व्हाट्सऐप या कॉल')}:</b> <a href="${PROFILE.phone.whatsapp}">${PROFILE.phone.display}</a> ${t('(Aman Raj)', '(अमन राज)')}</div>
 <div>${qrSvg(work)}<div class="qrcap">${t('Scan: sample sites', 'स्कैन करें: सैंपल साइट')}</div></div>
 </div>
-<p class="terms"><b>${t('Payment', 'भुगतान')}:</b> ${t('50% to start, 50% on delivery.', '50% शुरू में, 50% डिलीवरी पर।')} ${t('Domain name cost is extra, paid by you.', 'डोमेन का खर्च अलग, आप देंगे।')} ${t(`Quoted ${today()}, valid for 30 days.`, `${today()} का दाम, 30 दिन तक मान्य।`)}</p>
+<p class="terms"><b>${t('Payment', 'भुगतान')}:</b> ${t('50% to start, 50% on delivery.', '50% शुरू में, 50% डिलीवरी पर।')} ${t('You buy your own domain, in your own name with your own ID, for the years you choose. The domain, its renewals and any legal matter about it are your responsibility, not ours.', 'डोमेन आप खुद अपने नाम और अपनी आईडी से, जितने साल चाहें उतने के लिए खरीदेंगे। डोमेन, उसका रिन्यूअल और उससे जुड़ा कोई भी कानूनी मामला आपकी ज़िम्मेदारी है, हमारी नहीं।')} ${t(`Quoted ${today()}, valid for 30 days.`, `${today()} का दाम, 30 दिन तक मान्य।`)}</p>
 <footer>Prepared by ${ARX.name} (${ARX.host}). © 2026 Aman Raj (Aman-0402). All rights reserved. ${t('The final price is agreed with you in writing.', 'अंतिम दाम आपसे लिखित में तय होगा।')}</footer>
 </section>`
 }
