@@ -170,6 +170,12 @@ export const WHY_SITE: Record<string, string[]> = {
     'Room rates and package prices stated in words, before admission, are what a careful family looks for and rarely finds.',
     'Registration numbers and patient rights shown openly tell a patient that the hospital has nothing to hide.',
   ],
+  buniyaad: [
+    'Contractors and home builders look for cement, steel and bricks online, and call the shop that shows a rate and a delivery area first.',
+    'A calculator that turns a wall or a slab into bags, bricks and kilos saves the same long phone call for every site and every customer.',
+    'A list sent on WhatsApp with the site address and the day arrives complete, so the order starts with everything you need.',
+    'Showing your registration, bills and policies openly tells a careful buyer that the shop is steady and plays fair.',
+  ],
   rahat: [
     'People with back, neck or joint pain look for a specialist online, often at night when the pain is worst.',
     'A guide to which kind of care fits (doctor or physiotherapy) saves them guessing.',
@@ -507,6 +513,31 @@ export const FEATURE_HELP: Record<string, string> = {
   'Change doctor timings, room rates and package prices from the dashboard': 'The owner keeps the site true without calling a developer, so rates and timings never go stale.',
   'Visit requests and questions sent on WhatsApp': 'Patients reach you in the app they already use, and you answer when you are ready.',
   'QR on each floor sign that opens the floor plan and the way to a room': 'Visitors scan the sign on the wall and get the route on their phone, in their language.',
+
+  // Hardware store
+  'Pages for your materials, delivery and contact': 'A buyer finds what you sell, where you deliver and how to reach you without asking.',
+  'A rate list by kind of material, with the unit and the rate shown clearly':
+    'Buyers see the rate and the unit together, so fewer calls begin with a plain question about the price per bag.',
+  'Search the rate list and filter by kind of material': 'A contractor reaches the exact grade in a few taps, even with a long list.',
+  'Shop hours, delivery area and a clear map': 'Drivers and buyers know when you are open and whether you deliver to their site.',
+  'A material calculator: walls, slabs and plaster turned into bricks, bags, steel and sand':
+    'A buyer works out what a wall needs before calling, so the call starts with a list and not a guess.',
+  'A delivery list: tap items, see the weight, the truck needed and the delivery charge':
+    'Buyers see the weight and the truck in advance, so there is no surprise when the load arrives.',
+  'A rate board of the most asked materials on the home page': 'The rates people ask for most are the first thing they see, so the phone rings less for them.',
+  'Light 3D: a wall that lays itself course by course': 'A wall that builds on the page shows what the numbers mean, and makes the site memorable.',
+  'A 3D wall drawn to the size the customer types, brick by brick':
+    'A buyer sees the wall that the bricks will make, so a mistake in the size shows up before the order.',
+  'Registration numbers, shop policies and what the shop does not claim shown openly': 'Careful buyers look for these first, and showing them builds trust before the first order.',
+  'Delivery lists saved with the site address, the day and the time slot': 'You see every site, every day and every slot in one place, so the trucks are planned.',
+  'Daily rates kept in one place and changed once for the whole site': 'A rate that moves is changed once, so the list, the calculator and the board never disagree.',
+  'Stock for each item, so a finished item shows as out of stock': 'Buyers do not order what you have run out of, and you do not have to say no on the phone.',
+  'Change the rate of any material from your phone in a minute': 'You keep the rates true as the market moves, without calling a developer.',
+  'Set delivery charges by area and by truck size from the dashboard': 'Charges stay fair and current, and the estimate buyers see matches what you bill.',
+  'Delivery lists and questions sent on WhatsApp': 'Buyers reach you in the app they already use, with the whole list and the site address in one message.',
+  'Rate-change alerts to regular contractors on WhatsApp': 'Regular buyers hear when a rate drops or a stock arrives, and come to you first.',
+  'QR on the shop counter that opens the rate board': 'A buyer at the counter scans for the rates and the calculator, without waiting for you to be free.',
+  'QR on the delivery slip with the list and the bill details': 'The driver and the buyer both have the list and the bill on their phone, so there is less argument at the gate.',
 
   // Vehicle rental
   'An inquiry form on every vehicle with dates, checked as the visitor types':

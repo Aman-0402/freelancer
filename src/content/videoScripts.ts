@@ -192,6 +192,11 @@ export const HINGLISH: Record<string, { why: string; build: string }> = {
     build:
       'Shuru mein, hum aapke hospital ke liye ye banayenge: aapke departments aur doctors, timing aur emergency number, aur WhatsApp par visit request. Baad mein hum floor-plan finder, 3D building, stay estimator, English aur Hindi, aur doctors ke dashboard jod sakte hain.',
   },
+  buniyaad: {
+    why: 'Contractor aur ghar banane wale log online dekhte hain ki cement, saria aur eent ka rate kahan saaf dikh raha hai, aur usi dukaan ko phone karte hain. Jo website rate dikhati hai aur deewar ya slab ka saaman khud gin deti hai, woh unka time bachati hai, aur woh pehle aapke paas aate hain.',
+    build:
+      'Shuru mein, hum aapki dukaan ke liye ye banayenge: aapke saaman ki list, delivery ka ilaaka aur timing, aur WhatsApp par order list. Baad mein hum material calculator, 3D deewar, delivery ka estimate, English aur Hindi, aur rate badalne ka dashboard jod sakte hain.',
+  },
   wheeloride: {
     why: 'Vehicle rent par lene wale log online search karte hain aur us company ko call karte hain jo dikhati hai ki kya available hai. Website aapki fleet din-raat dikhati hai, pehle sawaalon ke jawaab deti hai, aur request seedhe aapko bhejti hai.',
     build:
@@ -363,6 +368,12 @@ export const HINDI: Record<string, { business: string; why: string; build: strin
     build:
       'शुरुआत में, हम आपके अस्पताल के लिए यह बनाएँगे: आपके विभाग और डॉक्टर, समय और इमरजेंसी नंबर, और व्हाट्सएप पर विज़िट का अनुरोध। बाद में हम फ़्लोर-प्लान खोजक, 3D इमारत, ठहरने का अनुमान, अंग्रेज़ी व हिंदी, और डॉक्टरों के डैशबोर्ड जोड़ सकते हैं।',
   },
+  buniyaad: {
+    business: 'निर्माण सामग्री की दुकान',
+    why: 'ठेकेदार और घर बनाने वाले लोग ऑनलाइन देखते हैं कि सीमेंट, सरिया और ईंट का रेट कहाँ साफ़ दिख रहा है, और उसी दुकान को फ़ोन करते हैं। जो वेबसाइट रेट दिखाती है और दीवार या स्लैब का सामान ख़ुद गिन देती है, वह उनका समय बचाती है, और वे पहले आपके पास आते हैं।',
+    build:
+      'शुरुआत में, हम आपकी दुकान के लिए यह बनाएँगे: आपके सामान की सूची, डिलीवरी का इलाक़ा और समय, और व्हाट्सएप पर ऑर्डर की सूची। बाद में हम मटीरियल कैलकुलेटर, 3D दीवार, डिलीवरी का अनुमान, अंग्रेज़ी व हिंदी, और रेट बदलने का डैशबोर्ड जोड़ सकते हैं।',
+  },
   wheeloride: {
     business: 'वाहन किराये की कंपनी',
     why: 'गाड़ी किराये पर लेने वाले लोग ऑनलाइन खोजते हैं, और उसी कंपनी को फ़ोन करते हैं जो दिखाती है कि क्या उपलब्ध है। वेबसाइट आपकी गाड़ियाँ दिन-रात दिखाती है, पहले सवालों के जवाब देती है, और रिक्वेस्ट सीधे आपको भेजती है।',
@@ -402,6 +413,7 @@ export const DEMO_REPO: Record<string, string> = {
   gati: 'Gati',
   rahat: 'Rahat',
   'jeevan-jyoti': 'JeevanJyoti',
+  buniyaad: 'Buniyaad',
   wheeloride: 'WheeloRide',
 }
 
@@ -660,6 +672,13 @@ export const VIDEO_SCRIPTS: VideoScript[] = [
     why: 'Families search online in a hurry for a hospital that shows the emergency number, the timings and the way in before they set out. A website that shows the way to every room and states the room rates plainly brings them to you, and they arrive calm.',
     build:
       'To start, we create this for your hospital: your departments and doctors, your timings and emergency number, and a visit request on WhatsApp. Later we add a floor-plan finder, a 3D building, a stay estimator, English and Hindi, and doctor dashboards.',
+  },
+  {
+    slug: 'buniyaad',
+    business: 'Hardware store',
+    why: 'Contractors and home builders search online for the shop that shows the rate of cement, steel and bricks and where it delivers, and they call that shop first. A website that shows the rates and counts the material for a wall or a slab saves them time, and they come to you.',
+    build:
+      'To start, we create this for your shop: your materials list, your delivery area and timings, and an order list on WhatsApp. Later we add a material calculator, a 3D wall, a delivery estimate, English and Hindi, and a dashboard to change the rates.',
   },
   {
     slug: 'wheeloride',

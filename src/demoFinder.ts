@@ -107,6 +107,12 @@ export const FINDER: Record<string, FinderMeta> = {
     features: [T, B, W, H_],
     words: 'hospital nursing home emergency doctor ward icu room department lift',
   },
+  buniyaad: {
+    group: 'home',
+    kind: 'Building material and hardware shop',
+    features: [T, S, W, H_],
+    words: 'hardware cement steel tmt bricks sand paint plumbing electrical sanitary tiles construction contractor calculator',
+  },
   rahat: { group: 'health', kind: 'Bone, joint and back clinic', features: [T, B, W, H_], words: 'orthopedic physiotherapy doctor spine' },
   wheeloride: { group: 'travel', kind: 'Vehicle rental', features: [T, D, W], words: 'car bike rent hire admin' },
   'arogya-medico': {

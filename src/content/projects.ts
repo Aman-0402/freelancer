@@ -698,6 +698,25 @@ export const PROJECTS: Project[] = [
     preview: { desktop: asset('/images/work/jeevan-jyoti-desktop.webp') },
   },
   {
+    slug: 'buniyaad',
+    title: 'Buniyaad',
+    tag: 'Hardware shop website · Demo',
+    blurb:
+      'Demo website for a building material and hardware shop: a rate list for cement, steel, bricks, sand, paint, plumbing and electrical, a calculator that turns a wall, a slab or plaster into bags, bricks and kilos, a 3D wall to check the size, and a delivery list sent on WhatsApp, in English and Hindi.',
+    live: 'https://aman-0402.github.io/Buniyaad/',
+    github: 'https://github.com/Aman-0402/Buniyaad',
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Three.js', 'Vite', 'GitHub Pages'],
+    highlights: [
+      'A calculator for a wall, a slab, a beam or plaster: type the size in feet or metres and get the bricks, cement bags, sand and steel, rounded up, with the rule of thumb shown.',
+      'A rate list of over forty items in eight kinds of material, with search and a rate per unit that reads "per bag" or "per 1000 bricks". Each item adds to one list that the calculator also feeds.',
+      'A delivery list that picks the truck from the weight, charges by the distance and offers the next open slot, then sends the whole list on WhatsApp. A 3D wall that lays itself course by course shows what the numbers mean.',
+      'English and Hindi, a registration section marked as sample and a page of what the shop does not claim. A fictional shop: sample rates, no photos, no brand tie-ups, no invented reviews.',
+    ],
+    accent: ['#a8321a', '#1c1d20'],
+    embed: true,
+    preview: { desktop: asset('/images/work/buniyaad-desktop.webp') },
+  },
+  {
     slug: 'wheeloride',
     title: 'WheeloRide',
     tag: 'Vehicle rental website · Demo',

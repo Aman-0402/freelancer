@@ -53,6 +53,12 @@ describe('demo finder', () => {
     expect(groupCounts(items, { text: 'pizza', features: [] }).food).toBeGreaterThan(0)
   })
 
+  it('finds the hardware shop by what it sells', () => {
+    for (const text of ['cement', 'hardware', 'tmt']) {
+      expect(findDemos(items, { ...all, text }).map((i) => i.project.slug), text).toContain('buniyaad')
+    }
+  })
+
   it('gives each variant a live address', () => {
     for (const { meta } of items)
       for (const v of meta.variants ?? []) expect(v.url).toMatch(/^https:\/\/aman-0402\.github\.io\/[A-Za-z-]+\//)

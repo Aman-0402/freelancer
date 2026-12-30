@@ -9,7 +9,7 @@ Websites, SaaS products and training, by Aman Raj (Aman-0402).
 | Page | What it shows |
 |---|---|
 | Home | 3D garden, what I do, four shipped products |
-| Work | Client sites, twenty-seven demo websites and other projects, each with a case study |
+| Work | Client sites, twenty-eight demo websites and other projects, each with a case study |
 | Services | Website plans, add-on services and how a project runs |
 | Training | Courses, results and where I have trained |
 | About | Experience, skills and certifications |
@@ -47,6 +47,7 @@ Sample sites for local businesses, shown to owners to sell them a website. Each 
 | Gati | Physiotherapy clinic | https://aman-0402.github.io/Gati/ | https://aman-0402.github.io/freelancer/work/gati/start/ |
 | Rahat | Bone, joint and back clinic | https://aman-0402.github.io/Rahat/ | https://aman-0402.github.io/freelancer/work/rahat/start/ |
 | Jeevan Jyoti | Hospital | https://aman-0402.github.io/JeevanJyoti/ | https://aman-0402.github.io/freelancer/work/jeevan-jyoti/start/ |
+| Buniyaad | Building material and hardware shop | https://aman-0402.github.io/Buniyaad/ | https://aman-0402.github.io/freelancer/work/buniyaad/start/ |
 | WheeloRide | Vehicle rental company | https://aman-0402.github.io/WheeloRide/ | https://aman-0402.github.io/freelancer/work/wheeloride/start/ |
 
 ## Contact

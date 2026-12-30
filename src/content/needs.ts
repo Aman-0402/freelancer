@@ -766,6 +766,45 @@ export const NEEDS: Record<string, DemoNeeds> = {
     ],
     costs: ['Message charges for reminders, if you add them'],
   },
+  buniyaad: {
+    plan: 'Premium',
+    frontend: [
+      ['Starter', 'Pages for your materials, delivery and contact'],
+      ['Basic', 'A rate list by kind of material, with the unit and the rate shown clearly'],
+      ['Basic', 'Search the rate list and filter by kind of material'],
+      ['Basic', 'Shop hours, delivery area and a clear map'],
+      ['Business', 'A material calculator: walls, slabs and plaster turned into bricks, bags, steel and sand'],
+      ['Business', 'A delivery list: tap items, see the weight, the truck needed and the delivery charge'],
+      ['Business', 'A rate board of the most asked materials on the home page'],
+      ['Business', 'Light 3D: a wall that lays itself course by course'],
+      ['Premium', 'A 3D wall drawn to the size the customer types, brick by brick'],
+      ['Premium', 'Registration numbers, shop policies and what the shop does not claim shown openly'],
+      ['Premium', 'English and Hindi'],
+    ],
+    backend: [
+      ...STD_BACKEND,
+      ['Business', 'Delivery lists saved with the site address, the day and the time slot'],
+      ['Premium', 'Daily rates kept in one place and changed once for the whole site'],
+      ['Premium', 'Stock for each item, so a finished item shows as out of stock'],
+    ],
+    admin: [
+      ...STD_ADMIN,
+      ['Business', 'Change the rate of any material from your phone in a minute'],
+      ['Premium', 'Set delivery charges by area and by truck size from the dashboard'],
+    ],
+    integrations: [
+      ...STD_INTEGRATIONS,
+      ['Business', 'Delivery lists and questions sent on WhatsApp'],
+      ['Premium', 'Rate-change alerts to regular contractors on WhatsApp', true],
+    ],
+    provide: [
+      'Your item list with grades, units and the rates you want shown',
+      'Your delivery area, truck sizes and delivery charges',
+      'Your GST number and shop registration number',
+      'Your shop timings, address and map location',
+    ],
+    costs: ['Message charges for rate alerts, if you add them'],
+  },
   rahat: {
     plan: 'Premium',
     frontend: [
@@ -910,6 +949,10 @@ export const QR_EXTRAS: Record<string, Item[]> = {
   'jeevan-jyoti': [
     ['Business', 'QR on each floor sign that opens the floor plan and the way to a room'],
     ['Business', 'QR on the appointment slip with the booking details'],
+  ],
+  buniyaad: [
+    ['Business', 'QR on the shop counter that opens the rate board'],
+    ['Business', 'QR on the delivery slip with the list and the bill details'],
   ],
   rahat: [
     ['Business', 'QR on the appointment slip with the booking details'],

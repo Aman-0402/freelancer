@@ -1387,6 +1387,57 @@ Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein 
 
 बस यही शुरुआत है। इस पेज पर जो फ़ीचर चाहिए उन्हें टिक कीजिए, हमें व्हाट्सएप पर भेज दीजिए, और हम आपकी वेबसाइट बनाते हैं।
 
+## Hardware store
+
+Demo: `buniyaad`.
+
+Hosted links:
+
+- Start page (the page this video sits on, every feature listed): https://aman-0402.github.io/freelancer/work/buniyaad/start/
+- Live demo site (show it while part 2 is read): https://aman-0402.github.io/Buniyaad/
+
+### English, about 54 seconds, 119 words
+
+**Part 1, why a website matters (about 24 seconds)**
+
+Contractors and home builders search online for the shop that shows the rate of cement, steel and bricks and where it delivers, and they call that shop first. A website that shows the rates and counts the material for a wall or a slab saves them time, and they come to you.
+
+**Part 2, what we build (about 20 seconds)**
+
+To start, we create this for your shop: your materials list, your delivery area and timings, and an order list on WhatsApp. Later we add a material calculator, a 3D wall, a delivery estimate, English and Hindi, and a dashboard to change the rates.
+
+**Closing (about 10 seconds)**
+
+That is how we start. Tick what you need on this page, send it to me on WhatsApp, and let us build yours.
+
+### Hinglish, about 56 seconds, 123 words
+
+**Part 1, why a website matters (about 25 seconds)**
+
+Contractor aur ghar banane wale log online dekhte hain ki cement, saria aur eent ka rate kahan saaf dikh raha hai, aur usi dukaan ko phone karte hain. Jo website rate dikhati hai aur deewar ya slab ka saaman khud gin deti hai, woh unka time bachati hai, aur woh pehle aapke paas aate hain.
+
+**Part 2, what we build (about 20 seconds)**
+
+Shuru mein, hum aapki dukaan ke liye ye banayenge: aapke saaman ki list, delivery ka ilaaka aur timing, aur WhatsApp par order list. Baad mein hum material calculator, 3D deewar, delivery ka estimate, English aur Hindi, aur rate badalne ka dashboard jod sakte hain.
+
+**Closing (about 11 seconds)**
+
+Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein WhatsApp par bhej dijiye, aur hum aapki website banate hain.
+
+### Hindi, about 56 seconds, 124 words
+
+**Part 1, why a website matters (about 25 seconds)**
+
+ठेकेदार और घर बनाने वाले लोग ऑनलाइन देखते हैं कि सीमेंट, सरिया और ईंट का रेट कहाँ साफ़ दिख रहा है, और उसी दुकान को फ़ोन करते हैं। जो वेबसाइट रेट दिखाती है और दीवार या स्लैब का सामान ख़ुद गिन देती है, वह उनका समय बचाती है, और वे पहले आपके पास आते हैं।
+
+**Part 2, what we build (about 20 seconds)**
+
+शुरुआत में, हम आपकी दुकान के लिए यह बनाएँगे: आपके सामान की सूची, डिलीवरी का इलाक़ा और समय, और व्हाट्सएप पर ऑर्डर की सूची। बाद में हम मटीरियल कैलकुलेटर, 3D दीवार, डिलीवरी का अनुमान, अंग्रेज़ी व हिंदी, और रेट बदलने का डैशबोर्ड जोड़ सकते हैं।
+
+**Closing (about 11 seconds)**
+
+बस यही शुरुआत है। इस पेज पर जो फ़ीचर चाहिए उन्हें टिक कीजिए, हमें व्हाट्सएप पर भेज दीजिए, और हम आपकी वेबसाइट बनाते हैं।
+
 ## Vehicle rental company
 
 Demo: `wheeloride`.
