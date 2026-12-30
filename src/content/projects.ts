@@ -641,6 +641,25 @@ export const PROJECTS: Project[] = [
     preview: { desktop: asset('/images/work/arogya-medico-desktop.webp') },
   },
   {
+    slug: 'gati',
+    title: 'Gati',
+    tag: 'Physiotherapy clinic website · Demo',
+    blurb:
+      'Demo website for a physiotherapy and rehab clinic: a joint angle tool you drag to see how far a knee, shoulder, elbow, hip or neck moves against the typical range, sixteen home exercises drawn as moving figures (flat or in 3D), a printable exercise sheet, sample prices and booking at the clinic or at home on WhatsApp, in English and Hindi.',
+    live: 'https://aman-0402.github.io/Gati/',
+    github: 'https://github.com/Aman-0402/Gati',
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Three.js', 'Vite', 'GitHub Pages'],
+    highlights: [
+      'A joint angle tool: pick a joint, drag the arm of a drawn goniometer, and see the angle against the typical range, with a button that books a movement check.',
+      'Sixteen home exercises as moving figures, grouped by body part, each with how to do it and when to stop. Every figure turns into a 3D model, and the patient builds a sheet to print or send on WhatsApp.',
+      'Eleven kinds of care with sample prices and session packs, a booking with therapist, clinic or home visit, day, session and pain score, and a sample progress card, all sent on WhatsApp.',
+      'English and Hindi, a registration section for Uttar Pradesh, and an opening where a goniometer arm sweeps to 135 degrees. A fictional clinic: no photos of people, no invented reviews.',
+    ],
+    accent: ['#117a4d', '#12201b'],
+    embed: true,
+    preview: { desktop: asset('/images/work/gati-desktop.webp') },
+  },
+  {
     slug: 'rahat',
     title: 'Rahat',
     tag: 'Bone, joint and back clinic website · Demo',

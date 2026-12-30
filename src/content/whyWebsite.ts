@@ -158,6 +158,12 @@ export const WHY_SITE: Record<string, string[]> = {
     'Customers who can send a list or a prescription photo on WhatsApp order from the shop they already know.',
     'A clear stock list and honest rules about prescription medicines stop wasted trips and phone calls.',
   ],
+  gati: [
+    'People with a sore knee, back or shoulder look for a physiotherapist online, and want to know how the sessions work before they call.',
+    'Showing how you measure movement, and the exercises they will do at home, builds trust before the first visit.',
+    'Booking at the clinic or at home on WhatsApp gets a person who cannot travel to the right therapist sooner.',
+    'Showing your registration and rates openly is what a careful patient looks for.',
+  ],
   rahat: [
     'People with back, neck or joint pain look for a specialist online, often at night when the pain is worst.',
     'A guide to which kind of care fits (doctor or physiotherapy) saves them guessing.',
@@ -455,6 +461,23 @@ export const FEATURE_HELP: Record<string, string> = {
   'Patient records, exercise plans and follow-ups': 'Patients get their exercise plan and a follow-up, which helps recovery.',
   'Exercise and posture sheet by QR, in English and Hindi': 'Patients keep their exercises on their phone, in their language.',
   'Each doctor and physiotherapist sees their own appointments': 'Each person sees their own day, and patient details stay private.',
+
+  // Physiotherapy clinic
+  'A joint angle tool: pick a joint, drag the arm and see the angle against the typical range':
+    'Patients see how far a joint should move, and why a movement check is worth booking.',
+  'Home exercises as moving figures, flat or in 3D, grouped by body part':
+    'Patients see each exercise done properly before they try it at home, so fewer mistakes and fewer calls.',
+  'An exercise sheet the patient can print or send on WhatsApp': 'The exercises leave the clinic with the patient, on paper or on their phone.',
+  'Session packs and the home visit charge shown clearly': 'Patients see how a course works before they call, so there are no surprises at the door.',
+  'Light 3D: a figure that turns on the page': 'A figure that turns makes the page memorable and shows how the body moves.',
+  'Pages for your care, therapists and contact': 'Everything a new patient asks first is one tap away.',
+  'Appointments saved by therapist, care, clinic or home visit, and session':
+    'You see who is coming, where, and with which therapist, so the day is planned.',
+  'Patient records, progress cards with joint angles, and exercise plans':
+    'Each patient keeps their measurements and plan in one place, so progress is easy to show.',
+  'Each therapist sees their own appointments': 'Each therapist sees their own day, and patient details stay private.',
+  'Exercise sheet by QR: each exercise opens its moving figure, in English and Hindi':
+    'Patients keep their exercises on their phone, in their language, with the figure to copy.',
 
   // Vehicle rental
   'An inquiry form on every vehicle with dates, checked as the visitor types':

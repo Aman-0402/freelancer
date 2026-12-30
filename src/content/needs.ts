@@ -700,6 +700,37 @@ export const NEEDS: Record<string, DemoNeeds> = {
     ],
     costs: ['Message charges for reminders, if you add them'],
   },
+  gati: {
+    plan: 'Premium',
+    frontend: [
+      ['Starter', 'Pages for your care, therapists and contact'],
+      ['Basic', 'Care list with what to expect and sample prices'],
+      ['Basic', 'Session packs and the home visit charge shown clearly'],
+      ['Business', 'A first-visit guide'],
+      ['Business', 'A joint angle tool: pick a joint, drag the arm and see the angle against the typical range'],
+      ['Business', 'Light 3D: a figure that turns on the page'],
+      ['Premium', 'Home exercises as moving figures, flat or in 3D, grouped by body part'],
+      ['Premium', 'An exercise sheet the patient can print or send on WhatsApp'],
+      ['Premium', 'English and Hindi'],
+    ],
+    backend: [
+      ...STD_BACKEND,
+      ['Business', 'Appointments saved by therapist, care, clinic or home visit, and session'],
+      ['Premium', 'Patient records, progress cards with joint angles, and exercise plans'],
+    ],
+    admin: [...STD_ADMIN, ['Business', 'Each therapist sees their own appointments']],
+    integrations: [
+      ...STD_INTEGRATIONS,
+      ['Business', 'Booking and questions sent on WhatsApp'],
+      ['Premium', 'Appointment reminders by WhatsApp or SMS', true],
+    ],
+    provide: [
+      'Therapist names, degrees, council registration numbers and photos',
+      'Care you offer, fees and home visit area',
+      'Your clinic registration number, photos and opening hours',
+    ],
+    costs: ['Message charges for reminders, if you add them'],
+  },
   rahat: {
     plan: 'Premium',
     frontend: [
@@ -836,6 +867,10 @@ export const QR_EXTRAS: Record<string, Item[]> = {
   'arogya-medico': [
     ['Starter', 'A counter QR code: customers scan it at the billing counter to open your site'],
     ['Business', 'QR on each shelf that opens the medicine, its price and its stock status'],
+  ],
+  gati: [
+    ['Business', 'QR on the appointment slip with the booking details'],
+    ['Premium', 'Exercise sheet by QR: each exercise opens its moving figure, in English and Hindi'],
   ],
   rahat: [
     ['Business', 'QR on the appointment slip with the booking details'],

@@ -177,6 +177,11 @@ export const HINGLISH: Record<string, { why: string; build: string }> = {
     build:
       'Shuru mein, hum aapki dawai ki dukaan ke liye ye banayenge: licence aur pharmacist ki jaankari, har hafte ka stock, aur WhatsApp par order. Baad mein hum dashboard, expiry ki nigrani, kai shakhayein, aur generic vikalp dhoondhne wala tool jod sakte hain.',
   },
+  gati: {
+    why: 'Ghutne, kamar ya kandhe ke dard wale log online search karte hain aise physiotherapist ko jo bataye ki woh kaise kaam karte hain aur kya hoga. Jo website aapki care saaf samjhati hai, woh unhe aapke paas laati hai, aur woh shuru karne ke liye tayyar hokar aate hain.',
+    build:
+      'Shuru mein, hum aapke clinic ke liye ye banayenge: aasaan bhasha mein aapki care, therapist ke profile unke registration ke saath, aur WhatsApp par session request. Baad mein hum joint angle tool, ghar ki exercises chalti hui figure mein, print hone wali exercise sheet, English aur Hindi, aur progress card jod sakte hain.',
+  },
   rahat: {
     why: 'Kamar ya jodon ke dard wale log online search karte hain ki problem kya hai aur kise dikhayein. Jo website ise saaf samjhati hai, woh unhe aapke paas laati hai, aur woh jaankari ke saath, tayyar hokar aate hain.',
     build:
@@ -335,6 +340,12 @@ export const HINDI: Record<string, { business: string; why: string; build: strin
     build:
       'शुरुआत में, हम आपकी दुकान के लिए यह बनाएँगे: लाइसेंस और फ़ार्मासिस्ट की जानकारी, हर हफ़्ते का स्टॉक, और व्हाट्सएप पर ऑर्डर। बाद में हम डैशबोर्ड, एक्सपायरी की निगरानी, कई शाखाएँ और जेनेरिक विकल्प खोजने वाला टूल जोड़ सकते हैं।',
   },
+  gati: {
+    business: 'फ़िज़ियोथेरेपी क्लिनिक',
+    why: 'घुटने, कमर या कंधे के दर्द वाले लोग ऑनलाइन ऐसे फ़िज़ियोथेरेपिस्ट को खोजते हैं जो बताए कि वह कैसे काम करता है और क्या होगा। जो वेबसाइट आपकी देखभाल साफ़ समझाती है, वह उन्हें आपके पास लाती है, और वे शुरू करने के लिए तैयार होकर आते हैं।',
+    build:
+      'शुरुआत में, हम आपके क्लिनिक के लिए यह बनाएँगे: आसान भाषा में आपकी देखभाल, थेरेपिस्ट की प्रोफ़ाइल उनके पंजीकरण के साथ, और व्हाट्सएप पर सेशन का अनुरोध। बाद में हम जोड़ का कोण नापने वाला टूल, घर की कसरत चलती आकृतियों में, प्रिंट होने वाली कसरत शीट, अंग्रेज़ी व हिंदी, और प्रोग्रेस कार्ड जोड़ सकते हैं।',
+  },
   rahat: {
     business: 'हड्डी, जोड़ और पीठ का क्लिनिक',
     why: 'कमर या जोड़ों के दर्द वाले लोग ऑनलाइन खोजते हैं कि समस्या क्या है और किसे दिखाएँ। जो वेबसाइट इसे साफ़ समझाती है, वह उन्हें आपके पास लाती है, और वे जानकारी के साथ, तैयार होकर आते हैं।',
@@ -377,6 +388,7 @@ export const DEMO_REPO: Record<string, string> = {
   lamha: 'Lamha',
   muskaan: 'Muskaan',
   'arogya-medico': 'ArogyaMedico',
+  gati: 'Gati',
   rahat: 'Rahat',
   wheeloride: 'WheeloRide',
 }
@@ -615,6 +627,13 @@ export const VIDEO_SCRIPTS: VideoScript[] = [
     why: 'People want to know whether a shop has their medicine, and who the pharmacist is, before they leave home. A website that shows your licence, pharmacist and stock clearly builds trust, and it also meets the Uttar Pradesh rule for pharmacy websites.',
     build:
       'To start, we create this for your shop: your licence and pharmacist details, your weekly stock list, and an order on WhatsApp. Later we add a dashboard, an expiry watch, several branches, and a finder for other brands of the same medicine.',
+  },
+  {
+    slug: 'gati',
+    business: 'Physiotherapy clinic',
+    why: 'People with a sore knee, back or shoulder search online for a physiotherapist who shows how they work and what to expect. A website that explains your care clearly brings them to you, and they arrive ready to start.',
+    build:
+      'To start, we create this for your clinic: your care explained simply, therapist profiles with their registration, and a session request on WhatsApp. Later we add a joint angle tool, home exercises as moving figures, a printable exercise sheet, English and Hindi, and progress cards.',
   },
   {
     slug: 'rahat',

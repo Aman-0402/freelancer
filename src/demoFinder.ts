@@ -100,6 +100,7 @@ export const FINDER: Record<string, FinderMeta> = {
   drishti: { group: 'style', kind: 'Opticians', features: [T, B], words: 'glasses spectacles eye lens' },
   lamha: { group: 'style', kind: 'Watch shop', features: [T, B], words: 'watches timepiece' },
   muskaan: { group: 'health', kind: 'Dental clinic', features: [T, B, W, H_], words: 'dentist teeth doctor' },
+  gati: { group: 'health', kind: 'Physiotherapy clinic', features: [T, B, W, H_], words: 'physio rehab exercise knee shoulder back joint recovery therapist' },
   rahat: { group: 'health', kind: 'Bone, joint and back clinic', features: [T, B, W, H_], words: 'orthopedic physiotherapy doctor spine' },
   wheeloride: { group: 'travel', kind: 'Vehicle rental', features: [T, D, W], words: 'car bike rent hire admin' },
   'arogya-medico': {

@@ -1234,6 +1234,57 @@ Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein 
 
 बस यही शुरुआत है। इस पेज पर जो फ़ीचर चाहिए उन्हें टिक कीजिए, हमें व्हाट्सएप पर भेज दीजिए, और हम आपकी वेबसाइट बनाते हैं।
 
+## Physiotherapy clinic
+
+Demo: `gati`.
+
+Hosted links:
+
+- Start page (the page this video sits on, every feature listed): https://aman-0402.github.io/freelancer/work/gati/start/
+- Live demo site (show it while part 2 is read): https://aman-0402.github.io/Gati/
+
+### English, about 49 seconds, 107 words
+
+**Part 1, why a website matters (about 18 seconds)**
+
+People with a sore knee, back or shoulder search online for a physiotherapist who shows how they work and what to expect. A website that explains your care clearly brings them to you, and they arrive ready to start.
+
+**Part 2, what we build (about 20 seconds)**
+
+To start, we create this for your clinic: your care explained simply, therapist profiles with their registration, and a session request on WhatsApp. Later we add a joint angle tool, home exercises as moving figures, a printable exercise sheet, English and Hindi, and progress cards.
+
+**Closing (about 10 seconds)**
+
+That is how we start. Tick what you need on this page, send it to me on WhatsApp, and let us build yours.
+
+### Hinglish, about 57 seconds, 126 words
+
+**Part 1, why a website matters (about 22 seconds)**
+
+Ghutne, kamar ya kandhe ke dard wale log online search karte hain aise physiotherapist ko jo bataye ki woh kaise kaam karte hain aur kya hoga. Jo website aapki care saaf samjhati hai, woh unhe aapke paas laati hai, aur woh shuru karne ke liye tayyar hokar aate hain.
+
+**Part 2, what we build (about 24 seconds)**
+
+Shuru mein, hum aapke clinic ke liye ye banayenge: aasaan bhasha mein aapki care, therapist ke profile unke registration ke saath, aur WhatsApp par session request. Baad mein hum joint angle tool, ghar ki exercises chalti hui figure mein, print hone wali exercise sheet, English aur Hindi, aur progress card jod sakte hain.
+
+**Closing (about 11 seconds)**
+
+Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein WhatsApp par bhej dijiye, aur hum aapki website banate hain.
+
+### Hindi, about 58 seconds, 128 words
+
+**Part 1, why a website matters (about 22 seconds)**
+
+घुटने, कमर या कंधे के दर्द वाले लोग ऑनलाइन ऐसे फ़िज़ियोथेरेपिस्ट को खोजते हैं जो बताए कि वह कैसे काम करता है और क्या होगा। जो वेबसाइट आपकी देखभाल साफ़ समझाती है, वह उन्हें आपके पास लाती है, और वे शुरू करने के लिए तैयार होकर आते हैं।
+
+**Part 2, what we build (about 25 seconds)**
+
+शुरुआत में, हम आपके क्लिनिक के लिए यह बनाएँगे: आसान भाषा में आपकी देखभाल, थेरेपिस्ट की प्रोफ़ाइल उनके पंजीकरण के साथ, और व्हाट्सएप पर सेशन का अनुरोध। बाद में हम जोड़ का कोण नापने वाला टूल, घर की कसरत चलती आकृतियों में, प्रिंट होने वाली कसरत शीट, अंग्रेज़ी व हिंदी, और प्रोग्रेस कार्ड जोड़ सकते हैं।
+
+**Closing (about 11 seconds)**
+
+बस यही शुरुआत है। इस पेज पर जो फ़ीचर चाहिए उन्हें टिक कीजिए, हमें व्हाट्सएप पर भेज दीजिए, और हम आपकी वेबसाइट बनाते हैं।
+
 ## Bone, joint and back clinic
 
 Demo: `rahat`.

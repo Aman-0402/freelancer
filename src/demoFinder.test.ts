@@ -42,7 +42,7 @@ describe('demo finder', () => {
     const health = findDemos(items, { ...all, group: 'health' })
     expect(health.every((i) => i.meta.group === 'health')).toBe(true)
     const both = findDemos(items, { text: '', group: 'health', features: ['threeD', 'hindi'] }).map((i) => i.project.slug)
-    expect(both).toEqual(expect.arrayContaining(['muskaan', 'rahat', 'careuhere']))
+    expect(both).toEqual(expect.arrayContaining(['muskaan', 'rahat', 'gati', 'careuhere']))
     expect(both).not.toContain('nikhaar')
   })
 
