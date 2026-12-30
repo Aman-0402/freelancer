@@ -5257,21 +5257,6 @@ html.intro-pending body::before {
 .crowd-intro.is-ready canvas {
   transform: none;
 }
-.crowd-intro-credit {
-  position: absolute;
-  z-index: 1;
-  right: 0.6rem;
-  bottom: 0.4rem;
-  padding: 0.15rem 0.5rem;
-  border-radius: 6px;
-  background: #fffd;
-  font-size: 0.7rem;
-  color: #4a4468;
-}
-.crowd-intro-credit a {
-  color: inherit;
-  text-decoration: underline;
-}
 @media (max-width: 759px) {
   .crowd-intro-copy {
     margin-top: 11vh;

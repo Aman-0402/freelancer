@@ -61,7 +61,7 @@ Every page except Home is `React.lazy` in `App.tsx`. Once the first page loads, 
 - `PlaneScene`: the contact page's 3D paper plane.
 
 **`src/components/`**
-- `CrowdIntro`: white welcome screen on Home with a walking crowd (`intro/walk.ts`, `public/images/intro/peeps.png`, text in `content/intro.ts`). `public/intro.js` decides before first paint; shown on every load of Home (not on in-app navigation back to it); skipped with reduced motion. The Skiper UI credit must stay.
+- `CrowdIntro`: white welcome screen on Home with a walking crowd (`intro/walk.ts`, `public/images/intro/peeps.png`, text in `content/intro.ts`). `public/intro.js` decides before first paint; shown on every load of Home (not on in-app navigation back to it); skipped with reduced motion. The credit line is not on the welcome screen any more (owner's choice, 2026-12-30). Skiper UI's free licence asks for attribution, so a small "Welcome animation: Skiper UI" link stays in the footer; the Open Peeps art is CC0 and needs no credit. Do not remove the footer link unless the Skiper UI Pro licence is bought.
 - `SplitTitle`: a letter-split gradient `h1` with a sheen. Visible at once; letters bounce on hover.
 - `WorkCard` and `ProjectThumb` (in `ProjectCard.tsx`): show a small poster (`public/images/work/posters/<slug>.webp`). On a hover-capable screen the full-page capture loads on first hover, then scrolls.
 - `Journey`: the experience section. A sticky left panel shows the current role (counter, period, org, clickable rail); role cards on the right light up in their own colours when centred.

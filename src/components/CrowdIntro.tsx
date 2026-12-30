@@ -187,13 +187,6 @@ export function CrowdIntro() {
         </button>
       </div>
       <canvas ref={canvas} aria-hidden />
-      <p className="crowd-intro-credit">
-        Crowd animation:{' '}
-        <a href="https://skiper-ui.com" target="_blank" rel="noopener noreferrer">
-          Skiper UI
-        </a>{' '}
-        · Art: Open Peeps
-      </p>
     </dialog>
   )
 }

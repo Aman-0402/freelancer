@@ -82,7 +82,10 @@ export function Footer() {
           <a href={PROFILE.links.github} target="_blank" rel="noopener noreferrer" className="footer-handle">
             @Aman-0402
           </a>{' '}
-          · Freelance developer & AI trainer
+          · Freelance developer & AI trainer · Welcome animation:{' '}
+          <a href="https://skiper-ui.com" target="_blank" rel="noopener noreferrer" className="footer-handle">
+            Skiper UI
+          </a>
         </span>
         <button type="button" className="footer-top" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
           Back to top ↑

@@ -121,19 +121,16 @@ export function DemoFinder({ projects }: { projects: Project[] }) {
               </p>
             )}
             <div className="df-actions">
-              {meta.variants ? (
-                meta.variants.map((v) => (
-                  <a key={v.label} className="btn btn-ghost btn-sm" href={v.url} target="_blank" rel="noopener noreferrer">
-                    Open {v.label}
-                    <span className="sr-only"> plan, {project.title}</span>
-                  </a>
-                ))
-              ) : (
-                <a className="btn btn-primary btn-sm" href={project.live} target="_blank" rel="noopener noreferrer">
-                  Open live site
-                  <span className="sr-only">, {project.title}</span>
+              <a className="btn btn-primary btn-sm" href={project.live} target="_blank" rel="noopener noreferrer">
+                Open live site
+                <span className="sr-only">, {project.title}</span>
+              </a>
+              {meta.variants?.map((v) => (
+                <a key={v.label} className="btn btn-ghost btn-sm" href={v.url} target="_blank" rel="noopener noreferrer">
+                  Open {v.label}
+                  <span className="sr-only"> plan, {project.title}</span>
                 </a>
-              )}
+              ))}
               <Link href={`/work/${project.slug}`} className="df-more">
                 Case study
                 <span className="sr-only">, {project.title}</span>
