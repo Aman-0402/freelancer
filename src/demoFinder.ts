@@ -108,10 +108,10 @@ export const FINDER: Record<string, FinderMeta> = {
     features: [T, D, S, W],
     words: 'pharmacy medicine drug store chemist stock',
     variants: [
-      { label: 'Starter', url: 'https://aman-0402.github.io/ArogyaMedico/starter/' },
-      { label: 'Basic', url: 'https://aman-0402.github.io/ArogyaMedico/basic/' },
-      { label: 'Business', url: 'https://aman-0402.github.io/ArogyaMedico/business/' },
-      { label: 'Premium', url: 'https://aman-0402.github.io/ArogyaMedico/premium/' },
+      { label: 'Starter', url: 'https://aman-0402.github.io/ArogyaMedico-Starter/' },
+      { label: 'Basic', url: 'https://aman-0402.github.io/ArogyaMedico-Basic/' },
+      { label: 'Business', url: 'https://aman-0402.github.io/ArogyaMedico-Business/' },
+      { label: 'Premium', url: 'https://aman-0402.github.io/ArogyaMedico-Premium/' },
     ],
   },
 }

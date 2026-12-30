@@ -55,6 +55,13 @@ describe('demo finder', () => {
 
   it('gives each variant a live address', () => {
     for (const { meta } of items)
-      for (const v of meta.variants ?? []) expect(v.url).toMatch(/^https:\/\/aman-0402\.github\.io\/[A-Za-z]+\//)
+      for (const v of meta.variants ?? []) expect(v.url).toMatch(/^https:\/\/aman-0402\.github\.io\/[A-Za-z-]+\//)
+  })
+
+  it('opens each Arogya Medico plan on its own site', () => {
+    const arogya = items.find((i) => i.project.slug === 'arogya-medico')!
+    expect(arogya.meta.variants?.map((v) => v.url)).toEqual(
+      ['Starter', 'Basic', 'Business', 'Premium'].map((n) => `https://aman-0402.github.io/ArogyaMedico-${n}/`),
+    )
   })
 })
