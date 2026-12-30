@@ -658,13 +658,16 @@ export const NEEDS: Record<string, DemoNeeds> = {
   'arogya-medico': {
     plan: 'Premium',
     frontend: [
-      ['Starter', 'One page with your licence, pharmacist, address and weekly stock list'],
+      ['Starter', 'Five pages: home, medicines, licence and pharmacist, visit and order, counter notice'],
       ['Starter', 'Every detail the Uttar Pradesh drug regulator asks a pharmacy to show on its website'],
       ['Basic', 'Search and filter your medicine list by name, kind and prescription'],
       ['Basic', 'Medicines marked Prescription needed, with a note to send the prescription'],
+      ['Basic', 'Twelve pages: an order list on WhatsApp, prescription, delivery, refill calculator, tips and questions'],
       ['Business', 'A stock board that shows what is in stock, running low or out'],
       ['Business', 'The weekly stock update date shown on the site'],
+      ['Business', 'Nineteen pages: care pages by condition, a refill club, privacy and returns'],
       ['Premium', 'Three branches, each with its own licence, pharmacist and hours'],
+      ['Premium', 'Customer sign-in and order tracking'],
       ['Premium', 'A price list with what the shop pays, what the customer pays and the printed price'],
       ['Premium', 'A generic alternative finder: other brands of the same medicine, cheapest first'],
       ['Premium', 'Light 3D on the home page'],
@@ -680,6 +683,8 @@ export const NEEDS: Record<string, DemoNeeds> = {
       ['Business', 'Update stock, prices and expiry yourself every week'],
       ['Business', 'An expiry watch for medicines that expire within 90 days'],
       ['Business', 'See each order and mark it confirmed or delivered'],
+      ['Business', "Today's numbers in charts, and a preview of the dashboard on a phone"],
+      ['Premium', 'A group dashboard for every branch: sales, stock moves between branches and monthly reports'],
     ],
     integrations: [
       ...STD_INTEGRATIONS,

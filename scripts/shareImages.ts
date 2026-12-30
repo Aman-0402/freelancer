@@ -31,31 +31,39 @@ const LOOK: Record<string, { a: string; b: string; icon: string }> = {
   Premium: { a: '#b45309', b: '#f59e0b', icon: '👑' },
 }
 
+/** The page line on the all-plans image: short, because the price sits beside it. */
+const ROW_PAGES: Record<string, [string, string]> = {
+  Starter: ['5 pages', '5 पेज'],
+  Basic: ['10 to 12 pages', '10 से 12 पेज'],
+  Business: ['15+ pages and a dashboard', '15+ पेज और डैशबोर्ड'],
+  Premium: ['Custom pages, 3D and more', 'कस्टम पेज, 3D और बहुत कुछ'],
+}
+
 /** The five things worth knowing about a plan, English and Hindi. */
 const HIGHLIGHTS: Record<string, [string, string][]> = {
   Starter: [
-    ['Up to 3 pages: Home, About, Contact', '3 पेज तक: होम, अबाउट, संपर्क'],
+    ['5 pages: Home, About, Services, Gallery, Contact', '5 पेज: होम, अबाउट, सर्विसेज़, गैलरी, संपर्क'],
     ['Photo gallery (10 photos)', 'फ़ोटो गैलरी (10 फ़ोटो)'],
     ['WhatsApp, call and email buttons', 'WhatsApp, कॉल और ईमेल बटन'],
     ['Google Map and opening hours', 'Google Map और खुलने का समय'],
     ['Free hosting', 'फ्री होस्टिंग'],
   ],
   Basic: [
-    ['Up to 6 pages with price list and FAQ', '6 पेज तक, प्राइस लिस्ट और FAQ के साथ'],
+    ['10 to 12 pages with price list, FAQ and reviews', '10 से 12 पेज, प्राइस लिस्ट, FAQ और रिव्यू के साथ'],
     ['Photo gallery (30 photos)', 'फ़ोटो गैलरी (30 फ़ोटो)'],
     ['Enquiry form that comes to WhatsApp', 'पूछताछ फ़ॉर्म सीधे WhatsApp पर'],
     ['Basic SEO to be found on Google', 'Google पर मिलने के लिए बेसिक SEO'],
     ['First year hosting, your own domain connected', 'पहले साल की होस्टिंग, अपना डोमेन जुड़ा'],
   ],
   Business: [
-    ['Up to 10 pages: menu, courses, booking', '10 पेज तक: मेन्यू, कोर्स, बुकिंग'],
-    ['Admin dashboard: edit content, see every enquiry', 'एडमिन डैशबोर्ड: कंटेंट बदलें, हर पूछताछ देखें'],
+    ['15 or more pages: menu, courses, booking', '15 या ज़्यादा पेज: मेन्यू, कोर्स, बुकिंग'],
+    ['Working dashboard with charts and a phone view', 'चार्ट और फ़ोन व्यू वाला वर्किंग डैशबोर्ड'],
     ['Bookings and enquiries are saved', 'बुकिंग और पूछताछ सेव रहती हैं'],
     ['Light 3D logo or scene on the home page', 'होम पेज पर हल्का 3D लोगो या सीन'],
     ['Full SEO for Google', 'Google के लिए पूरा SEO'],
   ],
   Premium: [
-    ['Up to 20 pages, custom design for your brand', '20 पेज तक, आपके ब्रांड का खास डिज़ाइन'],
+    ['As many pages as you need, custom design', 'जितने पेज चाहिए, आपके ब्रांड का खास डिज़ाइन'],
     ['Premium 3D and custom features', 'प्रीमियम 3D और खास फ़ीचर'],
     ['Bigger admin with charts and reports', 'चार्ट और रिपोर्ट वाला बड़ा एडमिन'],
     ['Product catalogue with cart, order on WhatsApp', 'कार्ट के साथ प्रोडक्ट कैटलॉग, ऑर्डर WhatsApp पर'],
@@ -129,7 +137,7 @@ ${top()}
 <div class="title">Website plans</div><div class="titlehi hi">वेबसाइट प्लान</div>
 <div class="rows">${PACKAGES.map((p) => {
     const l = LOOK[p.name]
-    return `<div class="r" style="background: linear-gradient(120deg, ${l.a}, ${l.b})"><div><div class="n">${l.icon} ${p.name}</div><div class="d">Up to ${p.pages} pages · ${p.days} days<br><span class="hi">${p.pages} पेज तक · ${p.days} दिन में तैयार</span></div></div><div class="p">${priceLabel(p)}</div></div>`
+    return `<div class="r" style="background: linear-gradient(120deg, ${l.a}, ${l.b})"><div><div class="n">${l.icon} ${p.name}</div><div class="d">${ROW_PAGES[p.name][0]} · ${p.days} days<br><span class="hi">${ROW_PAGES[p.name][1]} · ${p.days} दिन में तैयार</span></div></div><div class="p">${priceLabel(p)}</div></div>`
   }).join('')}</div>
 <div class="note">Hosting included · free support · price is negotiable<br><span class="hi">होस्टिंग शामिल · मुफ़्त सपोर्ट · दाम पर बात हो सकती है</span></div>
 ${footer()}</body></html>`

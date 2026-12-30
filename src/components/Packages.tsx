@@ -44,7 +44,7 @@ export function Packages() {
             <p className="plan-price">{priceLabel(p)}</p>
             <p className="plan-for">{p.for}</p>
             <p className="plan-pages">
-              <strong>Up to {p.pages} pages</strong>
+              <strong>{p.pagesLabel}</strong>
               <span>{p.pageList}</span>
             </p>
             <ul>

@@ -107,6 +107,7 @@ export interface PlanView {
   price: string
   for: string
   pages: number
+  pagesLabel: string
   pageList: string
   days: number
   revisions: number
@@ -132,6 +133,7 @@ export function planViews(slug: string): PlanView[] {
       price: priceLabel(pkg),
       for: pkg.for,
       pages: pkg.pages,
+      pagesLabel: pkg.pagesLabel,
       pageList: pkg.pageList,
       days: pkg.days,
       revisions: pkg.revisions,

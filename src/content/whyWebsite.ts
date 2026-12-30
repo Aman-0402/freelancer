@@ -428,7 +428,7 @@ export const FEATURE_HELP: Record<string, string> = {
   'Patient records and treatment follow-ups': 'No follow-up is forgotten, and patients feel cared for.',
 
   // Medical store
-  'One page with your licence, pharmacist, address and weekly stock list': 'A customer sees you are licensed and who the pharmacist is, before they trust you with a medicine.',
+  'Five pages: home, medicines, licence and pharmacist, visit and order, counter notice': 'A customer sees you are licensed and who the pharmacist is, before they trust you with a medicine.',
   'Every detail the Uttar Pradesh drug regulator asks a pharmacy to show on its website': 'You meet the state rule and show you have nothing to hide.',
   'Search and filter your medicine list by name, kind and prescription': 'Customers find their medicine in seconds, so fewer calls ask what is in stock.',
   'Medicines marked Prescription needed, with a note to send the prescription': 'Customers know a prescription is needed before they order, and you stay within the rules.',

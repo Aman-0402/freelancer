@@ -25,8 +25,14 @@ export interface Package {
   /** Shown as "35,000+": the price depends on what is built. */
   orMore?: boolean
   for: string
-  /** Most pages in the plan. */
+  /** Fewest pages in the plan (Premium has no top limit), used to keep the plans in order. */
   pages: number
+  /** How the page count is said to a client, in English and in Hindi. */
+  pagesLabel: string
+  pagesLabelHi: string
+  /** The same, short enough for a table cell. */
+  pagesShort: string
+  pagesShortHi: string
   /** The kind of pages those are. */
   pageList: string
   features: string[]
@@ -44,8 +50,12 @@ export const PACKAGES: Package[] = [
     name: 'Starter',
     price: 5000,
     for: 'A shop or freelancer who needs to be found online.',
-    pages: 3,
-    pageList: 'Home, About, Contact',
+    pages: 5,
+    pagesLabel: '5 pages',
+    pagesLabelHi: '5 पेज',
+    pagesShort: '5',
+    pagesShortHi: '5',
+    pageList: 'Home, About, Services or Products, Gallery, Contact',
     features: [
       'Hero banner with your offer',
       'Services or products section',
@@ -64,8 +74,12 @@ export const PACKAGES: Package[] = [
     name: 'Basic',
     price: 12000,
     for: 'A small business with a few things to show.',
-    pages: 6,
-    pageList: 'Home, About, Services, Gallery, FAQ, Contact',
+    pages: 10,
+    pagesLabel: '10 to 12 pages',
+    pagesLabelHi: '10 से 12 पेज',
+    pagesShort: '10 to 12',
+    pagesShortHi: '10 से 12',
+    pageList: 'Starter pages plus a page for each main service, Team, Price list, FAQ, Reviews, Offers',
     features: [
       'Everything in Starter',
       'Hosting included for the first year',
@@ -77,7 +91,7 @@ export const PACKAGES: Package[] = [
       'Scroll animations',
       'Basic SEO for Google search',
     ],
-    days: 6,
+    days: 8,
     revisions: 2,
     supportMonths: 2,
   },
@@ -85,12 +99,16 @@ export const PACKAGES: Package[] = [
     name: 'Business',
     price: 22000,
     for: 'Clinics, coaching centres, restaurants and hotels.',
-    pages: 10,
-    pageList: 'Basic pages plus Team, Menu or Courses, Booking, Offers',
+    pages: 15,
+    pagesLabel: '15 or more pages and a working dashboard',
+    pagesLabelHi: '15 या ज़्यादा पेज और वर्किंग डैशबोर्ड',
+    pagesShort: '15 or more',
+    pagesShortHi: '15 या ज़्यादा',
+    pageList: 'Basic pages plus Booking or ordering, Menu, Courses or Catalogue, Blog, Careers, Policies and more, with a working dashboard',
     features: [
       'Everything in Basic',
       'Backend and database: enquiries, bookings and content are saved, not just sent',
-      'Admin dashboard: log in, edit your content and see every enquiry and booking',
+      'A working dashboard: log in, see today\'s numbers in charts, edit your content, see every enquiry and booking, and open it on your phone',
       'Light 3D: a 3D logo, product or scene on the home page',
       'Menu, services or batch listings with filters',
       'Booking or order request sent on WhatsApp',
@@ -100,7 +118,7 @@ export const PACKAGES: Package[] = [
       'Full SEO: page titles, sitemap, business details for Google',
       'Visitor statistics setup',
     ],
-    days: 14,
+    days: 16,
     revisions: 3,
     supportMonths: 2,
     best: true,
@@ -110,8 +128,12 @@ export const PACKAGES: Package[] = [
     price: 35000,
     orMore: true,
     for: 'A brand that wants to stand out, or a business that needs its own system.',
-    pages: 20,
-    pageList: 'Business pages plus Blog, product or project pages, Careers',
+    pages: 25,
+    pagesLabel: 'As many pages as you need, with custom features and 3D',
+    pagesLabelHi: 'जितने पेज चाहिए, कस्टम फ़ीचर और 3D के साथ',
+    pagesShort: 'As needed',
+    pagesShortHi: 'ज़रूरत के हिसाब से',
+    pageList: 'Business pages plus whatever the business needs: branches, products, customer accounts, blog',
     features: [
       'Everything in Business',
       'Premium 3D: product viewers, scroll-driven 3D scenes and animated models',
@@ -128,7 +150,7 @@ export const PACKAGES: Package[] = [
       'Priority replies: I answer the same day on WhatsApp',
       'A free logo tidy-up and a set of social media banners',
     ],
-    days: 25,
+    days: 30,
     revisions: 5,
     supportMonths: 6,
   },

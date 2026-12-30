@@ -33,6 +33,17 @@ describe('website packages', () => {
     expect(pages).toEqual([...pages].sort((a, b) => a - b))
   })
 
+  it('says the page counts the owner asked for: 5, 10 to 12, 15 or more with a dashboard, and as many as needed', () => {
+    expect(PACKAGES.map((p) => p.pagesLabel)).toEqual([
+      '5 pages',
+      '10 to 12 pages',
+      '15 or more pages and a working dashboard',
+      'As many pages as you need, with custom features and 3D',
+    ])
+    expect(PACKAGES.map((p) => p.pagesLabelHi.length > 0 && p.pagesShortHi.length > 0)).toEqual([true, true, true, true])
+    expect(PACKAGES.map((p) => p.days)).toEqual([4, 8, 16, 30])
+  })
+
   it('includes a year of hosting from 12k, with the domain paid by the client', () => {
     expect(has('Starter', /hosting included/i)).toBe(false)
     expect(has('Basic', /hosting included for the first year/i)).toBe(true)
@@ -47,7 +58,7 @@ describe('website packages', () => {
   it('starts the backend and admin dashboard at 22k', () => {
     for (const name of ['Starter', 'Basic']) expect(has(name, /backend|dashboard/i)).toBe(false)
     expect(has('Business', /backend and database/i)).toBe(true)
-    expect(has('Business', /admin dashboard/i)).toBe(true)
+    expect(has('Business', /working dashboard/i)).toBe(true)
     expect(has('Premium', /bigger admin dashboard/i)).toBe(true)
   })
 

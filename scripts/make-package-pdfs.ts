@@ -172,7 +172,7 @@ function combined(slug: string): string {
     return `<section class="plan"><h2 class="big">${tier} plan: ${priceLabel(pk)}</h2>
 <p class="sub">${esc(pk.for)}</p>
 <table class="facts">
-<tr><th>Pages</th><td>Up to ${pk.pages}: ${esc(pk.pageList)}</td></tr>
+<tr><th>Pages</th><td>${esc(pk.pagesLabel)}: ${esc(pk.pageList)}</td></tr>
 <tr><th>Time to build</th><td>About ${pk.days} days, once I have your photos, text and prices</td></tr>
 <tr><th>Rounds of changes</th><td>${pk.revisions} while I build</td></tr>
 <tr><th>Free support after delivery</th><td>${pk.supportMonths} months: bug fixes and small corrections</td></tr>
@@ -234,7 +234,7 @@ function general(): string {
   const fact = (label: string, f: (p: (typeof PACKAGES)[number]) => string) =>
     `<tr><td>${label}</td>${PACKAGES.map((p) => `<td>${f(p)}</td>`).join('')}</tr>`
   const compare = `<table class="facts cmp">${head}
-${fact('Pages', (p) => `Up to ${p.pages}`)}
+${fact('Pages', (p) => esc(p.pagesShort))}
 ${fact('Time to build', (p) => `About ${p.days} days`)}
 ${fact('Rounds of changes while I build', (p) => String(p.revisions))}
 ${fact('Free support after delivery', (p) => `${p.supportMonths} months`)}
@@ -243,7 +243,7 @@ ${fact('Hosting', (p) => (p.name === 'Starter' ? 'Free hosting' : 'Included for 
     (p) => `<section class="plan"><h2 class="big">${p.name} plan: ${priceLabel(p)}</h2>
 <p class="sub">${esc(p.for)}</p>
 <table class="facts">
-<tr><th>Pages</th><td>Up to ${p.pages}: ${esc(p.pageList)}</td></tr>
+<tr><th>Pages</th><td>${esc(p.pagesLabel)}: ${esc(p.pageList)}</td></tr>
 <tr><th>Time to build</th><td>About ${p.days} days, once I have your photos, text and prices</td></tr>
 <tr><th>Rounds of changes</th><td>${p.revisions} while I build</td></tr>
 <tr><th>Free support after delivery</th><td>${p.supportMonths} months: bug fixes and small corrections</td></tr>
@@ -318,7 +318,7 @@ const HI_FEATURES: Record<string, string[]> = {
   Business: [
     'Basic की सारी चीज़ें',
     'बैकएंड और डेटाबेस: पूछताछ, बुकिंग और कंटेंट सेव रहते हैं',
-    'एडमिन डैशबोर्ड: लॉगिन करें, कंटेंट बदलें, हर पूछताछ और बुकिंग देखें',
+    'वर्किंग डैशबोर्ड: लॉगिन करें, आज के आंकड़े चार्ट में देखें, कंटेंट बदलें, हर पूछताछ और बुकिंग देखें, और फ़ोन पर भी खोलें',
     'हल्का 3D: होम पेज पर 3D लोगो, प्रोडक्ट या सीन',
     'मेन्यू, सेवाओं या बैच की लिस्ट, फ़िल्टर के साथ',
     'बुकिंग या ऑर्डर की रिक्वेस्ट WhatsApp पर',
@@ -363,8 +363,8 @@ const HEADLINE: Record<string, { en: string; hi: string; good: string; goodHi: s
   Business: {
     en: 'Run your business online',
     hi: 'अपना बिज़नेस ऑनलाइन चलाएं',
-    good: 'For a growing business that needs a detailed site with bookings and an admin dashboard.',
-    goodHi: 'बढ़ते बिज़नेस के लिए, जिसे बुकिंग और एडमिन डैशबोर्ड वाली पूरी वेबसाइट चाहिए।',
+    good: 'For a growing business that needs a detailed site with bookings and a working dashboard.',
+    goodHi: 'बढ़ते बिज़नेस के लिए, जिसे बुकिंग और वर्किंग डैशबोर्ड वाली पूरी वेबसाइट चाहिए।',
   },
   Premium: {
     en: 'Stand out. Own your brand.',
@@ -428,7 +428,7 @@ ${watermark}${brandBar}
 <p class="good">${esc(h.good)}<br>${esc(h.goodHi)}</p>
 <div class="tagbox"><div class="amt">${priceLabel(p)}</div><div class="once"><b>One-time price · एक बार का खर्च</b><br>Ready in about ${p.days} days · लगभग ${p.days} दिन में तैयार<br>Price is negotiable · दाम पर बात हो सकती है</div></div>
 <div class="cells">
-${cell(`Up to ${p.pages}`, 'pages', 'पेज तक')}${cell(`${p.days} days`, 'to build', 'में तैयार')}${cell(String(p.revisions), 'rounds of changes', 'बार बदलाव')}${cell(`${p.supportMonths} months`, 'free support after delivery', 'मुफ़्त सपोर्ट डिलीवरी के बाद')}
+${cell(p.pagesShort, 'pages', p.pagesShortHi + ' पेज')}${cell(`${p.days} days`, 'to build', 'में तैयार')}${cell(String(p.revisions), 'rounds of changes', 'बार बदलाव')}${cell(`${p.supportMonths} months`, 'free support after delivery', 'मुफ़्त सपोर्ट डिलीवरी के बाद')}
 </div>
 <h2 class="s">What is included <i>इसमें क्या-क्या मिलेगा</i></h2>
 <ul class="fl">${p.features.map((f, i) => `<li>${esc(f)}<em>${esc(hi[i] ?? '')}</em></li>`).join('')}

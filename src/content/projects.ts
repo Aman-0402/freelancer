@@ -626,13 +626,13 @@ export const PROJECTS: Project[] = [
     title: 'Arogya Medico',
     tag: 'Medical store website · Demo',
     blurb:
-      'Demo website for a chemist in Uttar Pradesh, built four ways, one look for each price plan: a one-page notice sheet, a friendly shop site with a searchable medicine list, a working stock and orders dashboard, and a three-branch site with a price table and a 3D hero. Every plan shows what the state drug regulator asks a pharmacy to put on its website.',
+      'Demo website for a chemist in Uttar Pradesh, built four ways, one look for each price plan: a five-page site with the licence and a counter notice, a twelve-page shop site with a searchable medicine list, a nineteen-page site with a working dashboard (charts, stock, orders, expiry and a phone view), and a three-branch site with a group dashboard, a price table and 3D. Every plan shows what the state drug regulator asks a pharmacy to put on its website.',
     live: 'https://aman-0402.github.io/ArogyaMedico/',
     github: 'https://github.com/Aman-0402/ArogyaMedico',
     stack: ['React', 'TypeScript', 'Three.js', 'Vite', 'GitHub Pages'],
     highlights: [
       'The Uttar Pradesh pharmacy website rule built in: drug licence, licence holder, premises, the pharmacist with registration number and picture, a weekly stock list with its date, and a counter QR code that prints.',
-      'Four looks for four plans, side by side: a notice sheet, a friendly shop site with search, a working dashboard for stock, orders, expiry and the supplier record, and a three-branch site with a price table and 3D capsules.',
+      'Four looks for four plans, side by side: 5, 12, 19 and 23 pages. The Business and Premium looks come with a working dashboard on made-up data, with charts, a phone preview and a how-it-works guide, so a shop owner can see what they would run.',
       'Orders and prescription photos go on WhatsApp. Prescription medicines are marked, controlled drugs are never listed, and there is no online payment.',
       'A generic alternative finder lists other brands of the same medicine, cheapest first. A fictional shop: made-up brands and prices, no photos of people, no invented reviews.',
     ],

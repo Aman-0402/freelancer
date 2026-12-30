@@ -256,7 +256,7 @@ function StartPage({ slug }: { slug: string }) {
               <p className="start-plan-price">{v.price}</p>
               <p className="start-plan-for">{v.for}</p>
               <p className="start-plan-facts">
-                Up to {v.pages} pages · about {v.days} days · {v.revisions} rounds of changes · {v.supportMonths} months free support
+                {v.pagesLabel} · about {v.days} days · {v.revisions} rounds of changes · {v.supportMonths} months free support
               </p>
               <p className="start-plan-demo">
                 In a site like {project.title}: <strong>{v.total} features</strong>
