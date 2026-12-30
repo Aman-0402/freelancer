@@ -679,6 +679,25 @@ export const PROJECTS: Project[] = [
     preview: { desktop: asset('/images/work/rahat-desktop.webp') },
   },
   {
+    slug: 'jeevan-jyoti',
+    title: 'Jeevan Jyoti',
+    tag: 'Hospital website · Demo',
+    blurb:
+      'Demo website for a hospital: a floor-plan finder that draws the coloured line from the door to any of the rooms, with the turns, the lift and the doors counted, twenty departments with sample doctors, a 3D building whose floors pull apart, room rates with a stay cost estimator, and a visit request on WhatsApp, in English and Hindi.',
+    live: 'https://aman-0402.github.io/JeevanJyoti/',
+    github: 'https://github.com/Aman-0402/JeevanJyoti',
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Three.js', 'Vite', 'GitHub Pages'],
+    highlights: [
+      'A way finder on the home page: pick any room on five floors and a coloured line is drawn on the plan, with the steps in words ("take the lift to Floor 1, turn left, it is the third door on your right").',
+      'Twenty departments and fourteen sample doctors with search and colour filters, what each treats and when it sits. Floors, rooms and lines come from one plan, so the finder, the list and the 3D building always agree.',
+      'A 3D building to turn, with a slider that pulls the floors apart and lights the room you picked. Room rates, six package prices and a stay estimator that shows the total and the advance to pay.',
+      'English and Hindi, patient rights, a registration section for Uttar Pradesh and a drawn opening where six coloured lines meet at a flame. A fictional hospital: no photos, no accreditation claims, no invented reviews.',
+    ],
+    accent: ['#e8590c', '#15191e'],
+    embed: true,
+    preview: { desktop: asset('/images/work/jeevan-jyoti-desktop.webp') },
+  },
+  {
     slug: 'wheeloride',
     title: 'WheeloRide',
     tag: 'Vehicle rental website · Demo',

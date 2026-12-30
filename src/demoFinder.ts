@@ -101,6 +101,12 @@ export const FINDER: Record<string, FinderMeta> = {
   lamha: { group: 'style', kind: 'Watch shop', features: [T, B], words: 'watches timepiece' },
   muskaan: { group: 'health', kind: 'Dental clinic', features: [T, B, W, H_], words: 'dentist teeth doctor' },
   gati: { group: 'health', kind: 'Physiotherapy clinic', features: [T, B, W, H_], words: 'physio rehab exercise knee shoulder back joint recovery therapist' },
+  'jeevan-jyoti': {
+    group: 'health',
+    kind: 'Hospital',
+    features: [T, B, W, H_],
+    words: 'hospital nursing home emergency doctor ward icu room department lift',
+  },
   rahat: { group: 'health', kind: 'Bone, joint and back clinic', features: [T, B, W, H_], words: 'orthopedic physiotherapy doctor spine' },
   wheeloride: { group: 'travel', kind: 'Vehicle rental', features: [T, D, W], words: 'car bike rent hire admin' },
   'arogya-medico': {

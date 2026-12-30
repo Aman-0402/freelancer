@@ -731,6 +731,41 @@ export const NEEDS: Record<string, DemoNeeds> = {
     ],
     costs: ['Message charges for reminders, if you add them'],
   },
+  'jeevan-jyoti': {
+    plan: 'Premium',
+    frontend: [
+      ['Starter', 'Pages for your departments, doctors and contact'],
+      ['Basic', 'Department list with what each treats, its timings and its doctors'],
+      ['Basic', 'Room rates and package prices shown clearly'],
+      ['Basic', 'Visiting hours, what to bring and a first-visit guide'],
+      ['Business', 'A floor-plan finder: pick any room and follow the coloured line to it, with the turns and doors counted'],
+      ['Business', 'A stay cost estimator: room, days and procedure, with the total and the advance'],
+      ['Business', 'Search doctors and departments, with filters by kind of care'],
+      ['Business', 'Light 3D: a building that turns on the page'],
+      ['Premium', 'A 3D building with the floors you can pull apart, drawn from the same floor plan'],
+      ['Premium', 'Registration numbers, rate list and patient rights shown openly'],
+      ['Premium', 'English and Hindi'],
+    ],
+    backend: [
+      ...STD_BACKEND,
+      ['Business', 'Visit requests saved by department, doctor, day and session'],
+      ['Premium', 'Doctor timetables and leave days kept up to date from one place'],
+      ['Premium', 'Patient records, reports and bills kept in one place, for the patient to open'],
+    ],
+    admin: [...STD_ADMIN, ['Business', 'Each doctor sees their own appointments'], ['Premium', 'Change doctor timings, room rates and package prices from the dashboard']],
+    integrations: [
+      ...STD_INTEGRATIONS,
+      ['Business', 'Visit requests and questions sent on WhatsApp'],
+      ['Premium', 'Appointment reminders by WhatsApp or SMS', true],
+    ],
+    provide: [
+      'Doctor names, degrees, council registration numbers and photos',
+      'Departments, timings, room types and the rates you want shown',
+      'Your hospital registration number, address, emergency and ambulance numbers',
+      'A floor sketch or room list for each floor, so the finder matches your building',
+    ],
+    costs: ['Message charges for reminders, if you add them'],
+  },
   rahat: {
     plan: 'Premium',
     frontend: [
@@ -871,6 +906,10 @@ export const QR_EXTRAS: Record<string, Item[]> = {
   gati: [
     ['Business', 'QR on the appointment slip with the booking details'],
     ['Premium', 'Exercise sheet by QR: each exercise opens its moving figure, in English and Hindi'],
+  ],
+  'jeevan-jyoti': [
+    ['Business', 'QR on each floor sign that opens the floor plan and the way to a room'],
+    ['Business', 'QR on the appointment slip with the booking details'],
   ],
   rahat: [
     ['Business', 'QR on the appointment slip with the booking details'],

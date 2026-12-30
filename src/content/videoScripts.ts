@@ -187,6 +187,11 @@ export const HINGLISH: Record<string, { why: string; build: string }> = {
     build:
       'Shuru mein, hum aapke clinic ke liye ye banayenge: aasaan bhasha mein aapki care, doctor aur physiotherapist ke profile, aur WhatsApp par appointment request. Baad mein hum body pain finder, 3D spine, English aur Hindi, aur QR se exercise sheets jod sakte hain.',
   },
+  'jeevan-jyoti': {
+    why: 'Parivaar jaldi mein online aisa hospital dhoondhte hain jahan emergency number, timing aur raasta pehle se saaf dikhe. Jo website har kamre tak ka raasta dikhati hai aur room ki rates saaf batati hai, woh unhe aapke paas laati hai, aur woh nishchint hokar aate hain.',
+    build:
+      'Shuru mein, hum aapke hospital ke liye ye banayenge: aapke departments aur doctors, timing aur emergency number, aur WhatsApp par visit request. Baad mein hum floor-plan finder, 3D building, stay estimator, English aur Hindi, aur doctors ke dashboard jod sakte hain.',
+  },
   wheeloride: {
     why: 'Vehicle rent par lene wale log online search karte hain aur us company ko call karte hain jo dikhati hai ki kya available hai. Website aapki fleet din-raat dikhati hai, pehle sawaalon ke jawaab deti hai, aur request seedhe aapko bhejti hai.',
     build:
@@ -352,6 +357,12 @@ export const HINDI: Record<string, { business: string; why: string; build: strin
     build:
       'शुरुआत में, हम आपके क्लिनिक के लिए यह बनाएँगे: आसान भाषा में आपकी देखभाल, डॉक्टर और फ़िज़ियोथेरेपिस्ट की प्रोफ़ाइल, और व्हाट्सएप पर अपॉइंटमेंट का अनुरोध। बाद में हम शरीर का दर्द फ़ाइंडर, 3D रीढ़, अंग्रेज़ी व हिंदी, और क्यूआर से कसरत की शीट जोड़ सकते हैं।',
   },
+  'jeevan-jyoti': {
+    business: 'अस्पताल',
+    why: 'परिवार जल्दी में ऑनलाइन ऐसा अस्पताल खोजते हैं जहाँ इमरजेंसी नंबर, समय और रास्ता पहले से साफ़ दिखे। जो वेबसाइट हर कमरे तक का रास्ता दिखाती है और कमरे का किराया साफ़ बताती है, वह उन्हें आपके पास लाती है, और वे निश्चिंत होकर आते हैं।',
+    build:
+      'शुरुआत में, हम आपके अस्पताल के लिए यह बनाएँगे: आपके विभाग और डॉक्टर, समय और इमरजेंसी नंबर, और व्हाट्सएप पर विज़िट का अनुरोध। बाद में हम फ़्लोर-प्लान खोजक, 3D इमारत, ठहरने का अनुमान, अंग्रेज़ी व हिंदी, और डॉक्टरों के डैशबोर्ड जोड़ सकते हैं।',
+  },
   wheeloride: {
     business: 'वाहन किराये की कंपनी',
     why: 'गाड़ी किराये पर लेने वाले लोग ऑनलाइन खोजते हैं, और उसी कंपनी को फ़ोन करते हैं जो दिखाती है कि क्या उपलब्ध है। वेबसाइट आपकी गाड़ियाँ दिन-रात दिखाती है, पहले सवालों के जवाब देती है, और रिक्वेस्ट सीधे आपको भेजती है।',
@@ -390,6 +401,7 @@ export const DEMO_REPO: Record<string, string> = {
   'arogya-medico': 'ArogyaMedico',
   gati: 'Gati',
   rahat: 'Rahat',
+  'jeevan-jyoti': 'JeevanJyoti',
   wheeloride: 'WheeloRide',
 }
 
@@ -641,6 +653,13 @@ export const VIDEO_SCRIPTS: VideoScript[] = [
     why: 'People with back or joint pain search online to learn what is wrong and who to see. A website that explains it clearly brings them to you, and they arrive informed and ready.',
     build:
       'To start, we create this for your clinic: your care explained simply, doctor and physiotherapist profiles, and an appointment request on WhatsApp. Later we add a body pain finder, a 3D spine, English and Hindi, and exercise sheets by QR.',
+  },
+  {
+    slug: 'jeevan-jyoti',
+    business: 'Hospital',
+    why: 'Families search online in a hurry for a hospital that shows the emergency number, the timings and the way in before they set out. A website that shows the way to every room and states the room rates plainly brings them to you, and they arrive calm.',
+    build:
+      'To start, we create this for your hospital: your departments and doctors, your timings and emergency number, and a visit request on WhatsApp. Later we add a floor-plan finder, a 3D building, a stay estimator, English and Hindi, and doctor dashboards.',
   },
   {
     slug: 'wheeloride',

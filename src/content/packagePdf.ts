@@ -46,6 +46,7 @@ export const CATEGORY: Record<string, string> = {
   lamha: 'Watch shop',
   muskaan: 'Dental clinic',
   gati: 'Physiotherapy clinic',
+  'jeevan-jyoti': 'Hospital',
   rahat: 'Bone and joint clinic',
   wheeloride: 'Vehicle rental',
   'arogya-medico': 'Medical store',

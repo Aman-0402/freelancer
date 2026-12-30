@@ -1336,6 +1336,57 @@ Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein 
 
 बस यही शुरुआत है। इस पेज पर जो फ़ीचर चाहिए उन्हें टिक कीजिए, हमें व्हाट्सएप पर भेज दीजिए, और हम आपकी वेबसाइट बनाते हैं।
 
+## Hospital
+
+Demo: `jeevan-jyoti`.
+
+Hosted links:
+
+- Start page (the page this video sits on, every feature listed): https://aman-0402.github.io/freelancer/work/jeevan-jyoti/start/
+- Live demo site (show it while part 2 is read): https://aman-0402.github.io/JeevanJyoti/
+
+### English, about 50 seconds, 111 words
+
+**Part 1, why a website matters (about 21 seconds)**
+
+Families search online in a hurry for a hospital that shows the emergency number, the timings and the way in before they set out. A website that shows the way to every room and states the room rates plainly brings them to you, and they arrive calm.
+
+**Part 2, what we build (about 19 seconds)**
+
+To start, we create this for your hospital: your departments and doctors, your timings and emergency number, and a visit request on WhatsApp. Later we add a floor-plan finder, a 3D building, a stay estimator, English and Hindi, and doctor dashboards.
+
+**Closing (about 10 seconds)**
+
+That is how we start. Tick what you need on this page, send it to me on WhatsApp, and let us build yours.
+
+### Hinglish, about 50 seconds, 111 words
+
+**Part 1, why a website matters (about 21 seconds)**
+
+Parivaar jaldi mein online aisa hospital dhoondhte hain jahan emergency number, timing aur raasta pehle se saaf dikhe. Jo website har kamre tak ka raasta dikhati hai aur room ki rates saaf batati hai, woh unhe aapke paas laati hai, aur woh nishchint hokar aate hain.
+
+**Part 2, what we build (about 19 seconds)**
+
+Shuru mein, hum aapke hospital ke liye ye banayenge: aapke departments aur doctors, timing aur emergency number, aur WhatsApp par visit request. Baad mein hum floor-plan finder, 3D building, stay estimator, English aur Hindi, aur doctors ke dashboard jod sakte hain.
+
+**Closing (about 11 seconds)**
+
+Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein WhatsApp par bhej dijiye, aur hum aapki website banate hain.
+
+### Hindi, about 51 seconds, 113 words
+
+**Part 1, why a website matters (about 21 seconds)**
+
+परिवार जल्दी में ऑनलाइन ऐसा अस्पताल खोजते हैं जहाँ इमरजेंसी नंबर, समय और रास्ता पहले से साफ़ दिखे। जो वेबसाइट हर कमरे तक का रास्ता दिखाती है और कमरे का किराया साफ़ बताती है, वह उन्हें आपके पास लाती है, और वे निश्चिंत होकर आते हैं।
+
+**Part 2, what we build (about 20 seconds)**
+
+शुरुआत में, हम आपके अस्पताल के लिए यह बनाएँगे: आपके विभाग और डॉक्टर, समय और इमरजेंसी नंबर, और व्हाट्सएप पर विज़िट का अनुरोध। बाद में हम फ़्लोर-प्लान खोजक, 3D इमारत, ठहरने का अनुमान, अंग्रेज़ी व हिंदी, और डॉक्टरों के डैशबोर्ड जोड़ सकते हैं।
+
+**Closing (about 11 seconds)**
+
+बस यही शुरुआत है। इस पेज पर जो फ़ीचर चाहिए उन्हें टिक कीजिए, हमें व्हाट्सएप पर भेज दीजिए, और हम आपकी वेबसाइट बनाते हैं।
+
 ## Vehicle rental company
 
 Demo: `wheeloride`.

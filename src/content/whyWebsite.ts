@@ -164,6 +164,12 @@ export const WHY_SITE: Record<string, string[]> = {
     'Booking at the clinic or at home on WhatsApp gets a person who cannot travel to the right therapist sooner.',
     'Showing your registration and rates openly is what a careful patient looks for.',
   ],
+  'jeevan-jyoti': [
+    'Families look for a hospital online in a hurry, and want the emergency number, the address and the timings on the first screen.',
+    'A hospital is large and a visit is stressful. Showing which floor and which door, before they leave home, saves a worried person from asking at every corner.',
+    'Room rates and package prices stated in words, before admission, are what a careful family looks for and rarely finds.',
+    'Registration numbers and patient rights shown openly tell a patient that the hospital has nothing to hide.',
+  ],
   rahat: [
     'People with back, neck or joint pain look for a specialist online, often at night when the pain is worst.',
     'A guide to which kind of care fits (doctor or physiotherapy) saves them guessing.',
@@ -478,6 +484,29 @@ export const FEATURE_HELP: Record<string, string> = {
   'Each therapist sees their own appointments': 'Each therapist sees their own day, and patient details stay private.',
   'Exercise sheet by QR: each exercise opens its moving figure, in English and Hindi':
     'Patients keep their exercises on their phone, in their language, with the figure to copy.',
+
+  // Hospital
+  'Pages for your departments, doctors and contact': 'The emergency number, the address and the timings are one tap away for a worried family.',
+  'Department list with what each treats, its timings and its doctors': 'Patients find the right department themselves, so fewer calls to the front desk.',
+  'Room rates and package prices shown clearly': 'Families see the cost in words before admission, which builds trust and avoids bill shocks.',
+  'Visiting hours, what to bring and a first-visit guide': 'Visitors arrive prepared, and the reception answers fewer of the same questions.',
+  'A floor-plan finder: pick any room and follow the coloured line to it, with the turns and doors counted':
+    'A visitor knows which floor and which door before leaving home, so the front desk is not the only signboard.',
+  'A stay cost estimator: room, days and procedure, with the total and the advance':
+    'A family sees the likely cost and the advance in advance, and arrives having already planned for it.',
+  'Search doctors and departments, with filters by kind of care': 'Patients get to the right doctor in a few taps, even if they do not know the right word.',
+  'Light 3D: a building that turns on the page': 'A building that turns makes the page memorable and shows how large and well laid out the hospital is.',
+  'A 3D building with the floors you can pull apart, drawn from the same floor plan':
+    'Patients see where each department sits in the building, and the picture always matches the plan.',
+  'Registration numbers, rate list and patient rights shown openly': 'Careful patients look for these first, and showing them early builds trust.',
+  'Visit requests saved by department, doctor, day and session': 'You see who is coming, for which department and when, so each day is planned.',
+  'Doctor timetables and leave days kept up to date from one place': 'The site never shows a doctor who is on leave, so patients do not travel for nothing.',
+  'Patient records, reports and bills kept in one place, for the patient to open':
+    'Patients get their own records without queuing, and the front desk has less paper to hand out.',
+  'Each doctor sees their own appointments': 'Each doctor sees their own day, and patient details stay private.',
+  'Change doctor timings, room rates and package prices from the dashboard': 'The owner keeps the site true without calling a developer, so rates and timings never go stale.',
+  'Visit requests and questions sent on WhatsApp': 'Patients reach you in the app they already use, and you answer when you are ready.',
+  'QR on each floor sign that opens the floor plan and the way to a room': 'Visitors scan the sign on the wall and get the route on their phone, in their language.',
 
   // Vehicle rental
   'An inquiry form on every vehicle with dates, checked as the visitor types':
