@@ -292,6 +292,160 @@ ${startFaq()
 ${FOOT}</body></html>`
 }
 
+/** Hindi for each plan's feature lines, in the same order as PACKAGES[].features. */
+const HI_FEATURES: Record<string, string[]> = {
+  Starter: [
+    'आपके ऑफ़र के साथ मुख्य बैनर',
+    'सेवाओं या प्रोडक्ट्स का सेक्शन',
+    'फ़ोटो गैलरी (10 फ़ोटो तक)',
+    'ग्राहकों के रिव्यू का सेक्शन',
+    'WhatsApp, कॉल और ईमेल बटन',
+    'Google Map और खुलने का समय',
+    'सोशल मीडिया लिंक',
+    'फ्री होस्टिंग और फ्री वेब एड्रेस, जैसे yourname.netlify.app',
+  ],
+  Basic: [
+    'Starter की सारी चीज़ें',
+    'पहले साल की होस्टिंग शामिल',
+    'आपका अपना डोमेन जुड़ा हुआ (डोमेन आपके नाम पर, खर्च आपका)',
+    'फ़ोटो गैलरी (30 फ़ोटो तक), फुल-स्क्रीन व्यू के साथ',
+    'पूछताछ फ़ॉर्म, जो सीधे WhatsApp पर आता है',
+    'प्राइस लिस्ट या रेट कार्ड',
+    'अक्सर पूछे जाने वाले सवाल (FAQ)',
+    'स्क्रॉल एनिमेशन',
+    'Google सर्च के लिए बेसिक SEO',
+  ],
+  Business: [
+    'Basic की सारी चीज़ें',
+    'बैकएंड और डेटाबेस: पूछताछ, बुकिंग और कंटेंट सेव रहते हैं',
+    'एडमिन डैशबोर्ड: लॉगिन करें, कंटेंट बदलें, हर पूछताछ और बुकिंग देखें',
+    'हल्का 3D: होम पेज पर 3D लोगो, प्रोडक्ट या सीन',
+    'मेन्यू, सेवाओं या बैच की लिस्ट, फ़िल्टर के साथ',
+    'बुकिंग या ऑर्डर की रिक्वेस्ट WhatsApp पर',
+    'खर्च का अनुमान बताने वाला कैलकुलेटर',
+    'त्योहार और सेल के लिए ऑफ़र बैनर',
+    'लाइट और डार्क मोड',
+    'पूरा SEO: पेज टाइटल, साइटमैप, Google के लिए बिज़नेस डिटेल',
+    'विज़िटर आंकड़ों का सेटअप',
+  ],
+  Premium: [
+    'Business की सारी चीज़ें',
+    'प्रीमियम 3D: प्रोडक्ट व्यूअर, स्क्रॉल से चलने वाले 3D सीन और एनिमेटेड मॉडल',
+    'आपके ब्रांड के लिए खास डिज़ाइन',
+    'आपके बिज़नेस के लिए खास फ़ीचर: कस्टमर लॉगिन, रोल, रिपोर्ट और बहुत कुछ',
+    'बड़ा एडमिन डैशबोर्ड: चार्ट, एक्सपोर्ट और एक से ज़्यादा एडमिन',
+    'कार्ट के साथ प्रोडक्ट कैटलॉग, ऑर्डर WhatsApp पर',
+    'दो भाषाएं',
+    'ब्लॉग या न्यूज़ पेज',
+    'फ़ोन में ऐप की तरह इंस्टॉल',
+    'स्पीड ट्यूनिंग और एक्सेसिबिलिटी जांच',
+    'डिलीवरी के बाद 6 महीने मुफ़्त सपोर्ट, 2 नहीं',
+    'बनाते समय 5 बार बदलाव, 3 नहीं',
+    'प्राथमिकता से जवाब: उसी दिन WhatsApp पर',
+    'लोगो सुधार और सोशल मीडिया बैनर मुफ़्त',
+  ],
+}
+
+/** Catchy line, and what the plan is for, in English and Hindi. */
+const HEADLINE: Record<string, { en: string; hi: string; good: string; goodHi: string }> = {
+  Starter: {
+    en: 'Get your business online',
+    hi: 'अपना बिज़नेस ऑनलाइन लाएं',
+    good: 'Simple, fast and affordable. All the basics to get found and get calls.',
+    goodHi: 'सीधा, तेज़ और किफ़ायती। ढूंढे जाने और कॉल पाने के लिए सारी ज़रूरी चीज़ें।',
+  },
+  Basic: {
+    en: 'Show more. Sell more.',
+    hi: 'ज़्यादा दिखाएं, ज़्यादा बेचें',
+    good: 'For a business with more services, products or photos to show.',
+    goodHi: 'उस बिज़नेस के लिए जिसके पास दिखाने को ज़्यादा सेवाएं, प्रोडक्ट या फ़ोटो हैं।',
+  },
+  Business: {
+    en: 'Run your business online',
+    hi: 'अपना बिज़नेस ऑनलाइन चलाएं',
+    good: 'For a growing business that needs a detailed site with bookings and an admin dashboard.',
+    goodHi: 'बढ़ते बिज़नेस के लिए, जिसे बुकिंग और एडमिन डैशबोर्ड वाली पूरी वेबसाइट चाहिए।',
+  },
+  Premium: {
+    en: 'Stand out. Own your brand.',
+    hi: 'सबसे अलग दिखें, अपना ब्रांड बनाएं',
+    good: 'A full system built for your brand: custom design, 3D, bookings and more.',
+    goodHi: 'आपके ब्रांड के लिए बना पूरा सिस्टम: खास डिज़ाइन, 3D, बुकिंग और बहुत कुछ।',
+  },
+}
+
+const HELPS: [string, string][] = [
+  ['Customers find you on Google', 'ग्राहक आपको Google पर ढूंढ पाएंगे'],
+  ['Enquiries come straight to your WhatsApp', 'पूछताछ सीधे आपके WhatsApp पर आएगी'],
+  ['A professional look on every phone', 'हर फ़ोन पर प्रोफेशनल लुक'],
+  ['Works for you 24 hours, even when the shop is closed', 'दुकान बंद होने पर भी 24 घंटे आपके लिए काम करेगी'],
+]
+
+/** One page for one plan, in English and Hindi: big price, what is in it, how it helps, who we are. The only PDF sent to a client. */
+function planSheet(p: (typeof PACKAGES)[number]): string {
+  const h = HEADLINE[p.name]
+  const hi = HI_FEATURES[p.name]
+  const work = `${SITE}/freelancer/work/`
+  const hosting = p.name === 'Starter' ? ['Free hosting', 'फ्री होस्टिंग'] : ['Hosting, first year free', 'पहले साल की होस्टिंग फ्री']
+  const cell = (big: string, en: string, hin: string) => `<div class="cell"><b>${big}</b><span>${en}<br>${hin}</span></div>`
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${p.name} plan</title><style>${CSS}
+@page { margin: 8mm 13mm }
+body { font-size: 9pt; line-height: 1.3 }
+.brandbar { margin-bottom: 3mm }
+.badge { display: inline-block; padding: 0.8mm 3.4mm; border-radius: 99px; background: #5b2fb3; color: #fff; font: 700 8.5pt "Segoe UI", Arial, sans-serif; letter-spacing: 0.4mm }
+.catch { margin: 2mm 0 0; font: 700 21pt/1.1 Georgia, serif }
+.catchhi { margin: 0.5mm 0 1.5mm; font: 700 14pt/1.2 "Nirmala UI", "Mangal", sans-serif; color: #5b2fb3 }
+.good { margin: 0; color: #4b4468; font-size: 9pt }
+.tagbox { margin: 2.5mm 0 2.5mm; padding: 3mm 6mm; border-radius: 4mm; background: linear-gradient(120deg, #4a22a0, #7a4de0); color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 6mm }
+.tagbox .amt { font: 700 40pt/1 Georgia, serif; white-space: nowrap }
+.tagbox .once { font-size: 9.5pt; opacity: 0.92; text-align: right; line-height: 1.4 }
+.tagbox .once b { font-size: 11pt }
+.cells { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.4mm; margin: 0 0 3mm }
+.cell { border: 1px solid #d9d3ea; border-radius: 2.5mm; padding: 2mm 2.5mm; text-align: center; background: #faf8fe }
+.cell b { display: block; font: 700 14pt/1.1 Georgia, serif; color: #4a22a0 }
+.cell span { font-size: 7.8pt; color: #4b4468; line-height: 1.25; display: block }
+h2.s { margin: 3mm 0 1.6mm; font: 700 11pt/1.2 "Segoe UI", Arial, sans-serif; color: #4a22a0 }
+h2.s i { font: 700 10pt "Nirmala UI", "Mangal", sans-serif; font-style: normal; color: #7a6f99; margin-left: 1.5mm }
+.fl { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 7mm }
+.fl li { break-inside: avoid; margin: 0 0 1.1mm; padding-left: 4.4mm; position: relative; font-weight: 600; font-size: 8.8pt }
+.fl li::before { content: "✓"; position: absolute; left: 0; color: #1b7a3a; font-weight: 700 }
+.fl li em { display: block; font: 400 8.2pt "Nirmala UI", "Mangal", sans-serif; font-style: normal; color: #5d5675 }
+.helps { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8mm 4mm }
+.helps div { background: #f3f0fa; border-radius: 2.2mm; padding: 1.8mm 3mm; font-weight: 600; font-size: 8.8pt }
+.helps em { display: block; font: 400 8.2pt "Nirmala UI", "Mangal", sans-serif; font-style: normal; color: #5d5675 }
+.about { display: flex; gap: 5mm; align-items: center; margin-top: 3mm; padding: 3.4mm 5mm; border: 1.3px solid #4a22a0; border-radius: 3mm; break-inside: avoid }
+.about .txt { flex: 1; font-size: 8.7pt }
+.about .txt em { display: block; font: 400 8.2pt "Nirmala UI", "Mangal", sans-serif; font-style: normal; color: #4b4468; margin-top: 0.6mm }
+.about svg { width: 22mm; height: 22mm; flex: none }
+.qrcap { font-size: 7pt; color: #5d5675; text-align: center; margin-top: 0.6mm }
+.terms { margin: 2.4mm 0 0; font-size: 8.2pt; color: #4b4468 }
+footer { margin-top: 2.4mm; font-size: 7pt }
+</style></head><body>
+${watermark}${brandBar}
+<span class="badge">${p.name.toUpperCase()} PLAN</span>
+<p class="catch">${esc(h.en)}</p>
+<p class="catchhi">${esc(h.hi)}</p>
+<p class="good">${esc(h.good)}<br>${esc(h.goodHi)}</p>
+<div class="tagbox"><div class="amt">${priceLabel(p)}</div><div class="once"><b>One-time price · एक बार का खर्च</b><br>Ready in about ${p.days} days · लगभग ${p.days} दिन में तैयार<br>Price is negotiable · दाम पर बात हो सकती है</div></div>
+<div class="cells">
+${cell(`Up to ${p.pages}`, 'pages', 'पेज तक')}${cell(`${p.days} days`, 'to build', 'में तैयार')}${cell(String(p.revisions), 'rounds of changes', 'बार बदलाव')}${cell(`${p.supportMonths} months`, 'free support after delivery', 'मुफ़्त सपोर्ट डिलीवरी के बाद')}
+</div>
+<h2 class="s">What is included <i>इसमें क्या-क्या मिलेगा</i></h2>
+<ul class="fl">${p.features.map((f, i) => `<li>${esc(f)}<em>${esc(hi[i] ?? '')}</em></li>`).join('')}
+${p.name === 'Starter' ? '' : `<li>${hosting[0]}<em>${hosting[1]}</em></li>`}<li>Works on phone, tablet and computer, with HTTPS<em>फ़ोन, टैबलेट और कंप्यूटर पर चलती है, HTTPS के साथ</em></li><li>Your logo and brand colours, source code handed over<em>आपका लोगो और ब्रांड के रंग, सोर्स कोड आपको सौंपा जाएगा</em></li></ul>
+<h2 class="s">How it helps you <i>आपको क्या फ़ायदा</i></h2>
+<div class="helps">${HELPS.map(([e, hn]) => `<div>${esc(e)}<em>${esc(hn)}</em></div>`).join('')}</div>
+<div class="about">
+<div class="txt"><b>About ARX Infotech</b>: an AI powered smart innovation company. We design and build websites for local businesses, led by Aman Raj, full-stack developer. 24 sample websites for different kinds of business are ready for you to see. <a href="https://arxinfotech.in/">arxinfotech.in</a>
+<em><b>ARX Infotech के बारे में</b>: एआई-संचालित स्मार्ट इनोवेशन कंपनी। हम स्थानीय बिज़नेस के लिए वेबसाइट बनाते हैं। अलग-अलग तरह के बिज़नेस की 24 सैंपल वेबसाइट आपके देखने के लिए तैयार हैं।</em>
+<br><b>WhatsApp or call · व्हाट्सऐप या कॉल:</b> <a href="${PROFILE.phone.whatsapp}">${PROFILE.phone.display}</a> (Aman Raj)</div>
+<div>${qrSvg(work)}<div class="qrcap">Scan: sample sites<br>सैंपल साइट देखें</div></div>
+</div>
+<p class="terms"><b>Payment · भुगतान:</b> 50% to start, 50% on delivery · 50% शुरू में, 50% डिलीवरी पर. ${p.name === 'Starter' ? '' : ''}Domain name cost is extra, paid by you · डोमेन का खर्च अलग, आप देंगे. Quoted ${today()}, valid for 30 days · ${today()} का दाम, 30 दिन तक मान्य.</p>
+<footer>Prepared by ${ARX.name} (${ARX.host}). © 2026 Aman Raj (Aman-0402). All rights reserved. The final price is agreed with you in writing.</footer>
+</body></html>`
+}
+
 function project(slug: string) {
   const p = findProject(slug)
   if (!p) throw new Error(`No project for ${slug}`)
@@ -301,5 +455,10 @@ function project(slug: string) {
 /** Every PDF to make: the file path (as served, without the base path) and its HTML. One for each demo. */
 export function everyPdf(): { slug: string; path: string; html: string }[] {
   const each = Object.keys(NEEDS).map((slug) => ({ slug, path: packagePdfPath(slug), html: combined(slug) }))
-  return [...each, { slug: 'general', path: `${PACKAGE_PDF_DIR}/general-website-plans.pdf`, html: general() }]
+  const sheets = PACKAGES.map((p) => ({
+    slug: `plan-${p.name.toLowerCase()}`,
+    path: `${PACKAGE_PDF_DIR}/${p.name.toLowerCase()}-plan.pdf`,
+    html: planSheet(p),
+  }))
+  return [...each, ...sheets, { slug: 'general', path: `${PACKAGE_PDF_DIR}/general-website-plans.pdf`, html: general() }]
 }
