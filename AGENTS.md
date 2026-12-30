@@ -160,7 +160,18 @@ The `seoPages` plugin does the following at build time:
 - Consent for the NUSKAA video.
 - Optional: a Google Search Console verification code, and a custom domain (which would allow real security headers and caching control).
 
+## Connected repo: business (lead dashboard)
+
+`Aman-0402/business` (live at https://aman-0402.github.io/business/) is the owner's lead dashboard. It sends these files to clients, so keep their names and addresses stable:
+
+- `public/pdf/packages/<starter|basic|business|premium>-plan.pdf`: the four one-page Hindi and English plan sheets (the only PDFs sent now).
+- `public/img/share/*.png`: WhatsApp share images (`plan-<tier>.png`, `all-plans.png`, `how-it-works.png`).
+- `public/pdf/packages/<business>-website-plans.pdf` and `general-website-plans.pdf`: the long PDFs, kept online but no longer sent.
+- Each demo's live address (`https://aman-0402.github.io/<Repo>/`) and `/freelancer/work/`.
+
+The dashboard fetches these cross-origin, so they must stay public with CORS. A price or plan change goes in `src/content/packages.ts` here, then rerun the PDF and image scripts, then the dashboard's WhatsApp texts (`src/messages.js`, `src/plans.js` in the business repo) must be updated to match. The business repo's `Agent.md` says the same from its side.
 ## History (newest first)
+- **Plan sheets, general PDF and share images (2026-12-30):** four one-page bilingual sheets `public/pdf/packages/<tier>-plan.pdf` (`planSheet` in `scripts/make-package-pdfs.ts`, Hindi lines in `HI_FEATURES`; made by the same `node scripts/make-package-pdfs.mjs plan-starter` etc.), one `general-website-plans.pdf` for any business, and six 1080 x 1350 WhatsApp images in `public/img/share/` (`scripts/shareImages.ts`, `node scripts/make-share-images.mjs`). Hindi was written by the assistant: have a Hindi speaker read it once.
 
 - **Plan rebalance (2026-12-29):** Business was holding about 41% of all feature items and Premium only 18%, so Business went from ₹20,000 to ₹24,000 (then set to ₹22,000 the same day) and Premium got perks instead of moved features: 6 months of free support (others 2), 5 rounds of changes (Business 3), priority same-day replies and a free logo tidy-up with social banners (`packages.ts`; `supportMonths` 6, `revisions` 5). Budget chips, plan cards, the WhatsApp message, the FAQ and all PDFs read from `packages.ts`, so the price only changes there. The 24 PDFs were remade.
 - **Package PDFs (2026-12-29):** every demo has one downloadable PDF with all four plans (`public/pdf/packages/<business>-website-plans.pdf`, 24 files, about 265 KB each), named by the kind of business (restaurant, clinic, salon, `CATEGORY` in `content/packagePdf.ts`), never by the demo's brand. Each opens with "Why a <business> needs a website" (four points per business, `content/whyWebsite.ts` `WHY_SITE`) and, after the table, "How these features help" (one plain paragraph per feature group, `GROUP_BENEFITS`, then a line for each main feature in it, `FEATURE_HELP` keyed by the feature's exact text; a test fails if a key no longer matches a feature, so edit `needs.ts` and `whyWebsite.ts` together); no figures or results are promised, and a test checks that. The first table compares only that demo's own features (a tick per plan, grouped, priced-separately items marked `quote`), then come what each plan adds, a full section per plan, add-ons, what to give, running costs, questions and the contact links (phone and WhatsApp, no email). The button `PackagePdfLink` sits on the start page (plans step) and on the case study. Rerun `node scripts/make-package-pdfs.mjs [slug]` (needs Chrome) after editing plans in `packages.ts`, features in `needs.ts` or `startpage.ts`; a test checks every demo has its file.
