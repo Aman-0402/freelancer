@@ -152,6 +152,7 @@ The `seoPages` plugin does the following at build time:
 
 - **Stat cards:** `.trn-stat > span` is the label. CountUp renders its own `<span>` inside `<strong>`, so never style `.trn-stat span`.
 - **Gradient text with descenders** (`background-clip: text` on a letter `span`) needs padding below the glyph plus a matching negative margin, or the tail (the j) is cut off.
+- **Demo openings (loaders):** never fade text or the overlay with `opacity`. Lighthouse samples contrast mid-fade and drops accessibility to 97 at random. Reveal text with a `clip-path` (`inset(0 0 100% 0)` to `inset(-2rem)`) and close the overlay with a `clip-path` wipe, as Jeevan Jyoti, Gati, Muskaan, Rahat and CareUHere do. On CareUHere the hero photo preload starved the fonts and caused 0.05 to 0.16 layout shift, so its two Latin fonts are preloaded in `index.html`. Test the finished site's Home three times in Lighthouse: single runs lie.
 - **Timeline classes are `ptl-*`.** `.timeline` clashed with old About styles.
 - **The work-card featured image** keeps 16/10 with `overflow: hidden`. Don't let a tall capture drive its height.
 - **Puppeteer screenshots:** `clip` uses page coordinates, so add `scrollY`. Run screenshot scripts from the scratch folder, not the repo root, or the PNGs land in the repo. WebGL needs `--use-angle=swiftshader`, which is slow, so frames mid-animation are normal.
