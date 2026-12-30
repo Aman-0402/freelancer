@@ -139,6 +139,7 @@ The `seoPages` plugin does the following at build time:
 ## Content facts that must stay consistent
 
 - **Stats** (`profile.ts` `STATS`): 2500+ students trained, 4.8/5 rating, 3+ years, 10+ products, 744 automated tests in one SaaS. The 744 also appears in `projects.ts`, so change both.
+- **Domain note:** every plan surface says the client buys their own domain, in their own name and with their own ID, chooses the years, and carries the domain, its renewals and any legal matter about it (owner's words, 2026-12-31). One constant, `DOMAIN_NOTE` in `packages.ts`, feeds the Services page, the start page FAQ and every PDF; the plan sheets have an English and a Hindi line in `make-package-pdfs.ts`; the business repo's WhatsApp texts repeat it. Change it in all of them, then rerun the PDFs. The Hindi is assistant-written and the legal wording is not lawyer-checked.
 - **No CGPA anywhere.** No flower next to the "AR" logo.
 - **Experience** lives in `profile.ts` `EXPERIENCE`, which has six roles; `Journey` colours cycle through six pairs.
 
