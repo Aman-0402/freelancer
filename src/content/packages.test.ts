@@ -62,9 +62,9 @@ describe('website packages', () => {
     expect(has('Premium', /bigger admin dashboard/i)).toBe(true)
   })
 
-  it('has light 3D at 22k and premium 3D with custom work at 35k+', () => {
+  it('has no 3D until Premium, which adds 3D with custom work at 35k+', () => {
     expect(has('Basic', /3D/)).toBe(false)
-    expect(has('Business', /light 3D/i)).toBe(true)
+    expect(has('Business', /3D/)).toBe(false)
     expect(has('Premium', /premium 3D/i)).toBe(true)
     expect(has('Premium', /custom/i)).toBe(true)
   })

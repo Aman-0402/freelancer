@@ -60,7 +60,7 @@ const HIGHLIGHTS: Record<string, [string, string][]> = {
     ['15 or more pages: menu, courses, booking', '15 या ज़्यादा पेज: मेन्यू, कोर्स, बुकिंग'],
     ['Working dashboard with charts and a phone view', 'चार्ट और फ़ोन व्यू वाला वर्किंग डैशबोर्ड'],
     ['Bookings and enquiries are saved', 'बुकिंग और पूछताछ सेव रहती हैं'],
-    ['Light 3D logo or scene on the home page', 'होम पेज पर हल्का 3D लोगो या सीन'],
+    ['Booking or order request on WhatsApp', 'बुकिंग या ऑर्डर की रिक्वेस्ट WhatsApp पर'],
     ['Full SEO for Google', 'Google के लिए पूरा SEO'],
   ],
   Premium: [

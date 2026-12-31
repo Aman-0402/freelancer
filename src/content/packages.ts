@@ -17,7 +17,7 @@
 
 // Website packages on /services. Prices in rupees.
 // Starter runs on free hosting. From Basic up, hosting is included for the first year; the domain is bought in the
-// client's own name, so the client pays for it. Business and up add a backend, an admin dashboard and light 3D.
+// client's own name, so the client pays for it. Business and up add a backend and a working dashboard; 3D starts at Premium.
 
 export interface Package {
   name: string
@@ -109,7 +109,6 @@ export const PACKAGES: Package[] = [
       'Everything in Basic',
       'Backend and database: enquiries, bookings and content are saved, not just sent',
       'A working dashboard: log in, see today\'s numbers in charts, edit your content, see every enquiry and booking, and open it on your phone',
-      'Light 3D: a 3D logo, product or scene on the home page',
       'Menu, services or batch listings with filters',
       'Booking or order request sent on WhatsApp',
       'Cost estimate calculator',
