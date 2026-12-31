@@ -202,6 +202,11 @@ export const HINGLISH: Record<string, { why: string; build: string }> = {
     build:
       'Shuru mein, hum aapki rental company ke liye ye banayenge: photos aur details ke saath aapki gaadiyan, type ke hisaab se search, aur WhatsApp par inquiry request. Baad mein hum admin dashboard jod sakte hain jahan aap gaadiyan update karein aur inquiries dekhein, aur har gaadi par ek QR jo uski details khole.',
   },
+  marketlane: {
+    why: 'Chhote sellers ek hi jagah bechna chahte hain, aur buyers aisa cart chahte hain jisme kai shops ka saaman ek saath aa jaye. Jo marketplace har shop dikhata hai, har parcel alag bhejta hai aur har seller ko samay par bhugtaan karta hai, woh dono ko aapke paas laata hai.',
+    build:
+      'Shuru mein, hum aapke marketplace ke liye ye banayenge: aapki shops aur unke products, kai shops ke liye ek cart, aur WhatsApp par order request. Baad mein hum har shop ka seller dashboard, approval aur payout ke liye team dashboard, aur posters ka wall preview jod sakte hain.',
+  },
 }
 
 /** The Hindi (Devanagari) text of each script, by slug, with the business named in Hindi, for Hindi-speaking clients. */
@@ -380,6 +385,12 @@ export const HINDI: Record<string, { business: string; why: string; build: strin
     build:
       'शुरुआत में, हम आपकी रेंटल कंपनी के लिए यह बनाएँगे: फ़ोटो और जानकारी के साथ आपकी गाड़ियाँ, प्रकार के हिसाब से खोज, और व्हाट्सएप पर पूछताछ का अनुरोध। बाद में हम एडमिन डैशबोर्ड जोड़ सकते हैं जहाँ आप गाड़ियाँ अपडेट करें और पूछताछ देखें, और हर गाड़ी पर क्यूआर जो उसकी जानकारी खोले।',
   },
+  marketlane: {
+    business: 'ऑनलाइन मार्केटप्लेस',
+    why: 'छोटे विक्रेता एक ही जगह बेचना चाहते हैं, और खरीदार ऐसा कार्ट चाहते हैं जिसमें कई दुकानों का सामान एक साथ आ जाए। जो मार्केटप्लेस हर दुकान दिखाता है, हर पार्सल अलग भेजता है और हर विक्रेता को समय पर भुगतान करता है, वह दोनों को आपके पास लाता है।',
+    build:
+      'शुरुआत में, हम आपके मार्केटप्लेस के लिए यह बनाएँगे: आपकी दुकानें और उनके प्रोडक्ट, कई दुकानों के लिए एक कार्ट, और व्हाट्सएप पर ऑर्डर का अनुरोध। बाद में हम हर दुकान का सेलर डैशबोर्ड, मंज़ूरी और भुगतान के लिए टीम डैशबोर्ड, और पोस्टरों का दीवार प्रीव्यू जोड़ सकते हैं।',
+  },
 }
 
 /** Where the videos and pages are hosted. Public links only: an AI assistant or video tool can open them. */
@@ -415,6 +426,7 @@ export const DEMO_REPO: Record<string, string> = {
   'jeevan-jyoti': 'JeevanJyoti',
   buniyaad: 'Buniyaad',
   wheeloride: 'WheeloRide',
+  marketlane: 'Marketlane',
 }
 
 export interface ScriptLink {
@@ -686,6 +698,13 @@ export const VIDEO_SCRIPTS: VideoScript[] = [
     why: 'People who need a vehicle search online and call the company that shows what is available. A website lists your fleet day and night, answers the first questions, and sends the request straight to you.',
     build:
       'To start, we create this for your rental company: your vehicles with photos and details, search by type, and an inquiry request on WhatsApp. Later we add an admin dashboard where you update vehicles and follow inquiries, and a QR on each vehicle that opens its details.',
+  },
+  {
+    slug: 'marketlane',
+    business: 'Online marketplace',
+    why: 'Small sellers look for one place to sell, and buyers look for one cart that holds things from many shops. A marketplace that shows every shop, sends each parcel on its own and pays each seller on time brings both to you.',
+    build:
+      'To start, we create this for your marketplace: your shops with their products, one cart for many shops, and an order request on WhatsApp. Later we add a seller dashboard for each shop, a team dashboard for approvals and payouts, and a wall preview for prints.',
   },
 ]
 

@@ -113,6 +113,12 @@ export const FINDER: Record<string, FinderMeta> = {
     features: [T, S, W, H_],
     words: 'hardware cement steel tmt bricks sand paint plumbing electrical sanitary tiles construction contractor calculator',
   },
+  marketlane: {
+    group: 'software',
+    kind: 'Online marketplace for many sellers',
+    features: [D, S],
+    words: 'multi vendor seller shops sell online store ecommerce e-commerce cart orders payouts commission posters watches handmade crafts',
+  },
   rahat: { group: 'health', kind: 'Bone, joint and back clinic', features: [T, B, W, H_], words: 'orthopedic physiotherapy doctor spine' },
   wheeloride: { group: 'travel', kind: 'Vehicle rental', features: [T, D, W], words: 'car bike rent hire admin' },
   'arogya-medico': {

@@ -1488,3 +1488,54 @@ Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein 
 **Closing (about 11 seconds)**
 
 बस यही शुरुआत है। इस पेज पर जो फ़ीचर चाहिए उन्हें टिक कीजिए, हमें व्हाट्सएप पर भेज दीजिए, और हम आपकी वेबसाइट बनाते हैं।
+
+## Online marketplace
+
+Demo: `marketlane`.
+
+Hosted links:
+
+- Start page (the page this video sits on, every feature listed): https://aman-0402.github.io/freelancer/work/marketlane/start/
+- Live demo site (show it while part 2 is read): https://aman-0402.github.io/Marketlane/
+
+### English, about 50 seconds, 111 words
+
+**Part 1, why a website matters (about 19 seconds)**
+
+Small sellers look for one place to sell, and buyers look for one cart that holds things from many shops. A marketplace that shows every shop, sends each parcel on its own and pays each seller on time brings both to you.
+
+**Part 2, what we build (about 21 seconds)**
+
+To start, we create this for your marketplace: your shops with their products, one cart for many shops, and an order request on WhatsApp. Later we add a seller dashboard for each shop, a team dashboard for approvals and payouts, and a wall preview for prints.
+
+**Closing (about 10 seconds)**
+
+That is how we start. Tick what you need on this page, send it to me on WhatsApp, and let us build yours.
+
+### Hinglish, about 55 seconds, 122 words
+
+**Part 1, why a website matters (about 23 seconds)**
+
+Chhote sellers ek hi jagah bechna chahte hain, aur buyers aisa cart chahte hain jisme kai shops ka saaman ek saath aa jaye. Jo marketplace har shop dikhata hai, har parcel alag bhejta hai aur har seller ko samay par bhugtaan karta hai, woh dono ko aapke paas laata hai.
+
+**Part 2, what we build (about 22 seconds)**
+
+Shuru mein, hum aapke marketplace ke liye ye banayenge: aapki shops aur unke products, kai shops ke liye ek cart, aur WhatsApp par order request. Baad mein hum har shop ka seller dashboard, approval aur payout ke liye team dashboard, aur posters ka wall preview jod sakte hain.
+
+**Closing (about 11 seconds)**
+
+Bas yahi hai shuruaat. Is page par jo features chahiye unhe tick kijiye, hamein WhatsApp par bhej dijiye, aur hum aapki website banate hain.
+
+### Hindi, about 56 seconds, 123 words
+
+**Part 1, why a website matters (about 23 seconds)**
+
+छोटे विक्रेता एक ही जगह बेचना चाहते हैं, और खरीदार ऐसा कार्ट चाहते हैं जिसमें कई दुकानों का सामान एक साथ आ जाए। जो मार्केटप्लेस हर दुकान दिखाता है, हर पार्सल अलग भेजता है और हर विक्रेता को समय पर भुगतान करता है, वह दोनों को आपके पास लाता है।
+
+**Part 2, what we build (about 22 seconds)**
+
+शुरुआत में, हम आपके मार्केटप्लेस के लिए यह बनाएँगे: आपकी दुकानें और उनके प्रोडक्ट, कई दुकानों के लिए एक कार्ट, और व्हाट्सएप पर ऑर्डर का अनुरोध। बाद में हम हर दुकान का सेलर डैशबोर्ड, मंज़ूरी और भुगतान के लिए टीम डैशबोर्ड, और पोस्टरों का दीवार प्रीव्यू जोड़ सकते हैं।
+
+**Closing (about 11 seconds)**
+
+बस यही शुरुआत है। इस पेज पर जो फ़ीचर चाहिए उन्हें टिक कीजिए, हमें व्हाट्सएप पर भेज दीजिए, और हम आपकी वेबसाइट बनाते हैं।

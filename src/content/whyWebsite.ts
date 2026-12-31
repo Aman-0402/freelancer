@@ -188,6 +188,12 @@ export const WHY_SITE: Record<string, string[]> = {
     'An inquiry with dates and trip details lets you reply with the right vehicle.',
     'A dashboard keeps all inquiries and the fleet list in one place.',
   ],
+  marketlane: [
+    'Small sellers want a ready place to sell, with a shopfront and a cart, without building and running a site each.',
+    'Buyers like one cart for many shops, and one clear status for every parcel, instead of a chat with each seller.',
+    'Your team sees every order, report and payout in one place, so a shop is paid the right amount on the right day.',
+    'Your own marketplace is yours: its shops, its buyers and its rules stay with you, not with a platform that can change them.',
+  ],
 }
 
 /** How each group of features helps the owner, by group id (see GROUP_TITLES in start.ts). */
@@ -546,4 +552,23 @@ export const FEATURE_HELP: Record<string, string> = {
   'Premium 3D: a vehicle viewer with colours and the inside': 'Customers see the vehicle properly before they book.',
   'Mark a vehicle available, rented or in maintenance': 'The site always shows what is really available.',
   'Date-wise bookings, so one vehicle is never promised to two customers': 'No double bookings.',
+
+  // Online marketplace
+  'Shops and their products listed with pictures, prices, sizes and stock': 'Buyers see what each shop really has, so fewer questions come in and fewer orders are for things that are gone.',
+  'Search and filters that work across every shop': 'A buyer who types what they want finds it in any shop, so one shop can bring buyers to another.',
+  'One cart for many shops, with a parcel and a shipping line for each shop': 'Buyers pay once for things from many shops and still see what each shop will send and charge for sending.',
+  'Each shop page in its own colours and lettering': 'Each seller feels like they have their own shopfront, which is what makes good sellers join you.',
+  'A preview that shows a print to scale on a wall the buyer sizes': 'A buyer sees whether a print fits the wall before ordering, so fewer prints come back.',
+  'A delivery date estimated from the buyer PIN code': 'Buyers know when to expect the parcel before they pay, and ask less about it afterwards.',
+  'Shops, products, stock and orders saved in a database': 'Nothing lives in a chat or a sheet. Every shop, listing and order is kept and can be found again.',
+  'Buyer accounts with sign-in, saved addresses and order history': 'Buyers come back and reorder in a minute, and can see every parcel they ever ordered.',
+  'One order split into a parcel for each shop, each with its own status': 'Each seller handles only their own parcel, and the buyer follows each one without chasing anyone.',
+  'Cancel and return rules the system follows, with refunds worked out for you': 'A cancel or a return is settled by the rules, not by an argument, and the refund amount is never guessed.',
+  'Records of what each shop earns after your commission and fees': 'Every shop can see what it is owed and why, so payouts are not disputed.',
+  'Approve or suspend shops and handle reports on listings': 'You decide who sells on your marketplace and can take down a listing that should not be there.',
+  'A dashboard for each seller: orders to accept, pack and ship, products, stock and payouts': 'Sellers run their own shop without calling you, so your marketplace grows without your team growing at the same pace.',
+  'A team dashboard with every order, the commission earned and the payouts due to shops': 'You see the whole marketplace on one screen and pay each shop the right amount on the right day.',
+  'Online payment through a gateway, held until the parcel is delivered': 'Buyers pay safely and sellers are paid once the parcel arrives, which builds trust on both sides.',
+  'Order updates sent to buyers and sellers on WhatsApp': 'Both sides hear about a new order or a shipped parcel in the app they already open all day.',
+  'QR on each parcel slip that opens the order and where it has got to': 'A buyer or a courier scans the slip and sees the order and its status, with no call to the shop.',
 }

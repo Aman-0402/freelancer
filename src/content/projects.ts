@@ -740,6 +740,27 @@ export const PROJECTS: Project[] = [
     preview: { desktop: asset('/images/work/wheeloride-desktop.webp') },
   },
   {
+    slug: 'marketlane',
+    title: 'Marketlane',
+    tag: 'Marketplace website · Demo',
+    blurb:
+      'Demo marketplace where small shops sell anime posters, wall art, watches, pottery and woven things in one place: one cart that splits into a parcel for each shop, a wall preview to scale, a pretend payment that can fail, and a seller side and a marketplace team side, all working on sample data.',
+    live: 'https://aman-0402.github.io/Marketlane/',
+    github: 'https://github.com/Aman-0402/Marketlane',
+    stack: ['React', 'TypeScript', 'JavaScript', 'CSS', 'Vite', 'GitHub Pages'],
+    highlights: [
+      'One lane of five sample shops, each with its own shopfront, colours and lettering. Browse mixes them, search and filters work across all of them, and one cart holds things from every shop.',
+      'Each shop page takes on that shop’s look: a night-purple anime poster shop, a dark green watch shop, a pale pottery shop with blue accents. Every picture is original artwork drawn in code from a few settings, so there are no photos to license.',
+      'A poster page shows the print to scale on a wall you size, an estimate of the delivery date from the PIN code, the sizes and frames with stock, and a button to report a listing.',
+      'Checkout splits the cart into one parcel per shop, each with its own shipping and its own status. The payment is pretend: it can be made to fail, the cart is kept, and paying twice never charges twice. A buyer can cancel a parcel or ask to return one.',
+      'A seller dashboard for each shop: new orders to accept, pack and ship, products with draft and publish, stock warnings, what the shop is owed and when it is paid, and the shop’s own colours.',
+      'A marketplace team dashboard: shops waiting for approval, reports on listings, orders, the commission earned and payouts to shops, with a demo clock that moves days forward. Runs with no server: the sample data lives in the browser and one button resets it. No real shops, no real payment, no invented reviews.',
+    ],
+    accent: ['#1b4fb8', '#15181d'],
+    embed: true,
+    preview: { desktop: asset('/images/work/marketlane-desktop.webp') },
+  },
+  {
     slug: 'ai-world',
     title: 'AI in Business',
     tag: 'EdTech · Learning portal',

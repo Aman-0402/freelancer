@@ -866,6 +866,46 @@ export const NEEDS: Record<string, DemoNeeds> = {
     ],
     costs: ['Message charges for reminders, if you add them'],
   },
+  marketlane: {
+    plan: 'Premium',
+    frontend: [
+      ['Starter', 'Pages for how it works, selling on your marketplace and contact'],
+      ['Basic', 'Shops and their products listed with pictures, prices, sizes and stock'],
+      ['Basic', 'Search and filters that work across every shop'],
+      ['Business', 'One cart for many shops, with a parcel and a shipping line for each shop'],
+      ['Business', 'Each shop page in its own colours and lettering'],
+      ['Premium', 'A preview that shows a print to scale on a wall the buyer sizes'],
+      ['Premium', 'A delivery date estimated from the buyer PIN code'],
+      ['Premium', 'Custom design in your brand colours'],
+    ],
+    backend: [
+      ...STD_BACKEND,
+      ['Business', 'Shops, products, stock and orders saved in a database'],
+      ['Business', 'Buyer accounts with sign-in, saved addresses and order history'],
+      ['Premium', 'One order split into a parcel for each shop, each with its own status'],
+      ['Premium', 'Cancel and return rules the system follows, with refunds worked out for you'],
+      ['Premium', 'Records of what each shop earns after your commission and fees'],
+    ],
+    admin: [
+      ...STD_ADMIN,
+      ['Business', 'Approve or suspend shops and handle reports on listings'],
+      ['Premium', 'A dashboard for each seller: orders to accept, pack and ship, products, stock and payouts'],
+      ['Premium', 'A team dashboard with every order, the commission earned and the payouts due to shops'],
+    ],
+    integrations: [
+      ...STD_INTEGRATIONS,
+      ['Business', 'Order updates sent to buyers and sellers on WhatsApp'],
+      ['Premium', 'Online payment through a gateway, held until the parcel is delivered', true],
+      ['Premium', 'Courier booking and tracking links', true],
+      ['Premium', 'Order reminders by WhatsApp or SMS', true],
+    ],
+    provide: [
+      'The kinds of shops you want to host and what each one sells',
+      'Your commission, shipping and return rules',
+      'Pictures or artwork for the listings, with sizes and stock',
+    ],
+    costs: ['Payment gateway fee on each order, if you add online payment', 'Courier charges, paid by the shop or the buyer as you decide'],
+  },
 }
 
 // QR codes: the same few for every site (links, social media, reviews, map), plus the ones that suit each kind of business.
@@ -957,6 +997,10 @@ export const QR_EXTRAS: Record<string, Item[]> = {
   rahat: [
     ['Business', 'QR on the appointment slip with the booking details'],
     ['Premium', 'Exercise and posture sheet by QR, in English and Hindi'],
+  ],
+  marketlane: [
+    ['Business', 'QR on each parcel slip that opens the order and where it has got to'],
+    ['Business', 'QR on a shop card or poster that opens that shop page'],
   ],
   wheeloride: [
     ['Business', 'QR on each vehicle that opens its details and an inquiry form'],

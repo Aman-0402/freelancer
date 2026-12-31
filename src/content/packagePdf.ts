@@ -50,6 +50,7 @@ export const CATEGORY: Record<string, string> = {
   buniyaad: 'Hardware store',
   rahat: 'Bone and joint clinic',
   wheeloride: 'Vehicle rental',
+  marketlane: 'Online marketplace',
   'arogya-medico': 'Medical store',
 }
 
